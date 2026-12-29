@@ -238,3 +238,40 @@ function shareApp(){
     window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
   }
 }
+function renderMapper(){
+  var el = document.getElementById('mapSearch');
+  var box = document.getElementById('mapResult');
+  if(!el || !box || typeof SECTION_MAPPER === 'undefined') return;
+  var q = (el.value || '').trim().toLowerCase();
+  var list = SECTION_MAPPER.filter(function(x){
+    var text = (x.old+' '+x.new+' '+x.hi+' '+x.en+' '+x.k).toLowerCase();
+    return !q || text.indexOf(q) !== -1;
+  });
+  if(!list.length){
+    box.innerHTML = '<div class="map-card">कोई मैच नहीं मिला।</div>';
+    return;
+  }
+  var h = '';
+  list.slice(0, 40).forEach(function(x){
+    var meaning = (lang === 'hi') ? x.hi : x.en;
+    h += '<div class="map-card"><strong>'+x.old+'</strong><span class="map-arrow">→</span><strong>'+x.new+'</strong><div style="margin-top:4px;color:#cbd5e1;">'+meaning+'</div></div>';
+  });
+  box.innerHTML = h;
+}
+
+function renderBooks(){
+  var box = document.getElementById('bookList');
+  if(!box || typeof LAW_BOOKS === 'undefined') return;
+  var h = '';
+  LAW_BOOKS.forEach(function(b){
+    var title = (lang === 'hi') ? b.hi : b.en;
+    h += '<div class="diary-item"><strong>'+title+'</strong><div class="pdf-grid">'+
+      '<a class="link-btn" href="pdfs/'+b.code+'_hi.pdf" target="_blank">📥 हिंदी PDF</a>'+
+      '<a class="link-btn" href="pdfs/'+b.code+'_en.pdf" target="_blank">📥 English PDF</a>'+
+      '</div><a class="link-btn" style="background:#475569;margin-top:6px;" href="'+b.off+'" target="_blank">🌐 Official Portal ↗</a></div>';
+  });
+  box.innerHTML = h;
+}
+
+renderMapper();
+renderBooks();
