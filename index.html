@@ -327,8 +327,6 @@ function saveToDiary() {
   var text = document.getElementById('draftOutput').innerText;
   if (!text) return;
   var diary = JSON.parse(localStorage.getItem('legaldesk_diary') || '[]');
-  diary.unshift({
-      var diary = JSON.parse(localStorage.getItem('legaldesk_diary') || '[]');
   diary.unshift({ date: new Date().toLocaleString('en-IN'), text: text });
   localStorage.setItem('legaldesk_diary', JSON.stringify(diary.slice(0, 20)));
   alert('Diary me save ho gaya! Tab 4 me dekhein.');
