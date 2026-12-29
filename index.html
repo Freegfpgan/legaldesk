@@ -196,6 +196,19 @@
 </div>
   <!-- 7. CASE TRACKER & GUIDE -->
 <div id="casetrack" class="panel">
+  <div class="card" style="border:1px solid var(--accent);">
+  <h2>🔍 CNR Number से Turant Case Status</h2>
+  <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">
+    16 अक्षरों का CNR नंबर डालें (बिना स्पेस/हाइफ़न) — जैसे: <code>MHAU010012342023</code>
+  </p>
+  <input id="quickCnr" placeholder="16-character CNR number" maxlength="16" style="text-transform:uppercase;" />
+  <button class="action green" onclick="openCnrDirect()">⚡ 1-Click Case Status (Free)</button>
+  <button class="action" onclick="openOfficialEcourts()">🌐 Official eCourts पर खोलें (CAPTCHA)</button>
+  <button class="action gray" onclick="smsCnr()">📩 SMS से Status मंगाओ (9766899899)</button>
+  <p style="font-size:11px;color:var(--muted);margin-top:6px;">
+    Free direct link public search खोलता है; official portal पर CNR अपने आप copy हो जाएगा।
+  </p>
+  </div>
   <div class="card">
     <h2>मेरा केस (Case Tracker & Process Guide)</h2>
     <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">Data सिर्फ इसी फोन में सेव होता है। Official status eCourts/NJDG पर verify करें।</p>
