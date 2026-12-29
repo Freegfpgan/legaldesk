@@ -228,3 +228,12 @@ function toggleLang(){
 
   document.getElementById('jsStatus').innerText = '✅ App Ready v2.0 (' + next.toUpperCase() + ')';
 }
+function shareApp(){
+  var url = 'https://freegfpgan.github.io/legaldesk/';
+  var msg = 'Free Legal Self-Help & Advocate Desk (No login, No tracking): ' + url;
+  if(navigator.share){
+    navigator.share({title:'LegalDesk India', text:msg, url:url});
+  } else {
+    window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+  }
+}
