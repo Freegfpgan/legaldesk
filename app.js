@@ -227,6 +227,7 @@ function toggleLang(){
   }
 
   document.getElementById('jsStatus').innerText = '✅ App Ready v2.0 (' + next.toUpperCase() + ')';
+  if(document.getElementById('lawlib')){ renderMapper(); renderBooks(); }
 }
 function shareApp(){
   var url = 'https://freegfpgan.github.io/legaldesk/';
