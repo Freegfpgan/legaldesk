@@ -194,6 +194,67 @@
     </div>
   </div>
 </div>
+  <!-- 7. CASE TRACKER & GUIDE -->
+<div id="casetrack" class="panel">
+  <div class="card">
+    <h2>मेरा केस (Case Tracker & Process Guide)</h2>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">Data सिर्फ इसी फोन में सेव होता है। Official status eCourts/NJDG पर verify करें।</p>
+
+    <div class="row">
+      <div><label>Case / CNR Number</label><input id="ctNo" placeholder="CNR / Case No." /></div>
+      <div><label>Case Type</label><input id="ctType" placeholder="Criminal / Civil / 138 NI" /></div>
+    </div>
+    <label>Court Name</label><input id="ctCourt" placeholder="District Court / Magistrate Court" />
+    <div class="row">
+      <div><label>Vaadi (Petitioner)</label><input id="ctVaadi" placeholder="Complainant Name" /></div>
+      <div><label>Prativadi (Respondent)</label><input id="ctPrativadi" placeholder="Accused/Defendant" /></div>
+    </div>
+    <div class="row">
+      <div><label>Advocate Name</label><input id="ctAdv" placeholder="Advocate Name" /></div>
+      <div><label>Agli Sunwayi (Next Date)</label><input type="date" id="ctNext" /></div>
+    </div>
+    <div class="row">
+      <div><label>Pichli Sunwayi Date</label><input type="date" id="ctLast" /></div>
+      <div><label>Current Stage</label>
+        <select id="ctStage">
+          <option value="admission">Summons / Notice</option>
+          <option value="appearance">Appearance / Vakalatnama</option>
+          <option value="bail">Bail</option>
+          <option value="chargesheet">Chargesheet / Investigation</option>
+          <option value="charge">Framing of Charge</option>
+          <option value="evidence">Evidence / Witness</option>
+          <option value="arguments">Final Arguments</option>
+          <option value="judgment">Judgment / Order</option>
+        </select>
+      </div>
+    </div>
+    <label>Pichli Sunwayi me kya hua / Mamla kya hai</label>
+    <textarea id="ctNote" rows="2" placeholder="Order copy mili, next date..."></textarea>
+
+    <button class="action" onclick="saveCaseInfo()">💾 Case Details Save & Guide Dekhein</button>
+    <div id="ctCountdown" class="countdown" style="display:none;"></div>
+    <div id="ctStageGuide"></div>
+    <div id="ctBriefOut" class="draft-output" style="display:none;"></div>
+
+    <div id="ctActions" style="display:none;margin-top:8px;">
+      <button class="action green" onclick="copyCaseBrief()">📋 Copy Case Brief</button>
+      <button class="action wa" onclick="shareCaseBrief()">🟢 WhatsApp Share</button>
+      <button class="action" onclick="saveCaseBriefDiary()">💾 Diary में Save</button>
+    </div>
+
+    <hr style="border-color:var(--border);margin:14px 0;" />
+    <h3>Official Case Status Check (Free)</h3>
+    <div>
+      <a class="link-btn" target="_blank" href="https://services.ecourts.gov.in/ecourtindia_v6/">eCourts Status ↗</a>
+      <a class="link-btn" target="_blank" href="https://njdg.ecourts.gov.in/njdg_v3/">NJDG ↗</a>
+      <a class="link-btn" target="_blank" href="https://main.sci.gov.in/case-status">Supreme Court ↗</a>
+    </div>
+    <p style="font-size:11.5px;color:var(--muted);margin-top:6px;">CNR नंबर eCourts पर अपने वकील/कोर्ट रसीद से मिलता है।</p>
+
+    <h3>Court Terms (Simple Hindi/English)</h3>
+    <div id="ctTermsList"></div>
+  </div>
+</div>
   <footer>LegalDesk India • <span id="jsStatus" style="color:#f59e0b;font-weight:bold;">Loading...</span></footer>
 </div>
 
