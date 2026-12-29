@@ -21,6 +21,7 @@
     <button class="tab-btn" onclick="showTab('draft',this)"></button>
     <button class="tab-btn" onclick="showTab('diary',this)"></button>
     <button class="tab-btn" onclick="showTab('advocate',this)"></button>
+    <button class="tab-btn" onclick="showTab('lawlib',this)" id="lawTabBtn">6. कानून</button>
   </div>
 
   <!-- 1. TRIAGE -->
@@ -169,7 +170,29 @@
   <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">Data sirf aapke phone me save hota hai (No server tracking).</p>
   <button class="action wa" onclick="shareApp()">📢 Is Tool Ko Share Karein</button>
   </div>
+<!-- 6. LAW LIBRARY & MAPPER -->
+<div id="lawlib" class="panel">
+  <div class="card">
+    <h2 id="lawH">कानून: Section Mapper & Books PDF</h2>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">Purani ↔ Nayi dhara (IPC/CrPC/IEA ↔ BNS/BNSS/BSA) aur 7 कानूनी किताबें (Hindi/English PDF)।</p>
 
+    <div class="subtabs">
+      <button class="sub-btn active" onclick="showSub('mapPanel',this)">Section Mapper</button>
+      <button class="sub-btn" onclick="showSub('bookPanel',this)">7 Books PDF</button>
+    </div>
+
+    <div id="mapPanel" class="subpanel active">
+      <label>Section / Keyword खोजें (जैसे: 420, 498A, 154, FIR, 65B)</label>
+      <input id="mapSearch" placeholder="420 / 154 / 498A / cheating / FIR" oninput="renderMapper()" />
+      <div id="mapResult"></div>
+    </div>
+
+    <div id="bookPanel" class="subpanel">
+      <p style="font-size:12px;color:#fde68a;margin-bottom:8px;">नीचे Local PDF button तभी खुलेगा जब आप GitHub के <code>pdfs/</code> फोल्डर में PDF फाइलें अपलोड करेंगे (फाइल नाम नीचे लिखे अनुसार)। Official Portal हमेशा काम करेगा।</p>
+      <div id="bookList"></div>
+    </div>
+  </div>
+</div>
   <footer>LegalDesk India • <span id="jsStatus" style="color:#f59e0b;font-weight:bold;">Loading...</span></footer>
 </div>
 
