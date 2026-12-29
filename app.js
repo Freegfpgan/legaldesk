@@ -275,3 +275,105 @@ function renderBooks(){
 
 renderMapper();
 renderBooks();
+function loadCaseInfo(){
+  var c = JSON.parse(localStorage.getItem('legaldesk_case') || 'null');
+  if(!c) return;
+  document.getElementById('ctNo').value = c.no || '';
+  document.getElementById('ctType').value = c.type || '';
+  document.getElementById('ctCourt').value = c.court || '';
+  document.getElementById('ctVaadi').value = c.vaadi || '';
+  document.getElementById('ctPrativadi').value = c.prativadi || '';
+  document.getElementById('ctAdv').value = c.adv || '';
+  document.getElementById('ctNext').value = c.next || '';
+  document.getElementById('ctLast').value = c.last || '';
+  document.getElementById('ctStage').value = c.stage || 'admission';
+  document.getElementById('ctNote').value = c.note || '';
+  showCaseGuide(c);
+}
+
+function saveCaseInfo(){
+  var c = {
+    no: document.getElementById('ctNo').value.trim(),
+    type: document.getElementById('ctType').value.trim(),
+    court: document.getElementById('ctCourt').value.trim(),
+    vaadi: document.getElementById('ctVaadi').value.trim(),
+    prativadi: document.getElementById('ctPrativadi').value.trim(),
+    adv: document.getElementById('ctAdv').value.trim(),
+    next: document.getElementById('ctNext').value,
+    last: document.getElementById('ctLast').value,
+    stage: document.getElementById('ctStage').value,
+    note: document.getElementById('ctNote').value.trim()
+  };
+  localStorage.setItem('legaldesk_case', JSON.stringify(c));
+  showCaseGuide(c);
+  alert('Case details save ho gaye!');
+}
+
+function showCaseGuide(c){
+  var cd = document.getElementById('ctCountdown');
+  if(c.next){
+    var today = new Date(); today.setHours(0,0,0,0);
+    var nxt = new Date(c.next); nxt.setHours(0,0,0,0);
+    var diff = Math.ceil((nxt - today) / 86400000);
+    cd.style.display = 'block';
+    if(diff > 0) cd.innerText = '⏳ Agli sunwayi ' + diff + ' din baad (' + nxt.toLocaleDateString('en-IN') + ')';
+    else if(diff === 0) cd.innerText = '🔔 Aaj sunwayi hai (' + nxt.toLocaleDateString('en-IN') + ')';
+    else cd.innerText = '⚠️ Sunwayi date ' + Math.abs(diff) + ' din pehle thi — advocate se turant check karein!';
+  } else {
+    cd.style.display = 'none';
+  }
+
+  var st = CASE_STAGES[c.stage] || CASE_STAGES.admission;
+  var s = st[lang] || st.en;
+  var g = document.getElementById('ctStageGuide');
+  g.innerHTML = '<div class="result-box"><h3>Current Stage: '+s.name+'</h3>'+
+    '<p><strong>Matlab:</strong> '+s.meaning+'</p>'+
+    '<p><strong>Agla Step:</strong> '+s.next+'</p>'+
+    '<p><strong>Aapko Kya Karna Hai:</strong> '+s.todo+'</p>'+
+    '<p><strong>Advocate se Poochein:</strong> '+s.ask+'</p></div>';
+
+  var brief = 'CASE SUMMARY CARD\nDate: '+new Date().toLocaleDateString('en-IN')+
+    '\n\nCase No / CNR: '+(c.no||'[Not entered]')+
+    '\nCase Type: '+(c.type||'[Not entered]')+
+    '\nCourt: '+(c.court||'[Not entered]')+
+    '\nVaadi (Petitioner): '+(c.vaadi||'[Not entered]')+
+    '\nPrativadi (Respondent): '+(c.prativadi||'[Not entered]')+
+    '\nAdvocate: '+(c.adv||'[Not entered]')+
+    '\nLast Hearing: '+(c.last||'—')+
+    '\nLast Hearing Note: '+(c.note||'—')+
+    '\nNext Hearing: '+(c.next||'—')+
+    '\nCurrent Stage: '+s.name+
+    '\nAgla Step: '+s.next+
+    '\nDocuments to carry: '+s.todo+
+    '\nAsk advocate: '+s.ask;
+  var out = document.getElementById('ctBriefOut');
+  out.innerText = brief;
+  out.style.display = 'block';
+  document.getElementById('ctActions').style.display = 'block';
+}
+
+function copyCaseBrief(){
+  var txt = document.getElementById('ctBriefOut').innerText;
+  if(navigator.clipboard){ navigator.clipboard.writeText(txt).then(function(){ alert('Copied!'); }); }
+}
+function shareCaseBrief(){
+  var txt = document.getElementById('ctBriefOut').innerText;
+  window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+}
+function saveCaseBriefDiary(){
+  saveToDiaryText(document.getElementById('ctBriefOut').innerText);
+}
+
+function renderCourtTerms(){
+  var box = document.getElementById('ctTermsList');
+  if(!box || typeof COURT_TERMS === 'undefined') return;
+  var h = '';
+  COURT_TERMS.forEach(function(x){
+    var m = (lang === 'hi') ? x.hi : x.en;
+    h += '<div class="map-card"><strong>'+x.t+'</strong><div style="color:#cbd5e1;margin-top:3px;">'+m+'</div></div>';
+  });
+  box.innerHTML = h;
+}
+
+loadCaseInfo();
+renderCourtTerms();
