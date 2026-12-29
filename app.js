@@ -377,3 +377,35 @@ function renderCourtTerms(){
 
 loadCaseInfo();
 renderCourtTerms();
+function getCnrValue(){
+  var el = document.getElementById('quickCnr');
+  if(!el) return '';
+  var v = (el.value || '').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(v.length !== 16){
+    alert('CNR 16 अक्षरों का होना चाहिए (जैसे MHAU010012342023)।');
+    return '';
+  }
+  return v;
+}
+
+function openCnrDirect(){
+  var cnr = getCnrValue();
+  if(!cnr) return;
+  window.open('https://ecourtsindia.com/cnr/' + cnr, '_blank');
+}
+
+function openOfficialEcourts(){
+  var cnr = getCnrValue();
+  if(!cnr) return;
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(cnr);
+  }
+  alert('CNR copy हो गया: ' + cnr + '\nअब eCourts पेज पर CNR paste करें और CAPTCHA भरें।');
+  window.open('https://services.ecourts.gov.in/ecourtindia_v6/', '_blank');
+}
+
+function smsCnr(){
+  var cnr = getCnrValue();
+  if(!cnr) return;
+  window.location.href = 'sms:9766899899?body=' + encodeURIComponent('ECOURTS ' + cnr);
+}
