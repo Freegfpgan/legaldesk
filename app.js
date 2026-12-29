@@ -213,3 +213,18 @@ function copyAdvDraft(){ if(navigator.clipboard) navigator.clipboard.writeText(d
 function saveAdvDraft(){ saveToDiaryText(document.getElementById('advDraftOutput').innerText); }
 
 document.getElementById('jsStatus').innerText='✅ App Ready v2.0';
+function toggleLang(){
+  var next = (lang === 'hi') ? 'en' : 'hi';
+  setLang(next);
+
+  var mapIssue = next === 'hi'
+    ? ['-- चुनें --','वेतन / नौकरी के पैसे','पुलिस FIR मना कर रही','किराया / डिपॉजिट','उपभोक्ता शिकायत','चेक बाउंस','साइबर क्राइम / धोखाधड़ी','प्रॉपर्टी / बिल्डर डिले','महिला सुरक्षा / घरेलू हिंसा','ट्रैफिक चालान / RTO']
+    : ['-- Select --','Salary / Job Dues','Police FIR Refusal','Rent / Deposit','Consumer Complaint','Cheque Bounce','Cyber Crime / Fraud','Property / Builder Delay','Women Safety / DV','Traffic Challan / RTO'];
+
+  var iss = document.getElementById('issueSelect');
+  for(var i=0; i<iss.options.length; i++){
+    iss.options[i].text = mapIssue[i];
+  }
+
+  document.getElementById('jsStatus').innerText = '✅ App Ready v2.0 (' + next.toUpperCase() + ')';
+}
