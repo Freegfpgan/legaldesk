@@ -263,3 +263,65 @@ window.LIMITATION_CASES = {
     en: { name: "Criminal Appeal (High Court)", rules: [["Limitation to file appeal", 60]] }
   }
 };
+window.SECTION_MAPPER = [
+  // IPC -> BNS
+  {old:"IPC 302",new:"BNS 103",hi:"Murder (हत्या)",en:"Murder",k:"302 murder hatya"},
+  {old:"IPC 307",new:"BNS 109",hi:"Attempt to murder (हत्या का प्रयास)",en:"Attempt to murder",k:"307 attempt"},
+  {old:"IPC 323",new:"BNS 115",hi:"Voluntarily causing hurt (चोट पहुँचाना)",en:"Voluntarily causing hurt",k:"323 hurt maar"},
+  {old:"IPC 324",new:"BNS 118",hi:"Hurt by dangerous weapon (हथियार से चोट)",en:"Hurt by dangerous weapon",k:"324 weapon"},
+  {old:"IPC 341",new:"BNS 126",hi:"Wrongful restraint (रोकना)",en:"Wrongful restraint",k:"341 restraint"},
+  {old:"IPC 354",new:"BNS 74",hi:"Assault on woman (महिला पर हमला)",en:"Assault on woman",k:"354 woman"},
+  {old:"IPC 376",new:"BNS 63",hi:"Rape (बलात्कार)",en:"Rape",k:"376 rape"},
+  {old:"IPC 379",new:"BNS 303",hi:"Theft (चोरी)",en:"Theft",k:"379 chori theft"},
+  {old:"IPC 406",new:"BNS 316",hi:"Criminal breach of trust (विश्वासघात)",en:"Criminal breach of trust",k:"406 trust paisa"},
+  {old:"IPC 420",new:"BNS 318",hi:"Cheating & dishonestly inducing delivery (धोखाधड़ी)",en:"Cheating",k:"420 cheating fraud dhokha"},
+  {old:"IPC 427",new:"BNS 324",hi:"Mischief causing damage (नुकसान)",en:"Mischief",k:"427 nuksan"},
+  {old:"IPC 447",new:"BNS 329",hi:"Criminal trespass (अवैध प्रवेश)",en:"Criminal trespass",k:"447 trespass"},
+  {old:"IPC 468",new:"BNS 336",hi:"Forgery for cheating (जालसाजी)",en:"Forgery for cheating",k:"468 forgery"},
+  {old:"IPC 471",new:"BNS 340",hi:"Using forged document as genuine",en:"Using forged document",k:"471 forged"},
+  {old:"IPC 498A",new:"BNS 85",hi:"Cruelty by husband/relatives (दहेज उत्पीड़न)",en:"Cruelty by husband/relatives",k:"498a cruelty dowry"},
+  {old:"IPC 499/500",new:"BNS 356",hi:"Defamation (मानहानि)",en:"Defamation",k:"499 500 defamation badnami"},
+  {old:"IPC 506",new:"BNS 351",hi:"Criminal intimidation (धमकी)",en:"Criminal intimidation",k:"506 dhamki"},
+  {old:"IPC 509",new:"BNS 79",hi:"Insulting modesty of woman (शब्द/इशारा)",en:"Insulting modesty of woman",k:"509 woman"},
+  {old:"IPC 120B",new:"BNS 61",hi:"Criminal conspiracy (आपराधिक साजिश)",en:"Criminal conspiracy",k:"120b conspiracy"},
+  {old:"IPC 34",new:"BNS 3(5)",hi:"Common intention (साझा इरादा)",en:"Common intention",k:"34 common"},
+  {old:"IPC 149",new:"BNS 190",hi:"Unlawful assembly (गैरकानूनी जमावड़ा)",en:"Unlawful assembly",k:"149 assembly"},
+
+  // CrPC -> BNSS
+  {old:"CrPC 154",new:"BNSS 173",hi:"FIR दर्ज करना (Zero FIR सहित)",en:"Registration of FIR (incl. Zero FIR)",k:"154 fir police"},
+  {old:"CrPC 156(3)",new:"BNSS 175(3)",hi:"Magistrate द्वारा FIR/जांच का आदेश",en:"Magistrate order for investigation",k:"156 3 magistrate"},
+  {old:"CrPC 161",new:"BNSS 180",hi:"पुलिस द्वारा गवाहों की पूछताछ",en:"Examination of witnesses by police",k:"161 statement"},
+  {old:"CrPC 162",new:"BNSS 181",hi:"पुलिस को दिए बयान",en:"Statements to police",k:"162 statement"},
+  {old:"CrPC 164",new:"BNSS 183",hi:"Magistrate के सामने कबूलनामा/बयान",en:"Recording of confessions/statements",k:"164 confession"},
+  {old:"CrPC 167",new:"BNSS 187",hi:"Remand / Custody",en:"Remand",k:"167 remand"},
+  {old:"CrPC 41/41A",new:"BNSS 35/36",hi:"बिना वारंट गिरफ्तारी",en:"Arrest without warrant",k:"41 arrest giraftar"},
+  {old:"CrPC 50",new:"BNSS 47",hi:"गिरफ्तारी के आधार बताना",en:"Grounds of arrest",k:"50 arrest"},
+  {old:"CrPC 57",new:"BNSS 58",hi:"24 घंटे में Magistrate के सामने पेश",en:"24-hour production rule",k:"57 24 hours"},
+  {old:"CrPC 125",new:"BNSS 144",hi:"पत्नी/बच्चों/माता-पिता को भरण-पोषण",en:"Maintenance",k:"125 maintenance guzara"},
+  {old:"CrPC 144",new:"BNSS 163",hi:"निषेधाज्ञा आदेश",en:"Prohibitory orders",k:"144 prohibitory"},
+  {old:"CrPC 190",new:"BNSS 210",hi:"संज्ञान लेना",en:"Cognizance by Magistrate",k:"190 cognizance"},
+  {old:"CrPC 200",new:"BNSS 223",hi:"शिकायत पर परीक्षण",en:"Examination on complaint",k:"200 complaint"},
+  {old:"CrPC 437/439",new:"BNSS 480/483",hi:"जमानत (Bail)",en:"Bail",k:"437 439 bail jamanat"},
+  {old:"CrPC 438",new:"BNSS 482",hi:"अग्रिम जमानत (Anticipatory Bail)",en:"Anticipatory bail",k:"438 anticipatory"},
+  {old:"CrPC 482",new:"BNSS 528",hi:"High Court की अंतर्निहित शक्तियां",en:"Inherent powers of High Court",k:"482 hc"},
+
+  // IEA -> BSA
+  {old:"IEA 3",new:"BSA 2",hi:"साक्ष्य की परिभाषा",en:"Definition of Evidence",k:"3 evidence"},
+  {old:"IEA 25",new:"BSA 23",hi:"पुलिस को कबूलनामा",en:"Confession to police",k:"25 confession"},
+  {old:"IEA 27",new:"BSA 23(2)",hi:"खोजी बयान (Discovery)",en:"Discovery statement",k:"27 discovery"},
+  {old:"IEA 32",new:"BSA 26",hi:"मरणासन्न कथन (Dying Declaration)",en:"Dying declaration",k:"32 dying"},
+  {old:"IEA 45",new:"BSA 39",hi:"विशेषज्ञ की राय",en:"Expert opinion",k:"45 expert"},
+  {old:"IEA 63/65B",new:"BSA 63",hi:"Electronic evidence (CDR/WhatsApp/CCTV)",en:"Electronic records",k:"63 65b electronic cdr whatsapp"},
+  {old:"IEA 101-104",new:"BSA 104-107",hi:"साक्ष्य का भार (Burden of proof)",en:"Burden of proof",k:"101 burden"},
+  {old:"IEA 114",new:"BSA 119",hi:"उपधारणाएं (Presumptions)",en:"Presumptions",k:"114 presumption"}
+];
+
+window.LAW_BOOKS = [
+  {code:"bns",hi:"भारतीय न्याय संहिता (BNS), 2023",en:"Bharatiya Nyaya Sanhita (BNS), 2023",off:"https://www.indiacode.nic.in"},
+  {code:"bnss",hi:"भारतीय नागरिक सुरक्षा संहिता (BNSS), 2023",en:"Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023",off:"https://www.indiacode.nic.in"},
+  {code:"bsa",hi:"भारतीय साक्ष्य अधिनियम (BSA), 2023",en:"Bharatiya Sakshya Adhiniyam (BSA), 2023",off:"https://www.indiacode.nic.in"},
+  {code:"ipc",hi:"भारतीय दंड संहिता (IPC), 1860",en:"Indian Penal Code (IPC), 1860",off:"https://www.indiacode.nic.in"},
+  {code:"crpc",hi:"दंड प्रक्रिया संहिता (CrPC), 1973",en:"Code of Criminal Procedure (CrPC), 1973",off:"https://www.indiacode.nic.in"},
+  {code:"iea",hi:"भारतीय साक्ष्य अधिनियम (IEA), 1872",en:"Indian Evidence Act (IEA), 1872",off:"https://www.indiacode.nic.in"},
+  {code:"constitution",hi:"भारत का संविधान",en:"Constitution of India",off:"https://legislative.gov.in/constitution-of-india/"}
+];
