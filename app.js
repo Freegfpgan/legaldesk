@@ -1,0 +1,215 @@
+var lang = 'hi';
+window.onerror = function(m){ var s=document.getElementById('jsStatus'); if(s) s.innerText='❌ Error: '+m; };
+
+function setLang(l){
+  lang = l;
+  var t = UI_TEXT[lang];
+  document.getElementById('langBtn').innerText = lang === 'hi' ? 'English' : 'हिंदी';
+  document.getElementById('subTitle').innerText = t.sub;
+  document.getElementById('discText').innerText = t.disc;
+  var btns = document.querySelectorAll('.tab-btn');
+  for(var i=0;i<t.tabs.length;i++) btns[i].innerText = t.tabs[i];
+  document.getElementById('triageH').innerText = t.triageH;
+  document.getElementById('triageL').innerText = t.triageL;
+  document.getElementById('checkH').innerText = t.checkH;
+  document.getElementById('docL').innerText = t.docL;
+  document.getElementById('draftH').innerText = t.draftH;
+  document.getElementById('genDraftBtn').innerText = t.genBtn;
+  document.getElementById('copyBtn').innerText = t.copyBtn;
+  document.getElementById('waBtn').innerText = t.waBtn;
+  document.getElementById('saveBtn').innerText = t.saveBtn;
+  document.getElementById('printBtn').innerText = t.printBtn;
+  document.getElementById('diaryH').innerText = t.diaryH;
+  document.getElementById('diarySub').innerText = t.diarySub;
+  document.getElementById('advH').innerText = t.advH;
+  document.getElementById('advNote').innerText = t.advNote;
+  var sb = document.querySelectorAll('.sub-btn');
+  for(var j=0;j<t.subTabs.length;j++) sb[j].innerText = t.subTabs[j];
+  document.getElementById('limH').innerText = t.limH;
+  document.getElementById('limCaseL').innerText = t.limCaseL;
+  document.getElementById('limDateL').innerText = t.limDateL;
+  document.getElementById('limBtn').innerText = t.limBtn;
+  document.getElementById('intakeH').innerText = t.intakeH;
+  document.getElementById('courtH').innerText = t.courtH;
+  document.getElementById('courtTypeL').innerText = t.courtTypeL;
+  renderTriage(); renderChecklist(); renderDiary();
+}
+
+function showTab(id, btn){
+  var ps=document.querySelectorAll('.panel'), bs=document.querySelectorAll('.tab-btn');
+  ps.forEach(function(p){p.classList.remove('active')});
+  bs.forEach(function(b){b.classList.remove('active')});
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  if(id==='diary') renderDiary();
+}
+
+function showSub(id, btn){
+  document.querySelectorAll('.subpanel').forEach(function(p){p.classList.remove('active')});
+  document.querySelectorAll('.sub-btn').forEach(function(b){b.classList.remove('active')});
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function renderTriage(){
+  var val=document.getElementById('issueSelect').value, box=document.getElementById('triageResult');
+  if(!val){box.innerHTML='';return;}
+  var d=TRIAGE_DATA[val][lang] || TRIAGE_DATA[val].en;
+  var t=UI_TEXT[lang];
+  var h='<div class="result-box"><h3>'+d.title+'</h3><div>';
+  d.laws.forEach(function(l){h+='<span class="badge">'+l+'</span>'});
+  h+='</div><div>';
+  d.links.forEach(function(l){h+='<a class="link-btn" target="_blank" href="'+l[1]+'">'+l[0]+' ↗</a>'});
+  h+='</div><h3>'+t.stepsH+'</h3><ul>';
+  d.steps.forEach(function(s){h+='<li>'+s+'</li>'});
+  h+='</ul><h3>'+t.docsH+'</h3><ul>';
+  d.docs.forEach(function(x){h+='<li>'+x+'</li>'});
+  box.innerHTML=h+'</ul></div>';
+}
+
+function renderChecklist(){
+  var val=document.getElementById('docSelect').value, area=document.getElementById('checklistArea');
+  if(!val){area.innerHTML='';return;}
+  var items=CHECKLIST_DATA[val][lang] || CHECKLIST_DATA[val].en;
+  var h='<div class="score-bar"><div id="scoreFill" class="score-fill"></div></div><div id="scoreText" style="font-size:12px;color:#94a3b8;margin-bottom:7px;">0 / '+items.length+'</div>';
+  items.forEach(function(it){
+    h+='<label class="check-item"><input type="checkbox" onchange="updateScore('+items.length+')" /><span>'+it+'</span></label>';
+  });
+  area.innerHTML=h;
+}
+
+function updateScore(total){
+  var c=document.querySelectorAll('#checklistArea input[type="checkbox"]:checked').length;
+  var pct=Math.round((c/total)*100);
+  document.getElementById('scoreFill').style.width=pct+'%';
+  document.getElementById('scoreText').innerText=c+' / '+total+' ('+pct+'% Safe)';
+}
+
+function generateDraft(){
+  var type=document.getElementById('draftType').value;
+  var sName=document.getElementById('senderName').value || "[Name]";
+  var sPhone=document.getElementById('senderPhone').value || "[Mobile]";
+  var sAddr=document.getElementById('senderAddress').value || "[Address]";
+  var oName=document.getElementById('oppName').value || "[Opposite Party]";
+  var oAddr=document.getElementById('oppAddress').value || "[Opposite Address]";
+  var amt=document.getElementById('amount').value || "[Amount/Detail]";
+  var inc=document.getElementById('incident').value || "[Details]";
+  var today=new Date().toLocaleDateString('en-IN');
+  var sub="", body="";
+  if(type==='salary_notice'){
+    sub="LEGAL NOTICE FOR RECOVERY OF UNPAID SALARY / DUES";
+    body="Under instructions from "+sName+" ("+sAddr+", Mob: "+sPhone+"), I serve upon you "+oName+" ("+oAddr+"):\n1. My client was employed with you and discharged duties diligently.\n2. Rs. "+amt+" is due towards unpaid salary/dues.\n3. Despite repeated requests, payment was not made.\n4. Details: "+inc+"\n\nPay Rs. "+amt+" within 15 days, failing which proceedings before Labour Commissioner / Labour Court shall follow.";
+  } else if(type==='deposit_notice'){
+    sub="LEGAL NOTICE FOR REFUND OF SECURITY DEPOSIT";
+    body="To, "+oName+", "+oAddr+"\n\n1. "+sName+" ("+sAddr+", Mob: "+sPhone+") was tenant for: "+amt+".\n2. Premises was vacated and dues cleared.\n3. Despite requests, security deposit is not refunded.\n4. Details: "+inc+"\n\nRefund deposit within 15 days, failing which civil/rent proceedings shall follow.";
+  } else if(type==='fir_app'){
+    sub="WRITTEN COMPLAINT FOR REGISTRATION OF FIR / ZERO FIR";
+    body="To,\nThe Station House Officer / Superintendent of Police\n"+oAddr+"\n\nI, "+sName+" ("+sAddr+", Mob: "+sPhone+"), report a cognizable offence against "+oName+" ("+oAddr+"):\nDetails: "+inc+"\n\nPlease register FIR/Zero FIR and provide free copy under BNSS 2023 Sec 173/175. Failing action within 7 days, I shall approach Magistrate u/s 175(3) BNSS.";
+  } else if(type==='cheque_notice'){
+    sub="STATUTORY DEMAND NOTICE UNDER SECTION 138 NI ACT";
+    body="To, "+oName+", "+oAddr+"\n\n1. You issued cheque amounting to Rs. "+amt+" towards legally enforceable debt.\n2. Cheque was dishonoured with return memo.\n3. Details: "+inc+"\n\nUnder Sec 138 NI Act, pay Rs. "+amt+" within 15 days of receipt, failing which criminal complaint shall be filed before Magistrate.";
+  } else if(type==='consumer_draft'){
+    sub="CONSUMER COMPLAINT DRAFT (CONSUMER PROTECTION ACT 2019)";
+    body="Before District Consumer Disputes Redressal Commission\nComplainant: "+sName+", "+sAddr+", Mob: "+sPhone+"\nOpposite Party: "+oName+", "+oAddr+"\n\nSubject: Defective product/deficiency in service regarding "+amt+"\n\nFacts: "+inc+"\n\nPrayer: Refund/Replacement of Rs. "+amt+", compensation for mental agony and litigation costs.";
+  } else {
+    sub="COMPLAINT FOR CYBER FRAUD / ONLINE OFFENCE";
+    body="To,\nCyber Crime Cell / SHO\n"+oAddr+"\n\nI, "+sName+" ("+sAddr+", Mob: "+sPhone+"), report online fraud against "+oName+" involving "+amt+".\nDetails: "+inc+"\n\nRequest: Freeze beneficiary account, register FIR/Zero FIR under IT Act 2000 & BNSS 2023.";
+  }
+  var fullText=sub+"\nDate: "+today+"\n\nFrom:\n"+sName+"\n"+sAddr+"\nMobile: "+sPhone+"\n\nTo:\n"+oName+"\n"+oAddr+"\n\n"+body+"\n\nSincerely,\n"+sName;
+  var out=document.getElementById('draftOutput');
+  out.innerText=fullText; out.style.display='block';
+  document.getElementById('draftButtons').style.display='block';
+}
+
+function copyDraft(){
+  var txt=document.getElementById('draftOutput').innerText;
+  if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){alert('Copied!');});}
+  else alert('Select and copy manually.');
+}
+
+function shareWhatsApp(){
+  window.open('https://wa.me/?text='+encodeURIComponent(document.getElementById('draftOutput').innerText),'_blank');
+}
+
+function saveToDiaryText(txt){
+  if(!txt) return;
+  var diary=JSON.parse(localStorage.getItem('legaldesk_diary')||'[]');
+  diary.unshift({date:new Date().toLocaleString('en-IN'),text:txt});
+  localStorage.setItem('legaldesk_diary',JSON.stringify(diary.slice(0,25)));
+  alert('Saved to Diary!');
+}
+
+function saveToDiary(){ saveToDiaryText(document.getElementById('draftOutput').innerText); }
+
+function renderDiary(){
+  var list=document.getElementById('diaryList');
+  if(!list) return;
+  var diary=JSON.parse(localStorage.getItem('legaldesk_diary')||'[]');
+  if(!diary.length){ list.innerHTML='<p style="font-size:13px;color:var(--muted);">'+UI_TEXT[lang].emptyDiary+'</p>'; return; }
+  var h='';
+  diary.forEach(function(it,idx){
+    h+='<div class="diary-item"><strong>'+it.date+'</strong><pre>'+it.text+'</pre><button class="action red" onclick="deleteDiary('+idx+')">Delete</button></div>';
+  });
+  list.innerHTML=h;
+}
+
+function deleteDiary(idx){
+  var diary=JSON.parse(localStorage.getItem('legaldesk_diary')||'[]');
+  diary.splice(idx,1);
+  localStorage.setItem('legaldesk_diary',JSON.stringify(diary));
+  renderDiary();
+}
+
+function calcLimitation(){
+  var key=document.getElementById('limCase').value;
+  var dVal=document.getElementById('limDate').value;
+  var out=document.getElementById('limResult');
+  if(!dVal){ out.innerHTML='<div class="res-item">Please select a date.</div>'; return; }
+  var base=new Date(dVal);
+  var obj=LIMITATION_CASES[key][lang] || LIMITATION_CASES[key].en;
+  var h='<div class="res-item"><strong>'+obj.name+'</strong><ul>';
+  obj.rules.forEach(function(r){
+    var dt=new Date(base.getTime()+(r[1]*86400000));
+    h+='<li>'+r[0]+': <strong>'+dt.toLocaleDateString('en-IN')+'</strong> (+'+r[1]+' days)</li>';
+  });
+  out.innerHTML=h+'</ul><small style="color:#94a3b8;">Note: Dates excluding court holidays; verify court calendar.</small></div>';
+}
+
+function genIntake(){
+  var c=document.getElementById('inClient').value||"[Client]";
+  var o=document.getElementById('inOpp').value||"[Opposite]";
+  var f=document.getElementById('inForum').value||"[Court/Forum]";
+  var x=document.getElementById('inFacts').value||"[Facts]";
+  var n=document.getElementById('inNext').value||"[Next Date]";
+  var txt="CLIENT INTAKE / CASE BRIEF\nDate: "+new Date().toLocaleDateString('en-IN')+
+    "\n\nClient: "+c+"\nOpposite Party: "+o+"\nCourt / Forum: "+f+"\nNext Date / Priority: "+n+
+    "\n\nFacts & Relief:\n"+x+"\n\nChecklist: ID Proof | Cause documents | Notices | Affidavit | Vakalatnama";
+  var out=document.getElementById('intakeOutput');
+  out.innerText=txt; out.style.display='block';
+  document.getElementById('advSaveBtn').style.display='block';
+}
+
+function saveIntake(){ saveToDiaryText(document.getElementById('intakeOutput').innerText); }
+
+function genCourtDraft(){
+  var t=document.getElementById('courtType').value;
+  var cName=document.getElementById('cvClient').value||"[Client/Appellant]";
+  var oName=document.getElementById('cvOpp').value||"[Opposite Party]";
+  var court=document.getElementById('cvCourt').value||"[Court Name]";
+  var dt=new Date().toLocaleDateString('en-IN');
+  var txt="";
+  if(t==='vakalatnama'){
+    txt="VAKALATNAMA\n\nIn the Court of "+court+"\nCase No: _____\n"+cName+" ... Plaintiff/Complainant/Petitioner\nVersus\n"+oName+" ... Defendant/Respondent\n\nI/We, the above named party, do hereby appoint and retain the Advocate to act, appear and plead on my/our behalf in the above matter and all proceedings connected thereto.\n\nDate: "+dt+"\nSignature of Party: __________\nAccepted by Advocate: __________";
+  } else if(t==='affidavit'){
+    txt="AFFIDAVIT\n\nI, "+cName+", do hereby solemnly affirm and state as under:\n1. That I am the deponent/party in the above case and competent to swear this affidavit.\n2. That the facts stated in the accompanying application/petition are true and correct to my knowledge.\n3. That no part of it is false and nothing material has been concealed.\n\nDeponent: "+cName+"\nDate: "+dt+"\nPlace: __________";
+  } else {
+    txt="APPLICATION UNDER SECTION 175(3) BNSS 2023 (FOR FIR NOT REGISTERED)\n\nBefore "+court+"\nApplicant: "+cName+"\nOpposite: "+oName+"\n\nRespected Sir/Madam,\n1. That the Applicant lodged written complaint dated _____ before Police Station _____ regarding cognizable offence.\n2. That despite request, FIR was not registered.\n3. That this application is moved under Sec 175(3) BNSS 2023 directing registration/investigation.\n\nPrayer: Direct concerned police to register FIR and investigate.\n\nDate: "+dt+"\nApplicant: "+cName;
+  }
+  var out=document.getElementById('advDraftOutput');
+  out.innerText=txt; out.style.display='block';
+}
+
+function copyAdvDraft(){ if(navigator.clipboard) navigator.clipboard.writeText(document.getElementById('advDraftOutput').innerText); alert('Copied!'); }
+function saveAdvDraft(){ saveToDiaryText(document.getElementById('advDraftOutput').innerText); }
+
+document.getElementById('jsStatus').innerText='✅ App Ready v2.0';
