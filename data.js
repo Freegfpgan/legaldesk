@@ -325,3 +325,48 @@ window.LAW_BOOKS = [
   {code:"iea",hi:"भारतीय साक्ष्य अधिनियम (IEA), 1872",en:"Indian Evidence Act (IEA), 1872",off:"https://www.indiacode.nic.in"},
   {code:"constitution",hi:"भारत का संविधान",en:"Constitution of India",off:"https://legislative.gov.in/constitution-of-india/"}
 ];
+window.CASE_STAGES = {
+  admission: {
+    hi: { name:"Summons / Notice / Admission", meaning:"Court ne case दर्ज कर लिया है और दूसरे पक्ष को नोटिस/समन भेजा है।", next:"अगली तारीख पर दूसरे पक्ष का जवाब (Written Statement / Reply) या Appearance आता है।", todo:"नोटिस की कॉपी, ID proof और केस के सभी दस्तावेज़ अपने advocate को दें।", ask:"क्या नोटिस सर्व हुआ? क्या मुझे अगली तारीख पर कोर्ट जाना है?" },
+    en: { name:"Summons / Notice / Admission", meaning:"Court has registered the case and issued notice/summons to the other side.", next:"On next date, other party files reply/appearance or matter is heard.", todo:"Give notice copy, ID and case documents to your advocate.", ask:"Has summons been served? Do I need to attend next date?" }
+  },
+  appearance: {
+    hi: { name:"Appearance / Vakalatnama", meaning:"आपके advocate ने कोर्ट में Vakalatnama दाखिल कर पक्ष रखना शुरू किया है।", next:"जवाब (Reply/Written Statement) या आगे की सुनवाई तय होगी।", todo:"Vakalatnama पर sign, ID proof और केस से जुड़े सबूत advocate को दें।", ask:"क्या मेरा Vakalatnama file हो गया? दूसरे पक्ष ने क्या दाखिल किया?" },
+    en: { name:"Appearance / Vakalatnama", meaning:"Your advocate has filed Vakalatnama and entered appearance.", next:"Reply/Written Statement or further hearing will be scheduled.", todo:"Sign Vakalatnama and give ID proof + evidence to advocate.", ask:"Is my Vakalatnama filed? What did the opposite party file?" }
+  },
+  bail: {
+    hi: { name:"Bail / Anticipatory Bail", meaning:"आरोपी की जमानत (Bail) पर सुनवाई चल रही है या जमानत मिल चुकी है।", next:"जमानत आदेश की शर्तें पूरी करना या आगे की सुनवाई।", todo:"Surety/ID proof, bail order copy और advocate के निर्देश मानें।", ask:"जमानत की क्या शर्तें हैं? अगली पेशी कब है?" },
+    en: { name:"Bail / Anticipatory Bail", meaning:"Bail hearing is ongoing or bail has been granted.", next:"Comply with bail conditions or proceed to next hearing.", todo:"Arrange surety/ID proof and follow advocate instructions.", ask:"What are bail conditions? When is next appearance?" }
+  },
+  chargesheet: {
+    hi: { name:"Chargesheet / Investigation", meaning:"पुलिस जांच कर रही है या Chargesheet (आरोप पत्र) कोर्ट में दाखिल हो चुका है।", next:"Chargesheet पर संज्ञान (Cognizance) लिया जाएगा।", todo:"FIR copy, chargesheet copy और सबूत की जानकारी advocate को दें।", ask:"क्या chargesheet आ गई है? मेरा नाम किस धारा में है?" },
+    en: { name:"Chargesheet / Investigation", meaning:"Police investigation is ongoing or chargesheet has been filed.", next:"Court will take cognizance of the chargesheet.", todo:"Share FIR copy, chargesheet copy and evidence with advocate.", ask:"Has chargesheet been filed? Under which sections is my name?" }
+  },
+  charge: {
+    hi: { name:"Framing of Charge / Issues", meaning:"कोर्ट आरोप तय कर रहा है (Criminal) या विवाद के मुद्दे तय कर रहा है (Civil)।", next:"आरोप तय होने के बाद गवाहों/सबूत की सुनवाई शुरू होगी।", todo:"अपने दस्तावेज़ों की सूची और गवाहों के नाम/पते advocate को दें।", ask:"आरोप/मुद्दे क्या तय हुए? अगला step क्या है?" },
+    en: { name:"Framing of Charge / Issues", meaning:"Court is framing charges (criminal) or issues (civil).", next:"After charges/issues, evidence stage begins.", todo:"Provide document list and witness details to advocate.", ask:"What charges/issues were framed? What is next step?" }
+  },
+  evidence: {
+    hi: { name:"Evidence / Witness Examination", meaning:"गवाहों की गवाही और दस्तावेज़ी सबूत कोर्ट में पेश किए जा रहे हैं।", next:"Cross-examination या remaining evidence dates.", todo:"Original documents, गवाहों के नाम/पते और तारीखों की जानकारी advocate को दें।", ask:"आज किसकी गवाही हुई? अगली evidence date क्या है?" },
+    en: { name:"Evidence / Witness Examination", meaning:"Witness testimony and documentary evidence are being presented.", next:"Cross-examination or further evidence dates.", todo:"Give original documents and witness details to advocate.", ask:"Whose evidence was recorded? What is next evidence date?" }
+  },
+  arguments: {
+    hi: { name:"Final Arguments", meaning:"दोनों पक्षों की अंतिम बहस (Arguments) चल रही है।", next:"बहस पूरी होने के बाद फैसला (Judgment) सुरक्षित रखा जाएगा या सुनाया जाएगा।", todo:"अपने मुख्य बिंदु advocate को लिखित में समझाएं।", ask:"बहस किस stage पर है? फैसले की संभावित तारीख क्या है?" },
+    en: { name:"Final Arguments", meaning:"Final arguments by both sides are underway.", next:"After arguments, judgment may be reserved or pronounced.", todo:"Give key points in writing to your advocate.", ask:"Where are arguments? What is expected judgment date?" }
+  },
+  judgment: {
+    hi: { name:"Judgment / Order", meaning:"कोर्ट ने फैसला या आदेश सुनाया है / सुनाने वाला है।", next:"फैसले की कॉपी लेना और सहमत/असहत होने पर Appeal की सलाह लेना।", todo:"Judgment/Order की certified copy जल्दी लें और advocate से Appeal की समय-सीमा पूछें।", ask:"फैसला क्या है? Appeal की last date क्या है?" },
+    en: { name:"Judgment / Order", meaning:"Court has pronounced or will pronounce judgment/order.", next:"Obtain copy and check appeal timeline with advocate.", todo:"Get certified copy of judgment/order and ask advocate about appeal deadline.", ask:"What is the judgment? What is appeal deadline?" }
+  }
+};
+
+window.COURT_TERMS = [
+  {t:"CNR Number",hi:"Case का 16-digit unique नंबर जो eCourts पर status देखने के लिए होता है।",en:"16-character unique number used to check case status on eCourts."},
+  {t:"Vaadi / Petitioner",hi:"जो व्यक्ति कोर्ट में केस लेकर आता है (Complainant/Plaintiff)।",en:"The person who brings the case to court (Complainant/Plaintiff)."},
+  {t:"Prativadi / Respondent",hi:"जिसके खिलाफ केस या शिकायत दर्ज है (Accused/Defendant)।",en:"The person against whom the case is filed (Accused/Defendant)."},
+  {t:"Adjournment",hi:"सुनवाई की अगली तारीख बढ़ाना।",en:"Postponement to a later date."},
+  {t:"Summons",hi:"कोर्ट का आधिकारिक नोटिस जिससे व्यक्ति को कोर्ट आना होता है।",en:"Official court notice requiring attendance."},
+  {t:"Cross-Examination",hi:"दूसरे पक्ष के गवाह से सवाल-जवाब।",en:"Questioning the opposite party's witness."},
+  {t:"Order",hi:"कोर्ट का लिखित आदेश।",en:"Written direction of the court."},
+  {t:"Judgment",hi:"कोर्ट का अंतिम फैसला।",en:"Final decision of the court."}
+];
