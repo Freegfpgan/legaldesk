@@ -1,401 +1,361 @@
 <!DOCTYPE html>
 <html lang="hi-Latn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f172a" />
-  <title>LegalDesk India - Citizen Legal Self-Help</title>
-  <link rel="manifest" href="manifest.json" />
-  <style>
-    :root {
-      --bg: #0f172a; --card: #1e293b; --card2: #273549;
-      --accent: #38bdf8; --accent2: #22c55e; --warn: #f59e0b;
-      --text: #f8fafc; --muted: #94a3b8; --border: #334155;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 90px; line-height: 1.5; }
-    header {
-      background: linear-gradient(135deg, #0f172a, #1d4ed8);
-      padding: 16px 14px; border-bottom: 1px solid var(--border);
-      position: sticky; top: 0; z-index: 20;
-    }
-    header h1 { font-size: 19px; font-weight: 800; }
-    header p { font-size: 11px; color: #cbd5e1; margin-top: 3px; }
-    .container { padding: 12px; max-width: 700px; margin: 0 auto; }
-    .disclaimer {
-      background: rgba(245, 158, 11, 0.12); border: 1px solid var(--warn);
-      color: #fde68a; font-size: 12px; padding: 10px; border-radius: 10px; margin-bottom: 12px;
-    }
-    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
-    .tab-btn {
-      background: var(--card); color: var(--muted); border: 1px solid var(--border);
-      padding: 9px 4px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer;
-    }
-    .tab-btn.active { background: #0284c7; color: white; border-color: var(--accent); }
-    .panel { display: none; }
-    .panel.active { display: block; }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 14px; margin-bottom: 12px;
-    }
-    h2 { font-size: 16px; margin-bottom: 10px; color: var(--accent); }
-    h3 { font-size: 14px; margin: 10px 0 6px; color: #e2e8f0; }
-    label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 4px; }
-    select, input, textarea {
-      width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border);
-      background: #0f172a; color: white; font-size: 14px; outline: none;
-    }
-    select:focus, input:focus, textarea:focus { border-color: var(--accent); }
-    button.action {
-      width: 100%; padding: 11px; margin-top: 8px; border: none; border-radius: 10px;
-      background: #0284c7; color: white; font-size: 14px; font-weight: 700; cursor: pointer;
-    }
-    button.action.green { background: #16a34a; }
-    button.action.wa { background: #25D366; color: #000; }
-    button.action.gray { background: #475569; }
-    button.action.red { background: #dc2626; }
-    .result-box {
-      margin-top: 12px; background: var(--card2); border-left: 4px solid var(--accent);
-      padding: 12px; border-radius: 8px; font-size: 14px;
-    }
-    .badge {
-      display: inline-block; font-size: 11px; padding: 3px 8px; border-radius: 99px;
-      background: #0369a1; color: #e0f2fe; margin: 0 5px 5px 0; font-weight: 600;
-    }
-    ul { padding-left: 18px; margin: 6px 0; font-size: 13.5px; }
-    li { margin-bottom: 5px; }
-    .check-item {
-      display: flex; align-items: flex-start; gap: 10px; padding: 9px;
-      background: #0f172a; border-radius: 8px; margin-bottom: 7px; border: 1px solid var(--border);
-      font-size: 13.5px;
-    }
-    .check-item input[type="checkbox"] { width: 19px; height: 19px; margin-top: 2px; accent-color: var(--accent2); }
-    .score-bar { height: 10px; background: #0f172a; border-radius: 99px; overflow: hidden; margin: 8px 0; }
-    .score-fill { height: 100%; width: 0%; background: var(--accent2); transition: 0.3s; }
-    .draft-output {
-      white-space: pre-wrap; background: #0f172a; border: 1px solid var(--border);
-      padding: 12px; border-radius: 8px; font-size: 13px; margin-top: 10px;
-      font-family: monospace; max-height: 300px; overflow-y: auto;
-    }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .link-btn {
-      display: inline-block; text-decoration: none; background: #1d4ed8; color: #fff;
-      padding: 7px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; margin: 4px 4px 4px 0;
-    }
-    .diary-item {
-      background: #0f172a; border: 1px solid var(--border); border-radius: 8px;
-      padding: 10px; margin-bottom: 10px; font-size: 13px;
-    }
-    .diary-item pre {
-      white-space: pre-wrap; font-family: monospace; font-size: 12px;
-      max-height: 140px; overflow-y: auto; margin: 6px 0; color: #cbd5e1;
-    }
-    footer { text-align: center; font-size: 11px; color: var(--muted); margin-top: 16px; }
-    @media print {
-      body * { visibility: hidden; }
-      #draftOutput, #draftOutput * { visibility: visible; }
-      #draftOutput { position: absolute; left: 0; top: 0; width: 100%; background: white; color: black; border: none; }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LegalDesk India - Self Help</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--card2:#273549;--accent:#38bdf8;--accent2:#22c55e;--warn:#f59e0b;--text:#f8fafc;--muted:#94a3b8;--border:#334155}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:var(--bg);color:var(--text);padding-bottom:40px;line-height:1.5}
+header{background:linear-gradient(135deg,#0f172a,#1d4ed8);padding:14px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+header h1{font-size:19px;font-weight:800}
+header p{font-size:11px;color:#cbd5e1;margin-top:3px}
+.container{padding:12px;max-width:700px;margin:0 auto}
+.disclaimer{background:rgba(245,158,11,.12);border:1px solid var(--warn);color:#fde68a;font-size:12px;padding:10px;border-radius:10px;margin-bottom:12px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+.tab-btn{background:var(--card);color:var(--muted);border:1px solid var(--border);padding:10px 4px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer}
+.tab-btn.active{background:#0284c7;color:#fff;border-color:var(--accent)}
+.panel{display:none}
+.panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px}
+h2{font-size:16px;margin-bottom:10px;color:var(--accent)}
+h3{font-size:14px;margin:10px 0 6px;color:#e2e8f0}
+label{display:block;font-size:12px;color:var(--muted);margin:8px 0 4px}
+select,input,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid var(--border);background:#0f172a;color:#fff;font-size:14px}
+button.action{width:100%;padding:11px;margin-top:8px;border:none;border-radius:10px;background:#0284c7;color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+button.action.green{background:#16a34a}
+button.action.wa{background:#25D366;color:#000}
+button.action.gray{background:#475569}
+button.action.red{background:#dc2626}
+.result-box{margin-top:12px;background:var(--card2);border-left:4px solid var(--accent);padding:12px;border-radius:8px;font-size:14px}
+.badge{display:inline-block;font-size:11px;padding:3px 8px;border-radius:99px;background:#0369a1;color:#e0f2fe;margin:0 5px 5px 0;font-weight:600}
+ul{padding-left:18px;margin:6px 0;font-size:13.5px}
+li{margin-bottom:5px}
+.check-item{display:flex;align-items:flex-start;gap:10px;padding:9px;background:#0f172a;border-radius:8px;margin-bottom:7px;border:1px solid var(--border);font-size:13.5px}
+.check-item input[type="checkbox"]{width:19px;height:19px;margin-top:2px;accent-color:var(--accent2)}
+.score-bar{height:10px;background:#0f172a;border-radius:99px;overflow:hidden;margin:8px 0}
+.score-fill{height:100%;width:0%;background:var(--accent2);transition:.3s}
+.draft-output{white-space:pre-wrap;background:#0f172a;border:1px solid var(--border);padding:12px;border-radius:8px;font-size:13px;margin-top:10px;font-family:monospace;max-height:280px;overflow-y:auto}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.link-btn{display:inline-block;text-decoration:none;background:#1d4ed8;color:#fff;padding:7px 10px;border-radius:8px;font-size:12px;font-weight:600;margin:4px 4px 4px 0}
+.diary-item{background:#0f172a;border:1px solid var(--border);border-radius:8px;padding:10px;margin-bottom:10px;font-size:13px}
+.diary-item pre{white-space:pre-wrap;font-family:monospace;font-size:12px;max-height:130px;overflow-y:auto;margin:6px 0;color:#cbd5e1}
+footer{text-align:center;font-size:11px;color:var(--muted);margin-top:16px}
+</style>
 </head>
 <body>
 <header>
-  <h1>⚖️ LegalDesk India</h1>
-  <p>Citizen Self-Help Triage, Checklists & Drafts (BCI Rule 36 Compliant)</p>
+<h1>⚖️ LegalDesk India</h1>
+<p>Citizen Self-Help Triage, Checklists & Drafts (BCI Rule 36 Compliant)</p>
 </header>
-
 <div class="container">
-  <div class="disclaimer">
-    <strong>Disclaimer:</strong> Yeh tool sirf kanooni jankari aur self-help ke liye hai. Yeh advocate-client relationship nahi hai. Bade mamlon me qualified advocate se salah lein.
-  </div>
+<div class="disclaimer"><strong>Disclaimer:</strong> Yeh tool sirf kanooni jankari aur self-help ke liye hai. Bade mamlon me qualified advocate se salah lein.</div>
+<div class="tabs">
+<button class="tab-btn active" onclick="showTab('triage',this)">1. Problem</button>
+<button class="tab-btn" onclick="showTab('checklist',this)">2. Check</button>
+<button class="tab-btn" onclick="showTab('draft',this)">3. Draft</button>
+<button class="tab-btn" onclick="showTab('diary',this)">4. Diary</button>
+</div>
 
-  <div class="tabs">
-    <button class="tab-btn active" onclick="showTab('triage', this)">1. Problem</button>
-    <button class="tab-btn" onclick="showTab('checklist', this)">2. Check</button>
-    <button class="tab-btn" onclick="showTab('draft', this)">3. Draft</button>
-    <button class="tab-btn" onclick="showTab('diary', this)">4. Diary</button>
-  </div>
+<div id="triage" class="panel active">
+<div class="card">
+<h2>Apni Kanooni Samasya Chunein</h2>
+<label>Problem Category:</label>
+<select id="issueSelect" onchange="renderTriage()">
+<option value="">-- Select Issue --</option>
+<option value="salary">Salary / PF / Job Dues nahi mile</option>
+<option value="fir">Police FIR darj nahi kar rahi</option>
+<option value="rent">Rent / Security Deposit vivad</option>
+<option value="consumer">Consumer Complaint (Defective Product/Service)</option>
+<option value="cheque">Cheque Bounce (Sec 138 NI Act)</option>
+<option value="cyber">Online Fraud / Cyber Crime</option>
+</select>
+<div id="triageResult"></div>
+</div>
+</div>
 
-  <!-- TAB 1: TRIAGE -->
-  <div id="triage" class="panel active">
-    <div class="card">
-      <h2>Apni Kanooni Samasya Chunein</h2>
-      <label>Problem Category:</label>
-      <select id="issueSelect" onchange="renderTriage()">
-        <option value="">-- Select Issue --</option>
-        <option value="salary">Salary / PF / Job Dues nahi mile</option>
-        <option value="fir">Police FIR darj nahi kar rahi</option>
-        <option value="rent">Rent / Security Deposit vivad</option>
-        <option value="consumer">Consumer Complaint (Defective Product/Service)</option>
-        <option value="cheque">Cheque Bounce (Sec 138 NI Act)</option>
-        <option value="cyber">Online Fraud / Cyber Crime</option>
-      </select>
-      <div id="triageResult"></div>
-    </div>
-  </div>
+<div id="checklist" class="panel">
+<div class="card">
+<h2>Document Clause & Safety Checker</h2>
+<label>Document Type:</label>
+<select id="docSelect" onchange="renderChecklist()">
+<option value="">-- Select Document --</option>
+<option value="rent">Rent Agreement</option>
+<option value="job">Job Offer / Employment Contract</option>
+<option value="loan">Loan / Udhaar Agreement</option>
+<option value="freelance">Freelance / Service Contract</option>
+</select>
+<div id="checklistArea" style="margin-top:12px;"></div>
+</div>
+</div>
 
-  <!-- TAB 2: CHECKLIST -->
-  <div id="checklist" class="panel">
-    <div class="card">
-      <h2>Document Clause & Safety Checker</h2>
-      <label>Document Type:</label>
-      <select id="docSelect" onchange="renderChecklist()">
-        <option value="">-- Select Document --</option>
-        <option value="rent">Rent Agreement</option>
-        <option value="job">Job Offer / Employment Contract</option>
-        <option value="loan">Loan / Udhaar Agreement</option>
-        <option value="freelance">Freelance / Service Contract</option>
-      </select>
-      <div id="checklistArea" style="margin-top:12px;"></div>
-    </div>
-  </div>
+<div id="draft" class="panel">
+<div class="card">
+<h2>Legal Notice / Complaint Draft</h2>
+<label>Draft Type:</label>
+<select id="draftType">
+<option value="salary_notice">Legal Notice - Unpaid Salary</option>
+<option value="deposit_notice">Legal Notice - Security Deposit Refund</option>
+<option value="fir_app">Complaint to Police / SP (FIR Refusal)</option>
+<option value="cheque_notice">Cheque Bounce Notice (Sec 138 NI Act)</option>
+<option value="consumer_draft">Consumer Complaint Draft</option>
+<option value="cyber_draft">Cyber Crime Complaint Draft</option>
+</select>
+<div class="row">
+<div><label>Aapka Naam</label><input id="senderName" placeholder="Rahul Sharma" /></div>
+<div><label>Mobile</label><input id="senderPhone" placeholder="98XXXXXXXX" /></div>
+</div>
+<label>Aapka Pura Pata</label>
+<input id="senderAddress" placeholder="House, Street, City, State, PIN" />
+<div class="row">
+<div><label>Opposite Party</label><input id="oppName" placeholder="ABC Pvt Ltd / Landlord" /></div>
+<div><label>Amount (₹) / Detail</label><input id="amount" placeholder="25000 / Property" /></div>
+</div>
+<label>Opposite Party ka Pata</label>
+<input id="oppAddress" placeholder="Office / Landlord Address" />
+<label>Vivad ka Vivaran</label>
+<textarea id="incident" rows="3" placeholder="Tareekh aur baat likhein..."></textarea>
+<button class="action" onclick="generateDraft()">Draft Generate Karein</button>
+<div id="draftOutput" class="draft-output" style="display:none;"></div>
+<div id="draftButtons" style="display:none;margin-top:8px;">
+<button class="action green" onclick="copyDraft()">📋 Copy Draft</button>
+<button class="action wa" onclick="shareWhatsApp()">🟢 WhatsApp Share</button>
+<button class="action" onclick="saveToDiary()">💾 Diary Me Save</button>
+<button class="action gray" onclick="window.print()">🖨️ Print / PDF</button>
+</div>
+</div>
+</div>
 
-  <!-- TAB 3: DRAFT -->
-  <div id="draft" class="panel">
-    <div class="card">
-      <h2>Legal Notice / Complaint Draft</h2>
-      <label>Draft Type:</label>
-      <select id="draftType">
-        <option value="salary_notice">Legal Notice - Unpaid Salary</option>
-        <option value="deposit_notice">Legal Notice - Security Deposit Refund</option>
-        <option value="fir_app">Complaint to Police / SP (FIR Refusal)</option>
-        <option value="cheque_notice">Cheque Bounce Notice (Sec 138 NI Act)</option>
-        <option value="consumer_draft">Consumer Complaint Draft</option>
-        <option value="cyber_draft">Cyber Crime Complaint Draft</option>
-      </select>
+<div id="diary" class="panel">
+<div class="card">
+<h2>Meri Case Diary (Saved Drafts)</h2>
+<p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Data sirf isi phone me save hota hai.</p>
+<div id="diaryList"></div>
+</div>
+</div>
 
-      <div class="row">
-        <div><label>Aapka Naam</label><input id="senderName" placeholder="Rahul Sharma" /></div>
-        <div><label>Mobile</label><input id="senderPhone" placeholder="98XXXXXXXX" /></div>
-      </div>
-      <label>Aapka Pura Pata</label>
-      <input id="senderAddress" placeholder="House, Street, City, State, PIN" />
-      <div class="row">
-        <div><label>Opposite Party / Company</label><input id="oppName" placeholder="ABC Pvt Ltd / Landlord" /></div>
-        <div><label>Amount (₹) / Detail</label><input id="amount" placeholder="25000 / Property" /></div>
-      </div>
-      <label>Opposite Party ka Pata</label>
-      <input id="oppAddress" placeholder="Office / Landlord Address" />
-      <label>Vivad ka Vivaran (Tareekh & baat)</label>
-      <textarea id="incident" rows="3" placeholder="Main 1 Jan se kaam kar raha tha... 2 mahine se salary nahi mili..."></textarea>
-
-      <button class="action" onclick="generateDraft()">Draft Generate Karein</button>
-      <div id="draftOutput" class="draft-output" style="display:none;"></div>
-      <div id="draftButtons" style="display:none; margin-top:8px;">
-        <button class="action green" onclick="copyDraft()">📋 Copy Draft</button>
-        <button class="action wa" onclick="shareWhatsApp()">🟢 WhatsApp Share</button>
-        <button class="action" onclick="saveToDiary()">💾 Diary Me Save</button>
-        <button class="action gray" onclick="window.print()">🖨️ Print / PDF</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- TAB 4: DIARY -->
-  <div id="diary" class="panel">
-    <div class="card">
-      <h2>Meri Case Diary (Saved Drafts)</h2>
-      <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Data sirf isi phone me save hota hai.</p>
-      <div id="diaryList"></div>
-    </div>
-  </div>
-
-  <footer>LegalDesk India • Free Citizen Tool • Built by Acode</footer>
+<footer>LegalDesk India • <span id="jsStatus" style="color:#f59e0b;font-weight:bold;">Loading...</span></footer>
 </div>
 
 <script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js').catch(()=>{});
-  }
+window.onerror = function(msg) {
+  var el = document.getElementById('jsStatus');
+  if (el) el.innerText = '❌ Error: ' + msg;
+};
 
-  function showTab(id, btn) {
-    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    btn.classList.add('active');
-    if (id === 'diary') renderDiary();
-  }
+function showTab(id, btn) {
+  var panels = document.querySelectorAll('.panel');
+  var btns = document.querySelectorAll('.tab-btn');
+  for (var i = 0; i < panels.length; i++) panels[i].classList.remove('active');
+  for (var j = 0; j < btns.length; j++) btns[j].classList.remove('active');
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'diary') renderDiary();
+}
 
-  const triageData = {
-    salary: {
-      title: "Unpaid Salary / Job Dues",
-      laws: ["Payment of Wages Act, 1936", "ID Act Sec 33C(2)"],
-      links: [["Shram Suvidha Portal", "https://shramsuvidha.gov.in"], ["Samadhan Portal", "https://samadhaan.msme.gov.in"]],
-      steps: [
-        "Employer ko email/registered post se 15 din ka written reminder bhejein.",
-        "Zile ke Labour Commissioner office me written complaint dein.",
-        "Online complaint Shram Suvidha / Samadhan portal par darj karein.",
-        "₹50,000+ pending ho to Labour/Civil Court me recovery case file karein."
-      ],
-      docs: ["Appointment Letter", "Salary Slips / Bank Statement", "ID Card", "WhatsApp/Email proof"]
-    },
-    fir: {
-      title: "Police FIR Darj Nahi Kar Rahi (BNSS 2023)",
-      laws: ["BNSS 2023 Sec 173 & 175", "Zero FIR Rule"],
-      links: [["eCourts", "https://ecourts.gov.in"]],
-      steps: [
-        "Kisi bhi police station me likhit complaint dein aur receipt lein.",
-        "Zero FIR kisi bhi jurisdiction me darj ho sakti hai.",
-        "SHO mana kare to SP/DCP ko Sec 173(4) BNSS ke tahat likhit shikayat bhejein.",
-        "Phir bhi na ho to Magistrate ke samne Sec 175(3) BNSS application dein."
-      ],
-      docs: ["Written Complaint Copy", "ID Proof", "Photos/Videos/Evidence", "Medical Report (agar chot)"]
-    },
-    rent: {
-      title: "Rent / Security Deposit Dispute",
-      laws: ["Transfer of Property Act", "State Rent Act"],
-      links: [["NALSA Free Legal Aid", "https://nalsa.gov.in"]],
-      steps: [
-        "Landlord ko registered post / email par 15-30 din ka Refund Notice bhejein.",
-        "Rent agreement, receipts aur bank transfer proof attach karein.",
-        "Lock-out ya force ho to police me written complaint dein.",
-        "Civil Court / Rent Controller me suit ya mediation apply karein."
-      ],
-      docs: ["Rent Agreement", "Deposit Proof", "Rent Receipts", "Property Photos"]
-    },
-    consumer: {
-      title: "Consumer Complaint (Product/Service Defect)",
-      laws: ["Consumer Protection Act, 2019"],
-      links: [["e-Daakhil Portal", "https://edaakhil.nic.in"], ["National Consumer Helpline", "https://consumerhelpline.gov.in"]],
-      steps: [
-        "Company customer care ko written complaint aur refund/replacement maangein.",
-        "e-Daakhil portal par free online complaint darj karein.",
-        "Invoice, warranty, chat proof aur defect photo upload karein.",
-        "Mediation select karein to jaldi settle ho sakta hai."
-      ],
-      docs: ["Invoice/Bill", "Warranty Card", "Defect Photo/Video", "Chat/Email proof"]
-    },
-    cheque: {
-      title: "Cheque Bounce (Sec 138 NI Act)",
-      laws: ["NI Act Sec 138"],
-      links: [["eCourts", "https://ecourts.gov.in"]],
-      steps: [
-        "Return memo aane ke 30 din ke andar Demand Notice bhejein.",
-        "Opposite party ko 15 din payment ka time milta hai.",
-        "Payment na aaye to agle 30 din me Magistrate Court me complaint karein.",
-        "Original cheque, memo aur postal receipt sambhal ke rakhein."
-      ],
-      docs: ["Original Cheque", "Bank Return Memo", "Notice Copy", "Postal Receipt", "Invoice/Debt Proof"]
-    },
-    cyber: {
-      title: "Online Fraud / Cyber Crime",
-      laws: ["IT Act 2000", "BNSS Cyber Provisions"],
-      links: [["Cybercrime Portal", "https://cybercrime.gov.in"], ["Call 1930 Helpline", "tel:1930"]],
-      steps: [
-        "Turant 1930 par call karein ya cybercrime.gov.in par complaint karein.",
-        "Bank ko call/email karke transaction freeze/chargeback request karein (24-48 hrs).",
-        "Local police station me written complaint / Zero FIR dein.",
-        "Transaction ID, UTR, number aur screenshots save karein."
-      ],
-      docs: ["Bank Statement", "UPI/UTR Screenshots", "Fraudster Mobile/UPI ID", "Chat/Call Screenshots"]
-    }
-  };
-
-  function renderTriage() {
-    const val = document.getElementById('issueSelect').value;
-    const box = document.getElementById('triageResult');
-    if (!val) { box.innerHTML = ''; return; }
-    const d = triageData[val];
-    box.innerHTML = `
-      <div class="result-box">
-        <h3>${d.title}</h3>
-        <div>${d.laws.map(l => `<span class="badge">${l}</span>`).join('')}</div>
-        <div style="margin:6px 0;">${d.links.map(l => `<a class="link-btn" target="_blank" href="${l[1]}">${l[0]} ↗</a>`).join('')}</div>
-        <h3>Kya Karein (Step-by-Step):</h3>
-        <ul>${d.steps.map(s => `<li>${s}</li>`).join('')}</ul>
-        <h3>Zaroori Documents:</h3>
-        <ul>${d.docs.map(x => `<li>${x}</li>`).join('')}</ul>
-      </div>
-    `;
-  }
-
-  const checklistData = {
-    rent: [
-      "Dono party ke naam, pata aur ID proof",
-      "Property address aur inventory list",
-      "Rent amount, due date aur payment mode",
-      "Security Deposit amount aur refund timeline",
-      "Lock-in period aur Notice Period",
-      "Maintenance, electricity, water bill zimmedari",
-      "Rent escalation clause (% yearly)",
-      "Unlawful eviction / proper notice clause"
+var triageData = {
+  salary: {
+    title: "Unpaid Salary / Job Dues",
+    laws: ["Payment of Wages Act, 1936", "ID Act Sec 33C(2)"],
+    links: [["Shram Suvidha Portal", "https://shramsuvidha.gov.in"], ["Samadhan Portal", "https://samadhaan.msme.gov.in"]],
+    steps: [
+      "Employer ko email/registered post se 15 din ka written reminder bhejein.",
+      "Zile ke Labour Commissioner office me written complaint dein.",
+      "Online complaint Shram Suvidha / Samadhan portal par darj karein.",
+      "₹50,000+ pending ho to Labour/Civil Court me recovery case file karein."
     ],
-    job: [
-      "Designation, reporting manager aur duties",
-      "CTC breakup (Basic, HRA, variable)",
-      "Probation period aur confirmation criteria",
-      "Notice period aur termination clause",
-      "PF, ESI, Gratuity aur statutory benefits",
-      "Non-compete / Confidentiality clause",
-      "Salary payment date aur delay clause",
-      "Dispute jurisdiction (City/State)"
+    docs: ["Appointment Letter", "Salary Slips / Bank Statement", "ID Card", "WhatsApp/Email proof"]
+  },
+  fir: {
+    title: "Police FIR Darj Nahi Kar Rahi (BNSS 2023)",
+    laws: ["BNSS 2023 Sec 173 & 175", "Zero FIR Rule"],
+    links: [["eCourts", "https://ecourts.gov.in"]],
+    steps: [
+      "Kisi bhi police station me likhit complaint dein aur receipt lein.",
+      "Zero FIR kisi bhi jurisdiction me darj ho sakti hai.",
+      "SHO mana kare to SP/DCP ko Sec 173(4) BNSS ke tahat likhit shikayat bhejein.",
+      "Phir bhi na ho to Magistrate ke samne Sec 175(3) BNSS application dein."
     ],
-    loan: [
-      "Lender aur Borrower KYC & address",
-      "Principal amount aur Bank Transfer proof",
-      "Interest rate aur processing fee",
-      "Repayment schedule (EMI/months)",
-      "Late payment penalty / default interest",
-      "Prepayment / foreclosure clause",
-      "Collateral / Guarantor details",
-      "Signed Promissory Note / Cheque details"
+    docs: ["Written Complaint Copy", "ID Proof", "Photos/Videos/Evidence", "Medical Report (agar chot)"]
+  },
+  rent: {
+    title: "Rent / Security Deposit Dispute",
+    laws: ["Transfer of Property Act", "State Rent Act"],
+    links: [["NALSA Free Legal Aid", "https://nalsa.gov.in"]],
+    steps: [
+      "Landlord ko registered post / email par 15-30 din ka Refund Notice bhejein.",
+      "Rent agreement, receipts aur bank transfer proof attach karein.",
+      "Lock-out ya force ho to police me written complaint dein.",
+      "Civil Court / Rent Controller me suit ya mediation apply karein."
     ],
-    freelance: [
-      "Scope of Work (SOW) aur deliverables",
-      "Total fee, milestone aur advance %",
-      "Revision limit",
-      "Payment timeline (invoice ke kitne din me)",
-      "IP/Copyright transfer full payment ke baad",
-      "Delay penalty aur cancellation policy",
-      "Confidentiality / NDA clause",
-      "Jurisdiction / Dispute resolution"
-    ]
-  };
-
-  function renderChecklist() {
-    const val = document.getElementById('docSelect').value;
-    const area = document.getElementById('checklistArea');
-    if (!val) { area.innerHTML = ''; return; }
-    const items = checklistData[val];
-    area.innerHTML = `
-      <div class="score-bar"><div id="scoreFill" class="score-fill"></div></div>
-      <div id="scoreText" style="font-size:12px;color:#94a3b8;margin-bottom:8px;">0 / ${items.length} clauses checked</div>
-      ${items.map(item => `
-        <label class="check-item">
-          <input type="checkbox" onchange="updateScore(${items.length})" />
-          <span>${item}</span>
-        </label>
-      `).join('')}
-    `;
+    docs: ["Rent Agreement", "Deposit Proof", "Rent Receipts", "Property Photos"]
+  },
+  consumer: {
+    title: "Consumer Complaint (Product/Service Defect)",
+    laws: ["Consumer Protection Act, 2019"],
+    links: [["e-Daakhil Portal", "https://edaakhil.nic.in"], ["Consumer Helpline", "https://consumerhelpline.gov.in"]],
+    steps: [
+      "Company customer care ko written complaint aur refund/replacement maangein.",
+      "e-Daakhil portal par free online complaint darj karein.",
+      "Invoice, warranty, chat proof aur defect photo upload karein.",
+      "Mediation select karein to jaldi settle ho sakta hai."
+    ],
+    docs: ["Invoice/Bill", "Warranty Card", "Defect Photo/Video", "Chat/Email proof"]
+  },
+  cheque: {
+    title: "Cheque Bounce (Sec 138 NI Act)",
+    laws: ["NI Act Sec 138"],
+    links: [["eCourts", "https://ecourts.gov.in"]],
+    steps: [
+      "Return memo aane ke 30 din ke andar Demand Notice bhejein.",
+      "Opposite party ko 15 din payment ka time milta hai.",
+      "Payment na aaye to agle 30 din me Magistrate Court me complaint karein.",
+      "Original cheque, memo aur postal receipt sambhal ke rakhein."
+    ],
+    docs: ["Original Cheque", "Bank Return Memo", "Notice Copy", "Postal Receipt", "Invoice/Debt Proof"]
+  },
+  cyber: {
+    title: "Online Fraud / Cyber Crime",
+    laws: ["IT Act 2000", "BNSS Cyber Provisions"],
+    links: [["Cybercrime Portal", "https://cybercrime.gov.in"], ["Call 1930 Helpline", "tel:1930"]],
+    steps: [
+      "Turant 1930 par call karein ya cybercrime.gov.in par complaint karein.",
+      "Bank ko call/email karke transaction freeze/chargeback request karein (24-48 hrs).",
+      "Local police station me written complaint / Zero FIR dein.",
+      "Transaction ID, UTR, number aur screenshots save karein."
+    ],
+    docs: ["Bank Statement", "UPI/UTR Screenshots", "Fraudster Mobile/UPI ID", "Chat/Call Screenshots"]
   }
+};
 
-  function updateScore(total) {
-    const checked = document.querySelectorAll('#checklistArea input[type="checkbox"]:checked').length;
-    const pct = Math.round((checked / total) * 100);
-    document.getElementById('scoreFill').style.width = pct + '%';
-    document.getElementById('scoreText').innerText = `${checked} / ${total} clauses present (${pct}% Safe)`;
+function renderTriage() {
+  var val = document.getElementById('issueSelect').value;
+  var box = document.getElementById('triageResult');
+  if (!val) { box.innerHTML = ''; return; }
+  var d = triageData[val];
+  var html = '<div class="result-box"><h3>' + d.title + '</h3><div>';
+  for (var i = 0; i < d.laws.length; i++) html += '<span class="badge">' + d.laws[i] + '</span>';
+  html += '</div><div style="margin:6px 0;">';
+  for (var k = 0; k < d.links.length; k++) html += '<a class="link-btn" target="_blank" href="' + d.links[k][1] + '">' + d.links[k][0] + ' ↗</a>';
+  html += '</div><h3>Kya Karein (Step-by-Step):</h3><ul>';
+  for (var s = 0; s < d.steps.length; s++) html += '<li>' + d.steps[s] + '</li>';
+  html += '</ul><h3>Zaroori Documents:</h3><ul>';
+  for (var x = 0; x < d.docs.length; x++) html += '<li>' + d.docs[x] + '</li>';
+  html += '</ul></div>';
+  box.innerHTML = html;
+}
+
+var checklistData = {
+  rent: ["Dono party ke naam, pata aur ID proof","Property address aur inventory list","Rent amount, due date aur payment mode","Security Deposit amount aur refund timeline","Lock-in period aur Notice Period","Maintenance, electricity, water bill zimmedari","Rent escalation clause (% yearly)","Unlawful eviction / proper notice clause"],
+  job: ["Designation, reporting manager aur duties","CTC breakup (Basic, HRA, variable)","Probation period aur confirmation criteria","Notice period aur termination clause","PF, ESI, Gratuity aur statutory benefits","Non-compete / Confidentiality clause","Salary payment date aur delay clause","Dispute jurisdiction (City/State)"],
+  loan: ["Lender aur Borrower KYC & address","Principal amount aur Bank Transfer proof","Interest rate aur processing fee","Repayment schedule (EMI/months)","Late payment penalty / default interest","Prepayment / foreclosure clause","Collateral / Guarantor details","Signed Promissory Note / Cheque details"],
+  freelance: ["Scope of Work (SOW) aur deliverables","Total fee, milestone aur advance %","Revision limit","Payment timeline (invoice ke kitne din me)","IP/Copyright transfer full payment ke baad","Delay penalty aur cancellation policy","Confidentiality / NDA clause","Jurisdiction / Dispute resolution"]
+};
+
+function renderChecklist() {
+  var val = document.getElementById('docSelect').value;
+  var area = document.getElementById('checklistArea');
+  if (!val) { area.innerHTML = ''; return; }
+  var items = checklistData[val];
+  var html = '<div class="score-bar"><div id="scoreFill" class="score-fill"></div></div><div id="scoreText" style="font-size:12px;color:#94a3b8;margin-bottom:8px;">0 / ' + items.length + ' clauses checked</div>';
+  for (var i = 0; i < items.length; i++) {
+    html += '<label class="check-item"><input type="checkbox" onchange="updateScore(' + items.length + ')" /><span>' + items[i] + '</span></label>';
   }
+  area.innerHTML = html;
+}
 
-  function generateDraft() {
-    const type = document.getElementById('draftType').value;
-    const sName = document.getElementById('senderName').value || "[Aapka Naam]";
-    const sPhone = document.getElementById('senderPhone').value || "[Mobile]";
-    const sAddr = document.getElementById('senderAddress').value || "[Aapka Pata]";
-    const oName = document.getElementById('oppName').value || "[Opposite Party]";
-    const oAddr = document.getElementById('oppAddress').value || "[Opposite Party Pata]";
-    const amt = document.getElementById('amount').value || "[Amount/Detail]";
-    const inc = document.getElementById('incident').value || "[Ghatna ka vivaran]";
-    const today = new Date().toLocaleDateString('en-IN');
+function updateScore(total) {
+  var checked = document.querySelectorAll('#checklistArea input[type="checkbox"]:checked').length;
+  var pct = Math.round((checked / total) * 100);
+  document.getElementById('scoreFill').style.width = pct + '%';
+  document.getElementById('scoreText').innerText = checked + ' / ' + total + ' clauses present (' + pct + '% Safe)';
+}
 
-    let subject = "", body = "";
-    if (type === 'salary_notice') {
-      subject = "LEGAL NOTICE FOR RECOVERY OF UNPAID SALARY / DUES";
-      body = `Under instructions from my client ${sName} (${sAddr}, Mob: ${sPhone}), I serve upon you ${oName} (${oAddr}):\n1. That my client was employed with you and discharged duties diligently.\n2. That Rs. ${amt} is due towards unpaid salary/dues.\n3. That despite repeated requests, you failed to pay.\n4. Details: ${inc}\n\nYou are called upon to pay Rs. ${amt} within 15 days, failing which legal proceedings before Labour Commissioner / Labour Court shall follow.`;
-    } else if (type === 'deposit_notice') {
-      subject = "LEGAL NOTICE FOR REFUND OF SECURITY DEPOSIT";
-      body = `To, ${oName}, ${oAddr}\n\n1. That ${sName} (${sAddr}, Mob: ${sPhone}) was a tenant for: ${amt}.\n2. That my client vacated the premises and cleared all dues.\n3. That despite requests, security deposit is not refunded.\n4. Details: ${inc}\n\nYou are directed to refund the security deposit within 15 days, failing which civil/rent proceedings shall be initiated.`;
-    } else if (type === 'fir_app') {
-      subject = "WRITTEN COMPLAINT FOR REGISTRATION OF FIR / ZERO FIR";
-      body = `To,\nThe Station House Officer / Superintendent of Police\n${oAddr}\n\nI, ${sName} (${sAddr}, Mob: ${sPhone}), wish to report a cognizable offence against ${oName} (${oAddr}):\nDetails: ${inc}\n\nPlease register FIR/Zero FIR and provide a free copy as per BNSS 2023 Sec 173/175. If no action is taken within 7 days, I shall approach the Magistrate.`;
-    } else if (type === 'cheque_notice') {
-      subject = "STATUTORY DEMAND NOTICE UNDER SECTION 138 NI ACT";
-      body = `To, ${oName}, ${oAddr}\n\n1. That you issued cheque amounting to Rs. ${amt} towards legally enforceable debt.\n2. That the cheque was dishonoured by your ban
+function generateDraft() {
+  var type = document.getElementById('draftType').value;
+  var sName = document.getElementById('senderName').value || "[Aapka Naam]";
+  var sPhone = document.getElementById('senderPhone').value || "[Mobile]";
+  var sAddr = document.getElementById('senderAddress').value || "[Aapka Pata]";
+  var oName = document.getElementById('oppName').value || "[Opposite Party]";
+  var oAddr = document.getElementById('oppAddress').value || "[Opposite Party Pata]";
+  var amt = document.getElementById('amount').value || "[Amount/Detail]";
+  var inc = document.getElementById('incident').value || "[Ghatna ka vivaran]";
+  var today = new Date().toLocaleDateString('en-IN');
+  var subject = "", body = "";
+  if (type === 'salary_notice') {
+    subject = "LEGAL NOTICE FOR RECOVERY OF UNPAID SALARY / DUES";
+    body = "Under instructions from my client " + sName + " (" + sAddr + ", Mob: " + sPhone + "), I serve upon you " + oName + " (" + oAddr + "):\n1. That my client was employed with you and discharged duties diligently.\n2. That Rs. " + amt + " is due towards unpaid salary/dues.\n3. That despite repeated requests, you failed to pay.\n4. Details: " + inc + "\n\nYou are called upon to pay Rs. " + amt + " within 15 days, failing which legal proceedings before Labour Commissioner / Labour Court shall follow.";
+  } else if (type === 'deposit_notice') {
+    subject = "LEGAL NOTICE FOR REFUND OF SECURITY DEPOSIT";
+    body = "To, " + oName + ", " + oAddr + "\n\n1. That " + sName + " (" + sAddr + ", Mob: " + sPhone + ") was a tenant for: " + amt + ".\n2. That my client vacated the premises and cleared all dues.\n3. That despite requests, security deposit is not refunded.\n4. Details: " + inc + "\n\nYou are directed to refund the security deposit within 15 days, failing which civil/rent proceedings shall be initiated.";
+  } else if (type === 'fir_app') {
+    subject = "WRITTEN COMPLAINT FOR REGISTRATION OF FIR / ZERO FIR";
+    body = "To,\nThe Station House Officer / Superintendent of Police\n" + oAddr + "\n\nI, " + sName + " (" + sAddr + ", Mob: " + sPhone + "), wish to report a cognizable offence against " + oName + " (" + oAddr + "):\nDetails: " + inc + "\n\nPlease register FIR/Zero FIR and provide a free copy as per BNSS 2023 Sec 173/175. If no action is taken within 7 days, I shall approach the Magistrate.";
+  } else if (type === 'cheque_notice') {
+    subject = "STATUTORY DEMAND NOTICE UNDER SECTION 138 NI ACT";
+    body = "To, " + oName + ", " + oAddr + "\n\n1. That you issued cheque amounting to Rs. " + amt + " towards legally enforceable debt.\n2. That the cheque was dishonoured by your bank with return memo.\n3. Details: " + inc + "\n\nThrough this notice under Sec 138 NI Act, you are called upon to pay Rs. " + amt + " within 15 days of receipt, failing which criminal complaint shall be filed before Magistrate.";
+  } else if (type === 'consumer_draft') {
+    subject = "CONSUMER COMPLAINT DRAFT (CONSUMER PROTECTION ACT 2019)";
+    body = "Before District Consumer Disputes Redressal Commission\nComplainant: " + sName + ", " + sAddr + ", Mob: " + sPhone + "\nOpposite Party: " + oName + ", " + oAddr + "\n\nSubject: Defective product/deficiency in service regarding: " + amt + "\n\nFacts: " + inc + "\n\nPrayer: Refund/Replacement of Rs. " + amt + ", compensation for mental agony and litigation costs.";
+  } else {
+    subject = "COMPLAINT FOR CYBER FRAUD / ONLINE OFFENCE";
+    body = "To,\nCyber Crime Cell / SHO\n" + oAddr + "\n\nI, " + sName + " (" + sAddr + ", Mob: " + sPhone + "), report online fraud against " + oName + " involving: " + amt + ".\nDetails: " + inc + "\n\nRequest: Freeze beneficiary account, register FIR/Zero FIR, and take action under IT Act 2000 & BNSS 2023.";
+  }
+  var fullText = subject + "\nDate: " + today + "\n\nFrom:\n" + sName + "\n" + sAddr + "\nMobile: " + sPhone + "\n\nTo:\n" + oName + "\n" + oAddr + "\n\n" + body + "\n\nSincerely,\n" + sName;
+  var out = document.getElementById('draftOutput');
+  out.innerText = fullText;
+  out.style.display = 'block';
+  document.getElementById('draftButtons').style.display = 'block';
+}
+
+function copyDraft() {
+  var text = document.getElementById('draftOutput').innerText;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(function(){ alert('Draft copy ho gaya!'); });
+  } else {
+    alert('Copy support nahi hai, manually copy karein.');
+  }
+}
+
+function shareWhatsApp() {
+  var text = encodeURIComponent(document.getElementById('draftOutput').innerText);
+  window.open('https://wa.me/?text=' + text, '_blank');
+}
+
+function saveToDiary() {
+  var text = document.getElementById('draftOutput').innerText;
+  if (!text) return;
+  var diary = JSON.parse(localStorage.getItem('legaldesk_diary') || '[]');
+  diary.unshift({
+      var diary = JSON.parse(localStorage.getItem('legaldesk_diary') || '[]');
+  diary.unshift({ date: new Date().toLocaleString('en-IN'), text: text });
+  localStorage.setItem('legaldesk_diary', JSON.stringify(diary.slice(0, 20)));
+  alert('Diary me save ho gaya! Tab 4 me dekhein.');
+}
+
+function renderDiary() {
+  var list = document.getElementById('diaryList');
+  var diary = JSON.parse(localStorage.getItem('legaldesk_diary') || '[]');
+  if (!diary.length) {
+    list.innerHTML = '<p style="font-size:13px;color:var(--muted);">Abhi koi draft save nahi hua hai.</p>';
+    return;
+  }
+  var html = '';
+  for (var i = 0; i < diary.length; i++) {
+    html += '<div class="diary-item"><strong>' + diary[i].date + '</strong><pre>' + diary[i].text + '</pre><button class="action red" onclick="deleteDiary(' + i + ')">Delete</button></div>';
+  }
+  list.innerHTML = html;
+}
+
+function deleteDiary(idx) {
+  var diary = JSON.parse(localStorage.getItem('legaldesk_diary') || '[]');
+  diary.splice(idx, 1);
+  localStorage.setItem('legaldesk_diary', JSON.stringify(diary));
+  renderDiary();
+}
+
+document.getElementById('jsStatus').innerText = '✅ App Ready';
+</script>
+</body>
+</html>
