@@ -199,23 +199,23 @@ window.TRIAGE_DATA = {
       steps: ["Verify challan photo/location on e-Challan portal using vehicle number.", "For wrong/duplicate challan, raise online grievance or object before Traffic Police/Court.", "Keep DL/RC in DigiLocker/mParivahan (legally valid).", "For court challan, file appearance/plea in Traffic Court."],
       docs: ["Challan Copy/Number", "RC & DL Copy", "Insurance/PUC", "Proof of payment/vehicle sale (if disputed)"]
     }
-  }
-  pf: {
-  hi: {
-    title: "PF / EPFO पैसे नहीं निकल रहे",
-    laws: ["EPF Act, 1952", "EPFO Grievance Portal"],
-    links: [["EPFO Member Portal", "https://unifiedportal-mem.epfindia.gov.in"], ["EPFiGMS Grievance", "https://epfigms.gov.in"]],
-    steps: ["UAN और KYC (Aadhaar/Bank/PAN) EPFO portal पर verify/seed करें।", "Employer से exit date/form 11 ya 19 update करवाएं।", "Online claim raise करें; reject होने पर reason check करें।", "EPFiGMS पर grievance दर्ज करें या Regional PF Commissioner को written complaint दें।"],
-    docs: ["UAN & Password", "Aadhaar/Bank/PAN KYC", "Cancelled Cheque/Passbook", "Joining/Resignation proof"]
   },
-  en: {
-    title: "PF / EPFO Withdrawal Issue",
-    laws: ["EPF Act, 1952", "EPFO Grievance Portal"],
-    links: [["EPFO Member Portal", "https://unifiedportal-mem.epfindia.gov.in"], ["EPFiGMS Grievance", "https://epfigms.gov.in"]],
-    steps: ["Verify/seed UAN and KYC (Aadhaar/Bank/PAN) on EPFO portal.", "Ask employer to update exit date / Form 11 or 19.", "Raise online claim; if rejected, check reason.", "File grievance on EPFiGMS or written complaint to Regional PF Commissioner."],
-    docs: ["UAN & Password", "Aadhaar/Bank/PAN KYC", "Cancelled Cheque/Passbook", "Joining/Resignation proof"]
+  pf: {
+    hi: {
+      title: "PF / EPFO पैसे नहीं निकल रहे",
+      laws: ["EPF Act, 1952", "EPFO Grievance Portal"],
+      links: [["EPFO Member Portal", "https://unifiedportal-mem.epfindia.gov.in"], ["EPFiGMS Grievance", "https://epfigms.gov.in"]],
+      steps: ["UAN और KYC (Aadhaar/Bank/PAN) EPFO portal पर verify/seed करें।", "Employer से exit date/form 11 ya 19 update करवाएं।", "Online claim raise करें; reject होने पर reason check करें।", "EPFiGMS पर grievance दर्ज करें या Regional PF Commissioner को written complaint दें।"],
+      docs: ["UAN & Password", "Aadhaar/Bank/PAN KYC", "Cancelled Cheque/Passbook", "Joining/Resignation proof"]
+    },
+    en: {
+      title: "PF / EPFO Withdrawal Issue",
+      laws: ["EPF Act, 1952", "EPFO Grievance Portal"],
+      links: [["EPFO Member Portal", "https://unifiedportal-mem.epfindia.gov.in"], ["EPFiGMS Grievance", "https://epfigms.gov.in"]],
+      steps: ["Verify/seed UAN and KYC (Aadhaar/Bank/PAN) on EPFO portal.", "Ask employer to update exit date / Form 11 or 19.", "Raise online claim; if rejected, check reason.", "File grievance on EPFiGMS or written complaint to Regional PF Commissioner."],
+      docs: ["UAN & Password", "Aadhaar/Bank/PAN KYC", "Cancelled Cheque/Passbook", "Joining/Resignation proof"]
+    }
   }
-},
 };
 
 window.CHECKLIST_DATA = {
