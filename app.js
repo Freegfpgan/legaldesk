@@ -299,7 +299,7 @@ function renderCrm(){
   var q = (document.getElementById('crmSearch') ? document.getElementById('crmSearch').value : '').trim().toLowerCase();
   var arr = getCrm().filter(function(c){
     if(!q) return true;
-    return (c.name+' '+c.phone+' '+c.opp+' '+c.court+' '+c.note).toLowerCase().indexOf(q) !== -1;
+    return (c.name+' '+c.phone+' '+c.opp+' '+c.court+' '+c.caseNo+' '+c.note).toLowerCase().indexOf(q) !== -1;
   });
   if(!arr.length){
     box.innerHTML = '<div class="sub-card">Koi client save nahi hai.</div>';
@@ -308,16 +308,47 @@ function renderCrm(){
   var h = '';
   arr.forEach(function(c){
     var cls = c.status === 'Closed' ? 'badge-crm closed' : 'badge-crm';
-    h += '<div class="sub-card"><div><span class="'+cls+'">'+c.status+'</span> <strong>'+c.name+'</strong></div>' +
+    h += '<div class="sub-card">' +
+      '<div><span class="'+cls+'">'+(c.status||'Active')+'</span> <strong>'+c.name+'</strong></div>' +
       '<div style="color:#cbd5e1;font-size:12.5px;margin-top:4px;">Opp: '+(c.opp||'—')+' | Court: '+(c.court||'—')+'</div>' +
-      '<div style="color:#cbd5e1;font-size:12.5px;">Mob: '+(c.phone||'—')+' | Next: '+(c.next||'—')+'</div>' +
-      '<div style="color:#94a3b8;font-size:12px;margin-top:4px;">'+(c.note||'')+'</div>' +
+      '<div style="color:#cbd5e1;font-size:12.5px;">Mob: '+(c.phone||'—')+(c.caseNo?' | Case: '+c.caseNo:'')+'</div>' +
+      '<div style="color:#cbd5e1;font-size:12.5px;">Next: '+(c.next||'—')+(c.nextNote?' ('+c.nextNote+')':'')+'</div>' +
+      '<div style="color:#94a3b8;font-size:12px;margin-top:4px;white-space:pre-wrap;">'+(c.note||'')+'</div>' +
       '<div style="margin-top:6px;">' +
+      '<a class="link-btn" href="#" onclick="copyCrmBrief('+c.id+');return false;">📋 Copy Brief</a>' +
+      '<a class="link-btn" style="background:#25D366;color:#000;" href="#" onclick="shareCrmBrief('+c.id+');return false;">🟢 WhatsApp</a>' +
       (c.next ? '<a class="link-btn" href="#" onclick="exportCrmIcs('+c.id+');return false;">📅 .ics</a>' : '') +
       '<a class="link-btn" style="background:#475569;" href="#" onclick="deleteCrm('+c.id+');return false;">Delete</a>' +
       '</div></div>';
   });
   box.innerHTML = h;
+}
+
+function buildCrmBrief(c){
+  return 'CLIENT CASE BRIEF\nDate: '+new Date().toLocaleDateString('en-IN')+
+    '\n\nClient: '+(c.name||'—')+
+    '\nMobile: '+(c.phone||'—')+
+    '\nOpposite Party: '+(c.opp||'—')+
+    '\nCourt / Forum: '+(c.court||'—')+
+    '\nCase / FIR No: '+(c.caseNo||'—')+
+    '\nStatus: '+(c.status||'Active')+
+    '\nNext Date: '+(c.next||'—')+(c.nextNote?' ('+c.nextNote+')':'')+
+    '\n\nFacts / Notes:\n'+(c.note||'—')+
+    '\n\nChecklist: ID Proof | Cause documents | Notices | Affidavit | Vakalatnama';
+}
+
+function copyCrmBrief(id){
+  var c = getCrm().filter(function(x){ return x.id === id; })[0];
+  if(!c) return;
+  var txt = buildCrmBrief(c);
+  if(navigator.clipboard){ navigator.clipboard.writeText(txt).then(function(){ alert('Case Brief copied!'); }); }
+  else alert(txt);
+}
+
+function shareCrmBrief(id){
+  var c = getCrm().filter(function(x){ return x.id === id; })[0];
+  if(!c) return;
+  window.open('https://wa.me/?text='+encodeURIComponent(buildCrmBrief(c)),'_blank');
 }
 
 function deleteCrm(id){
