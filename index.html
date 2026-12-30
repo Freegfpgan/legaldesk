@@ -21,7 +21,6 @@
   <div class="tabs">
     <button class="tab-btn active" onclick="showTab('triage',this)"></button>
     <button class="tab-btn" onclick="showTab('checklist',this)"></button>
-    <button class="tab-btn" onclick="showTab('draft',this)"></button>
     <button class="tab-btn" onclick="showTab('diary',this)"></button>
     <button class="tab-btn" onclick="showTab('advocate',this)"></button>
     <button class="tab-btn" onclick="showTab('lawlib',this)" id="lawTabBtn"></button>
@@ -82,49 +81,7 @@
     </div>
   </div>
 
-  <!-- 3. DRAFT -->
-  <div id="draft" class="panel">
-    <div class="card">
-      <h2 id="draftH"></h2>
-      <select id="draftType">
-        <option value="salary_notice">Legal Notice - Unpaid Salary</option>
-        <option value="deposit_notice">Legal Notice - Security Deposit</option>
-        <option value="fir_app">Complaint - FIR Refusal</option>
-        <option value="cheque_notice">Notice - Cheque Bounce Sec 138</option>
-        <option value="consumer_draft">Consumer Complaint Draft</option>
-        <option value="cyber_draft">Cyber Crime Complaint Draft</option>
-        <option value="reply_notice">Reply to Legal Notice</option>
-        <option value="eviction_reply">Reply to Rent Eviction Notice</option>
-        <option value="rti_app">RTI Application (Sec 6)</option>
-        <option value="maintenance_app">Maintenance Application (BNSS 144)</option>
-        <option value="money_recovery">Money Recovery / Udhaar Notice</option>
-        <option value="bank_complaint">Bank / RBI Ombudsman Complaint</option>
-        <option value="bail_app">Bail / Anticipatory Bail Application</option>
-        <option value="mact_claim">Motor Accident Claim Notice</option>
-        <option value="posh_complaint">POSH / Workplace Harassment Complaint</option>
-      </select>
-      <div class="row">
-        <div><label>Name</label><input id="senderName" placeholder="Rahul Sharma" /></div>
-        <div><label>Mobile</label><input id="senderPhone" placeholder="98XXXXXXXX" /></div>
-      </div>
-      <label>Your Address</label><input id="senderAddress" placeholder="House, City, State, PIN" />
-      <div class="row">
-        <div><label>Opposite Party</label><input id="oppName" placeholder="ABC Pvt Ltd / Landlord" /></div>
-        <div><label>Amount (₹) / Detail</label><input id="amount" placeholder="25000" /></div>
-      </div>
-      <label>Opposite Address</label><input id="oppAddress" placeholder="Office / Landlord Address" />
-      <label>Facts / Details</label><textarea id="incident" rows="2" placeholder="Date and details..."></textarea>
-      <button class="action" id="genDraftBtn" onclick="generateDraft()"></button>
-      <div id="draftOutput" class="draft-output" style="display:none;"></div>
-      <div id="draftButtons" style="display:none;margin-top:7px;">
-        <button class="action green" id="copyBtn" onclick="copyDraft()"></button>
-        <button class="action" id="saveBtn" onclick="saveToDiary()"></button>
-        <button class="action gray" id="printBtn" onclick="window.print()"></button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 4. DIARY -->
+  <!-- 3. DIARY -->
   <div id="diary" class="panel">
     <div class="card">
       <h2 id="diaryH"></h2>
@@ -133,16 +90,17 @@
     </div>
   </div>
 
-  <!-- 5. ADVOCATE DESK -->
+  <!-- 4. ADVOCATE DESK -->
   <div id="advocate" class="panel">
     <div class="card" id="advCard">
       <h2 id="advH"></h2>
       <p id="advNote" style="font-size:12px;color:#fde68a;margin-bottom:10px;"></p>
       <div class="subtabs" id="advSubtabs">
         <button class="sub-btn active" onclick="showSub('limPanel',this)">Limitation Calc</button>
-        <button class="sub-btn" onclick="showSub('courtPanel',this)">Court Drafts</button>
+        <button class="sub-btn" onclick="showSub('draftsPanel',this)">Drafts</button>
       </div>
 
+      <!-- Limitation -->
       <div id="limPanel" class="subpanel active">
         <h3 id="limH"></h3>
         <label id="limCaseL"></label>
@@ -172,28 +130,59 @@
         <div id="limCustomOut" style="margin-top:6px;"></div>
       </div>
 
-      <div id="courtPanel" class="subpanel">
-        <h3 id="courtH"></h3>
-        <label id="courtTypeL"></label>
-        <select id="courtType">
-          <option value="vakalatnama">Vakalatnama</option>
-          <option value="affidavit">Affidavit (General)</option>
-          <option value="sec175">Sec 175(3) BNSS Application</option>
+      <!-- Unified Drafts (Citizen Notices + Court Drafts) -->
+      <div id="draftsPanel" class="subpanel">
+        <h3 id="draftH"></h3>
+        <label>Draft Type</label>
+        <select id="draftType">
+          <option value="salary_notice">Legal Notice - Unpaid Salary</option>
+          <option value="deposit_notice">Legal Notice - Security Deposit</option>
+          <option value="fir_app">Complaint - FIR Refusal (Police/SP)</option>
+          <option value="cheque_notice">Notice - Cheque Bounce Sec 138</option>
+          <option value="consumer_draft">Consumer Complaint Draft</option>
+          <option value="cyber_draft">Cyber Crime Complaint Draft</option>
+          <option value="reply_notice">Reply to Legal Notice</option>
+          <option value="eviction_reply">Reply to Rent Eviction Notice</option>
+          <option value="rti_app">RTI Application (Sec 6)</option>
+          <option value="maintenance_app">Maintenance Application (BNSS 144)</option>
+          <option value="money_recovery">Money Recovery / Udhaar Notice</option>
+          <option value="bank_complaint">Bank / RBI Ombudsman Complaint</option>
+          <option value="bail_app">Bail / Anticipatory Bail Application</option>
+          <option value="mact_claim">Motor Accident Claim Notice (MACT)</option>
+          <option value="posh_complaint">POSH / Workplace Harassment Complaint</option>
+          <option value="vakalatnama">Court Draft - Vakalatnama</option>
+          <option value="affidavit">Court Draft - Affidavit</option>
+          <option value="sec175">Court Draft - Sec 175(3) BNSS Application</option>
         </select>
-        <label>Client / Applicant</label><input id="cvClient" placeholder="Client Name" />
-        <label>Opposite Party</label><input id="cvOpp" placeholder="Opposite Party" />
-        <label>Court Name</label><input id="cvCourt" placeholder="Court of Magistrate / District Court" />
-        <button class="action" onclick="genCourtDraft()">Generate Court Draft</button>
-        <div id="advDraftOutput" class="draft-output" style="display:none;"></div>
-        <div style="margin-top:7px;">
-          <button class="action green" onclick="copyAdvDraft()">📋 Copy</button>
-          <button class="action" onclick="saveAdvDraft()">💾 Save to Diary</button>
+
+        <div class="grid2">
+          <div><label>Client / Sender Name</label><input id="senderName" placeholder="Client Name" /></div>
+          <div><label>Mobile</label><input id="senderPhone" placeholder="98XXXXXXXX" /></div>
+        </div>
+        <label>Client Address / Place</label>
+        <input id="senderAddress" placeholder="House, City, State, PIN" />
+
+        <div class="grid2">
+          <div><label>Opposite Party / Respondent</label><input id="oppName" placeholder="Opposite Party" /></div>
+          <div><label>Amount (₹) / Case or FIR No.</label><input id="amount" placeholder="25000 / FIR No." /></div>
+        </div>
+        <label>Opposite Address / Court Name</label>
+        <input id="oppAddress" placeholder="Opposite Address / Court of Magistrate" />
+        <label>Facts / Details / Relief</label>
+        <textarea id="incident" rows="3" placeholder="Tareekh, ghatna aur details likhein..."></textarea>
+
+        <button class="action" id="genDraftBtn" onclick="generateDraft()"></button>
+        <div id="draftOutput" class="draft-output" style="display:none;"></div>
+        <div id="draftButtons" style="display:none;margin-top:7px;">
+          <button class="action green" id="copyBtn" onclick="copyDraft()"></button>
+          <button class="action" id="saveBtn" onclick="saveToDiary()"></button>
+          <button class="action gray" id="printBtn" onclick="window.print()"></button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 6. LAW LIBRARY -->
+  <!-- 5. LAW LIBRARY -->
   <div id="lawlib" class="panel">
     <div class="card">
       <h2 id="lawH">कानून: Books PDF & Helplines</h2>
@@ -215,7 +204,7 @@
     </div>
   </div>
 
-  <!-- 7. CASE TRACKER (CNR ONLY) -->
+  <!-- 6. CASE TRACKER (CNR ONLY) -->
   <div id="casetrack" class="panel">
     <div class="card" style="border:1px solid var(--accent);">
       <h2>🔍 CNR Number से Turant Case Status</h2>
