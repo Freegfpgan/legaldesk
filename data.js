@@ -216,7 +216,6 @@ window.TRIAGE_DATA = {
       docs: ["UAN & Password", "Aadhaar/Bank/PAN KYC", "Cancelled Cheque/Passbook", "Joining/Resignation proof"]
     }
   },
-  ,
 maintenance: {
   hi: {
     title: "परिवार / भरण-पोषण / गुज़ारा भत्ता नहीं मिल रहा (BNSS 144)",
