@@ -120,7 +120,34 @@ function generateDraft(){
   } else if(type==='consumer_draft'){
     sub="CONSUMER COMPLAINT DRAFT (CONSUMER PROTECTION ACT 2019)";
     body="Before District Consumer Disputes Redressal Commission\nComplainant: "+sName+", "+sAddr+", Mob: "+sPhone+"\nOpposite Party: "+oName+", "+oAddr+"\n\nSubject: Defective product/deficiency in service regarding "+amt+"\n\nFacts: "+inc+"\n\nPrayer: Refund/Replacement of Rs. "+amt+", compensation for mental agony and litigation costs.";
-  } else {
+  } else if(type==='reply_notice'){
+  sub="REPLY TO LEGAL NOTICE";
+  body="To,\n"+oName+"\n"+oAddr+"\n\n1. I, "+sName+" ("+sAddr+", Mob: "+sPhone+"), have received your legal notice regarding: "+amt+".\n2. The allegations made therein are denied in toto.\n3. Details of my reply: "+inc+"\n\nPlease note that no liability is admitted, and any further action will be contested as per law.\n\nSincerely,\n"+sName;
+} else if(type==='eviction_reply'){
+  sub="REPLY TO RENT EVICTION / LANDLORD NOTICE";
+  body="To,\n"+oName+"\n"+oAddr+"\n\n1. I, "+sName+", tenant of property: "+amt+", reply to your notice.\n2. All rent dues have been paid / disputed as follows: "+inc+"\n3. You cannot evict without due legal process under applicable Rent Act.\n\nPlease resolve the matter mutually, failing which appropriate legal remedies shall be availed.";
+} else if(type==='rti_app'){
+  sub="APPLICATION UNDER RIGHT TO INFORMATION ACT, 2005 (SEC 6)";
+  body="To,\nThe Public Information Officer (PIO)\n"+oName+"\n"+oAddr+"\n\n1. Name & Address of Applicant: "+sName+", "+sAddr+", Mob: "+sPhone+".\n2. Details of information sought: "+inc+"\n3. Period of information: "+amt+"\n\nPlease provide the requested information within 30 days as per RTI Act 2005, failing which First Appeal under Sec 19 shall be preferred.";
+} else if(type==='maintenance_app'){
+  sub="APPLICATION FOR MAINTENANCE UNDER BNSS 2023 SEC 144";
+  body="Before the Hon'ble Magistrate / Family Court\n\nApplicant: "+sName+", "+sAddr+", Mob: "+sPhone+"\nOpposite Party: "+oName+", "+oAddr+"\n\n1. Applicant is legally entitled to maintenance from Opposite Party.\n2. Opposite Party has failed to provide maintenance despite sufficient means.\n3. Monthly requirement / dues: Rs. "+amt+"\n4. Details: "+inc+"\n\nPrayer: Direct Opposite Party to pay monthly maintenance and interim relief.";
+} else if(type==='money_recovery'){
+  sub="LEGAL NOTICE FOR RECOVERY OF MONEY / UDHAAR";
+  body="To,\n"+oName+"\n"+oAddr+"\n\n1. That you borrowed Rs. "+amt+" from me on/for: "+inc+".\n2. Despite repeated requests, you have failed to repay the amount.\n3. Please treat this as final notice.\n\nYou are called upon to repay Rs. "+amt+" within 15 days, failing which civil recovery suit shall be filed before competent Court.";
+} else if(type==='bank_complaint'){
+  sub="COMPLAINT TO BANK / RBI OMBUDSMAN";
+  body="To,\nThe Grievance Redressal Officer / Banking Ombudsman\n"+oName+"\n"+oAddr+"\n\nComplainant: "+sName+", "+sAddr+", Mob: "+sPhone+"\n\nSubject: Complaint regarding bank/loan app issue of Rs. "+amt+"\n\nDetails: "+inc+"\n\nRequest: Resolve the issue, reverse wrongful charges/freeze account, and take action against recovery harassment under RBI Fair Practices Code.";
+} else if(type==='bail_app'){
+  sub="BAIL / ANTICIPATORY BAIL APPLICATION (BNSS 2023)";
+  body="Before the Hon'ble Sessions / High Court\n\nApplicant/Accused: "+sName+", "+sAddr+", Mob: "+sPhone+"\nCase/FIR Details: "+oName+" / "+amt+"\n\n1. Applicant is innocent and falsely implicated.\n2. Facts: "+inc+"\n3. Applicant is ready to abide by all conditions.\n\nPrayer: Grant bail / anticipatory bail in the interest of justice under BNSS Sec 480/482/483.";
+} else if(type==='mact_claim'){
+  sub="NOTICE / CLAIM FOR MOTOR ACCIDENT COMPENSATION (MACT)";
+  body="To,\n"+oName+"\n"+oAddr+"\n\n1. That on the date of incident, a motor accident occurred due to rash/negligent driving involving your vehicle: "+amt+".\n2. Details of injury/loss: "+inc+"\n3. Claimant: "+sName+", "+sAddr+", Mob: "+sPhone+".\n\nYou are called upon to settle the claim / provide insurance details, failing which MACT petition under MV Act Sec 166 shall be filed.";
+} else if(type==='posh_complaint'){
+  sub="COMPLAINT OF SEXUAL HARASSMENT AT WORKPLACE (POSH ACT 2013)";
+  body="To,\nThe Presiding Officer, Internal Committee (IC) / Local Committee\n"+oName+"\n"+oAddr+"\n\nComplainant: "+sName+", "+sAddr+", Mob: "+sPhone+"\nRespondent: "+amt+"\n\n1. A workplace sexual harassment incident occurred as detailed: "+inc+"\n2. Request: Conduct inquiry under POSH Act 2013, provide interim relief/safety, and recommend action.";
+} else {
     sub="COMPLAINT FOR CYBER FRAUD / ONLINE OFFENCE";
     body="To,\nCyber Crime Cell / SHO\n"+oAddr+"\n\nI, "+sName+" ("+sAddr+", Mob: "+sPhone+"), report online fraud against "+oName+" involving "+amt+".\nDetails: "+inc+"\n\nRequest: Freeze beneficiary account, register FIR/Zero FIR under IT Act 2000 & BNSS 2023.";
   }
