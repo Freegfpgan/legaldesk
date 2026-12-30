@@ -207,36 +207,29 @@
   </div>
 
   <!-- 6. LAW LIBRARY & MAPPER -->
-  <div id="lawlib" class="panel">
-    <div class="card">
-      <h2 id="lawH">कानून: Section Mapper & Books PDF</h2>
-      <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">Purani ↔ Nayi dhara (IPC/CrPC/IEA ↔ BNS/BNSS/BSA) aur 7 कानूनी किताबें।</p>
+<div id="lawlib" class="panel">
+  <div class="card">
+    <h2 id="lawH">कानून: Books PDF & Helplines</h2>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">7 मुख्य कानूनी किताबें (हिंदी/English PDF) और ज़रूरी हेल्पलाइन नंबर।</p>
 
-      <div class="subtabs" id="lawSubtabs">
-        <button class="sub-btn active" onclick="showSub('mapPanel',this)">Section Mapper</button>
-        <button class="sub-btn" onclick="showSub('bookPanel',this)">7 Books PDF</button>
-        <button class="sub-btn" onclick="showSub('helplinePanel',this)">Helplines & Free Aid</button>
-      </div>
+    <div class="subtabs" id="lawSubtabs" style="grid-template-columns:1fr 1fr;">
+      <button class="sub-btn active" onclick="showSub('bookPanel',this)">7 Books PDF</button>
+      <button class="sub-btn" onclick="showSub('helplinePanel',this)">Helplines & Numbers</button>
+    </div>
 
-      <div id="mapPanel" class="subpanel active">
-        <label>Section / Keyword खोजें (जैसे: 420, 498A, 154, FIR, 65B)</label>
-        <input id="mapSearch" placeholder="420 / 154 / 498A / cheating / FIR" oninput="renderMapper()" />
-        <div id="mapResult"></div>
-      </div>
+    <div id="bookPanel" class="subpanel active">
+      <p style="font-size:12px;color:#fde68a;margin-bottom:8px;">नीचे Hindi/English PDF पर टैप करके सीधे डाउनलोड करें। (PDF फाइलें <code>pdfs/</code> फोल्डर में होनी चाहिए।)</p>
+      <div id="bookList"></div>
+    </div>
 
-      <div id="bookPanel" class="subpanel">
-        <p style="font-size:12px;color:#fde68a;margin-bottom:8px;">Official India Code / Legislative portal links se सीधे किताब का पेज/PDF खोलें।</p>
-        <div id="bookList"></div>
-      </div>
-
-      <div id="helplinePanel" class="subpanel">
-        <label>हेल्पलाइन खोजें (जैसे: 1930, 181, NALSA, Cyber, Women)</label>
-        <input id="helplineSearch" placeholder="Search helpline or category..." oninput="renderHelplines()" />
-        <h3 style="margin-top:12px;">📞 ज़रूरी हेल्पलाइन नंबर (Tap to Call)</h3>
-        <div id="helplineList"></div>
-      </div>
+    <div id="helplinePanel" class="subpanel">
+      <label>हेल्पलाइन खोजें (जैसे: 1930, 181, NALSA, Cyber, Women)</label>
+      <input id="helplineSearch" placeholder="Search helpline or category..." oninput="renderHelplines()" />
+      <h3 style="margin-top:12px;">📞 ज़रूरी हेल्पलाइन नंबर (Tap to Call)</h3>
+      <div id="helplineList"></div>
     </div>
   </div>
+</div>
 
   <!-- 7. CASE TRACKER (CNR ONLY) -->
   <div id="casetrack" class="panel">
