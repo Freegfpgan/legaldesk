@@ -395,17 +395,19 @@ function initAdvocateExtras(){
       div.className = 'subpanel';
       if(t.id === 'crmPanel'){
         div.innerHTML =
-          '<h3>Multi-Client CRM (Offline)</h3>' +
-          '<div class="grid2"><div><label>Client Name</label><input id="crmName" placeholder="Client Name" /></div>' +
-          '<div><label>Mobile</label><input id="crmPhone" placeholder="98XXXXXXXX" /></div></div>' +
-          '<div class="grid2"><div><label>Opposite Party</label><input id="crmOpp" placeholder="Opposite" /></div>' +
-          '<div><label>Court / Forum</label><input id="crmCourt" placeholder="Court" /></div></div>' +
-          '<div class="grid2"><div><label>Status</label><select id="crmStatus"><option>Active</option><option>New</option><option>Closed</option></select></div>' +
-          '<div><label>Next Follow-up Date</label><input type="date" id="crmNext" /></div></div>' +
-          '<label>Notes / Stage</label><textarea id="crmNote" rows="2" placeholder="Facts, next step..."></textarea>' +
-          '<button class="action" onclick="addCrmClient()">💾 Add Client</button>' +
-          '<label style="margin-top:10px;">Search Clients</label><input id="crmSearch" placeholder="Search name/court..." oninput="renderCrm()" />' +
-          '<div id="crmList" style="margin-top:8px;"></div>';
+  '<h3>CRM & Case Brief (Offline)</h3>' +
+  '<div class="grid2"><div><label>Client Name</label><input id="crmName" placeholder="Client Name" /></div>' +
+  '<div><label>Mobile</label><input id="crmPhone" placeholder="98XXXXXXXX" /></div></div>' +
+  '<div class="grid2"><div><label>Opposite Party</label><input id="crmOpp" placeholder="Opposite" /></div>' +
+  '<div><label>Court / Forum</label><input id="crmCourt" placeholder="District Court / Labour Court" /></div></div>' +
+  '<div class="grid2"><div><label>Case / FIR No. (optional)</label><input id="crmCase" placeholder="Case/FIR/CNR No." /></div>' +
+  '<div><label>Status</label><select id="crmStatus"><option>Active</option><option>New</option><option>Closed</option></select></div></div>' +
+  '<div class="grid2"><div><label>Next Follow-up / Hearing Date</label><input type="date" id="crmNext" /></div>' +
+  '<div><label>Next Date Priority (optional)</label><input id="crmNextNote" placeholder="e.g. Evidence / Argument" /></div></div>' +
+  '<label>Facts / Case Notes</label><textarea id="crmNote" rows="3" placeholder="Brief facts, relief, documents checklist..."></textarea>' +
+  '<button class="action" onclick="addCrmClient()">💾 Add Client & Brief</button>' +
+  '<label style="margin-top:10px;">Search Clients</label><input id="crmSearch" placeholder="Search name/opp/court/case..." oninput="renderCrm()" />' +
+  '<div id="crmList" style="margin-top:8px;"></div>';
       } else if(t.id === 'icsPanel'){
         div.innerHTML =
           '<h3>Hearing Reminder (.ics Calendar Export)</h3>' +
