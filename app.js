@@ -16,7 +16,6 @@ function setLang(l){
   document.getElementById('draftH').innerText = t.draftH;
   document.getElementById('genDraftBtn').innerText = t.genBtn;
   document.getElementById('copyBtn').innerText = t.copyBtn;
-  document.getElementById('waBtn').innerText = t.waBtn;
   document.getElementById('saveBtn').innerText = t.saveBtn;
   document.getElementById('printBtn').innerText = t.printBtn;
   document.getElementById('diaryH').innerText = t.diaryH;
@@ -37,7 +36,6 @@ function setLang(l){
   renderTriage(); renderChecklist(); renderDiary();
   if(typeof renderMapper === 'function') renderMapper();
   if(typeof renderBooks === 'function') renderBooks();
-  if(typeof renderFreeAid === 'function') renderFreeAid();
   if(typeof renderHelplines === 'function') renderHelplines();
 }
 
@@ -138,10 +136,6 @@ function copyDraft(){
   else alert('Select and copy manually.');
 }
 
-function shareWhatsApp(){
-  window.open('https://wa.me/?text='+encodeURIComponent(document.getElementById('draftOutput').innerText),'_blank');
-}
-
 function saveToDiaryText(txt){
   if(!txt) return;
   var diary=JSON.parse(localStorage.getItem('legaldesk_diary')||'[]');
@@ -225,7 +219,7 @@ function genCourtDraft(){
 function copyAdvDraft(){ if(navigator.clipboard) navigator.clipboard.writeText(document.getElementById('advDraftOutput').innerText); alert('Copied!'); }
 function saveAdvDraft(){ saveToDiaryText(document.getElementById('advDraftOutput').innerText); }
 
-/* ================= ADVOCATE EXTRAS (CRM / ICS / FEE / CUSTOM LIM) ================= */
+/* ================= ADVOCATE EXTRAS ================= */
 function downloadIcs(title, dateStr, details){
   if(!dateStr){ alert('Date select karein.'); return; }
   var d = dateStr.replace(/-/g, '');
@@ -469,20 +463,6 @@ function renderBooks(){
   box.innerHTML = h;
 }
 
-function renderFreeAid(){
-  var box = document.getElementById('freeAidBox');
-  if(!box || typeof FREE_AID_INFO === 'undefined') return;
-  var d = FREE_AID_INFO[lang] || FREE_AID_INFO.en;
-  var h = '<div class="result-box"><h3>'+d.title+'</h3><div style="font-size:12px;color:#fde68a;margin:4px 0;">कौन पात्र है (Eligibility):</div><ul>';
-  d.who.forEach(function(w){ h += '<li>'+w+'</li>'; });
-  h += '</ul><div style="font-size:12px;color:#fde68a;margin:4px 0;">कैसे अप्लाई करें (Steps):</div><ul>';
-  d.steps.forEach(function(s){ h += '<li>'+s+'</li>'; });
-  h += '</ul><a class="link-btn" target="_blank" href="https://nalsa.gov.in">🌐 NALSA Portal ↗</a>';
-  h += '<a class="link-btn" target="_blank" href="https://nalat.nic.in">⚖️ Lok Adalat ↗</a>';
-  h += '<a class="link-btn" target="_blank" href="https://edaakhil.nic.in">🛒 e-Daakhil ↗</a></div>';
-  box.innerHTML = h;
-}
-
 function renderHelplines(){
   var listBox = document.getElementById('helplineList');
   var searchEl = document.getElementById('helplineSearch');
@@ -511,10 +491,37 @@ function renderHelplines(){
   listBox.innerHTML = h;
 }
 
+/* ================= CNR CASE STATUS (7. मेरा केस) ================= */
+function getCnrValue(){
+  var el = document.getElementById('quickCnr');
+  if(!el) return '';
+  var v = (el.value || '').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(v.length !== 16){
+    alert('CNR 16 अक्षरों का होना चाहिए (जैसे MHAU010012342023)।');
+    return '';
+  }
+  return v;
+}
+
+function openCnrDirect(){
+  var cnr = getCnrValue();
+  if(!cnr) return;
+  window.open('https://ecourtsindia.com/cnr/' + cnr, '_blank');
+}
+
+function openOfficialEcourts(){
+  var cnr = getCnrValue();
+  if(!cnr) return;
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(cnr);
+  }
+  alert('CNR copy हो गया: ' + cnr + '\nअब eCourts पेज पर CNR paste करें और CAPTCHA भरें।');
+  window.open('https://services.ecourts.gov.in/ecourtindia_v6/', '_blank');
+}
+
 /* ================= INIT ================= */
 initAdvocateExtras();
 renderMapper();
 renderBooks();
-renderFreeAid();
 renderHelplines();
 document.getElementById('jsStatus').innerText = '✅ App Ready v2.0';
