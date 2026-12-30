@@ -2,7 +2,7 @@ window.UI_TEXT = {
   hi: {
     sub: "Nagrik Self-Help + Advocate Practice Desk (BCI Rule 36 Compliant)",
     disc: "Disclaimer: Yeh tool sirf kanooni jankari, self-help aur practice utility ke liye hai. Koi advocate-client relationship ya solicitation nahi hai.",
-    tabs: ["1. समस्या", "2. जांच", "3. ड्राफ्ट", "4. डायरी", "5. Advocate"],
+    tabs: ["1. समस्या", "2. जांच", "3. ड्राफ्ट", "4. डायरी", "5. Advocate", "6. कानून", "7. मेरा केस"],
     triageH: "अपनी कानूनी समस्या चुनें",
     triageL: "समस्या श्रेणी:",
     stepsH: "क्या करें (Step-by-Step):",
