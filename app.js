@@ -273,21 +273,24 @@ function addCrmClient(){
   if(!name){ alert('Client Name likhein.'); return; }
   var arr = getCrm();
   arr.unshift({
-    id: Date.now(), name: name,
+    id: Date.now(),
+    name: name,
     phone: (document.getElementById('crmPhone').value || '').trim(),
     opp: (document.getElementById('crmOpp').value || '').trim(),
     court: (document.getElementById('crmCourt').value || '').trim(),
+    caseNo: (document.getElementById('crmCase').value || '').trim(),
     status: document.getElementById('crmStatus').value,
     next: document.getElementById('crmNext').value,
+    nextNote: (document.getElementById('crmNextNote').value || '').trim(),
     note: (document.getElementById('crmNote').value || '').trim()
   });
   saveCrm(arr);
-  document.getElementById('crmName').value = '';
-  document.getElementById('crmPhone').value = '';
-  document.getElementById('crmOpp').value = '';
-  document.getElementById('crmCourt').value = '';
-  document.getElementById('crmNote').value = '';
+  ['crmName','crmPhone','crmOpp','crmCourt','crmCase','crmNextNote','crmNote'].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.value = '';
+  });
   renderCrm();
+  alert('Client save ho gaya!');
 }
 
 function renderCrm(){
