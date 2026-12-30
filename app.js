@@ -4,34 +4,41 @@ window.onerror = function(m){ var s=document.getElementById('jsStatus'); if(s) s
 function setLang(l){
   lang = l;
   var t = UI_TEXT[lang];
-  document.getElementById('langBtn').innerText = lang === 'hi' ? 'English' : 'हिंदी';
-  document.getElementById('subTitle').innerText = t.sub;
-  document.getElementById('discText').innerText = t.disc;
+  
+  // हर एलिमेंट को पहले चेक करो, फिर innerText सेट करो
+  var el = document.getElementById('langBtn'); if(el) el.innerText = lang === 'hi' ? 'English' : 'हिंदी';
+  el = document.getElementById('subTitle'); if(el) el.innerText = t.sub;
+  el = document.getElementById('discText'); if(el) el.innerText = t.disc;
+  
   var btns = document.querySelectorAll('.tab-btn');
-  for(var i=0;i<t.tabs.length && i<btns.length;i++) btns[i].innerText = t.tabs[i];
-  document.getElementById('triageH').innerText = t.triageH;
-  document.getElementById('triageL').innerText = t.triageL;
-  document.getElementById('checkH').innerText = t.checkH;
-  document.getElementById('docL').innerText = t.docL;
-  document.getElementById('draftH').innerText = t.draftH;
-  document.getElementById('genDraftBtn').innerText = t.genBtn;
-  document.getElementById('copyBtn').innerText = t.copyBtn;
-  document.getElementById('saveBtn').innerText = t.saveBtn;
-  document.getElementById('printBtn').innerText = t.printBtn;
-  document.getElementById('diaryH').innerText = t.diaryH;
-  document.getElementById('diarySub').innerText = t.diarySub;
-  document.getElementById('advH').innerText = t.advH;
-  document.getElementById('advNote').innerText = t.advNote;
+  for(var i=0; i<t.tabs.length && i<btns.length; i++) btns[i].innerText = t.tabs[i];
+  
+  el = document.getElementById('triageH'); if(el) el.innerText = t.triageH;
+  el = document.getElementById('triageL'); if(el) el.innerText = t.triageL;
+  el = document.getElementById('checkH'); if(el) el.innerText = t.checkH;
+  el = document.getElementById('docL'); if(el) el.innerText = t.docL;
+  el = document.getElementById('draftH'); if(el) el.innerText = t.draftH;
+  el = document.getElementById('genDraftBtn'); if(el) el.innerText = t.genBtn;
+  el = document.getElementById('copyBtn'); if(el) el.innerText = t.copyBtn;
+  el = document.getElementById('saveBtn'); if(el) el.innerText = t.saveBtn;
+  el = document.getElementById('printBtn'); if(el) el.innerText = t.printBtn;
+  el = document.getElementById('diaryH'); if(el) el.innerText = t.diaryH;
+  el = document.getElementById('diarySub'); if(el) el.innerText = t.diarySub;
+  el = document.getElementById('advH'); if(el) el.innerText = t.advH;
+  el = document.getElementById('advNote'); if(el) el.innerText = t.advNote;
+  
   var sb = document.querySelectorAll('#advSubtabs .sub-btn');
-  for(var j=0;j<t.subTabs.length && j<sb.length;j++) sb[j].innerText = t.subTabs[j];
-  document.getElementById('limH').innerText = t.limH;
-  document.getElementById('limCaseL').innerText = t.limCaseL;
-  document.getElementById('limDateL').innerText = t.limDateL;
-  document.getElementById('limBtn').innerText = t.limBtn;
-  document.getElementById('courtH').innerText = t.courtH;
-  document.getElementById('courtTypeL').innerText = t.courtTypeL;
-  var lawH = document.getElementById('lawH');
-  if(lawH) lawH.innerText = lang === 'hi' ? 'कानून: Books PDF & Helplines' : 'Laws: Books PDF & Helplines';
+  for(var j=0; j<t.subTabs.length && j<sb.length; j++) sb[j].innerText = t.subTabs[j];
+  
+  el = document.getElementById('limH'); if(el) el.innerText = t.limH;
+  el = document.getElementById('limCaseL'); if(el) el.innerText = t.limCaseL;
+  el = document.getElementById('limDateL'); if(el) el.innerText = t.limDateL;
+  el = document.getElementById('limBtn'); if(el) el.innerText = t.limBtn;
+  el = document.getElementById('courtH'); if(el) el.innerText = t.courtH;
+  el = document.getElementById('courtTypeL'); if(el) el.innerText = t.courtTypeL;
+  
+  el = document.getElementById('lawH'); if(el) el.innerText = lang === 'hi' ? 'कानून: Books PDF & Helplines' : 'Laws: Books PDF & Helplines';
+  
   renderTriage(); renderChecklist(); renderDiary();
   if(typeof renderBooks === 'function') renderBooks();
   if(typeof renderHelplines === 'function') renderHelplines();
