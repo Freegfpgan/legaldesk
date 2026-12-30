@@ -1,458 +1,182 @@
-// LegalDesk India v3.1 Module
-// Includes: Adhikar Card Generator, Voice Input, Advocate CRM, .ics Reminder,
-// Court Fee Calc, PDF Merge+Page Numbers, Chamber Profile, Limitation Plus,
-// PWA Install, Error Toast & Update Checker.
 (function(){
-  var APP_VER = 'v3.1-pro';
-
-  // ---------- Styles ----------
-  var st = document.createElement('style');
-  st.innerHTML = `
-    .v31-btn-mic{background:#334155;color:#38bdf8;border:1px solid #38bdf8;border-radius:8px;padding:5px 9px;font-size:12px;font-weight:700;cursor:pointer;margin-top:4px}
-    .v31-btn-mic.rec{background:#dc2626;color:#fff;border-color:#fca5a5;animation:pulse 1s infinite}
-    @keyframes pulse{0%{opacity:1}50%{opacity:.55}100%{opacity:1}}
-    .v31-card{background:#0f172a;border:1px solid #334155;border-radius:9px;padding:10px;margin-bottom:8px;font-size:13px}
-    .v31-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-    .v31-badge{display:inline-block;font-size:10.5px;padding:2px 7px;border-radius:99px;background:#0369a1;color:#e0f2fe;font-weight:700}
-    .v31-badge.closed{background:#475569;color:#cbd5e1}
-    .v31-toast{position:fixed;left:8px;right:8px;top:8px;z-index:120;background:#7f1d1d;color:#fecaca;border:1px solid #ef4444;border-radius:9px;padding:9px 11px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.5);display:none}
-    .v31-toast.show{display:block}
-    .v31-float{position:fixed;left:12px;bottom:64px;z-index:40;background:#16a34a;color:#fff;border:none;border-radius:99px;padding:10px 13px;font-weight:800;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:pointer}
-    .v31-float.rec{background:#dc2626}
-    .v31-modal{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:100;display:none;padding:12px;overflow-y:auto}
-    .v31-modal.open{display:block}
-    .v31-modal-box{background:#1e293b;border:1px solid #38bdf8;border-radius:12px;max-width:640px;margin:20px auto;padding:14px;color:#f8fafc}
-    .v31-adv-panel{display:none}
-    .v31-adv-panel.active{display:block}
-    .v31-mic-inline{display:flex;justify-content:flex-end;margin-top:3px}
-  `;
+  var VER='v3.1';
+  var st=document.createElement('style');
+  st.innerHTML='.v31-card{background:#0f172a;border:1px solid #334155;border-radius:9px;padding:9px;margin-bottom:7px;font-size:13px}.v31-grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px}.v31-toast{position:fixed;left:8px;right:8px;top:8px;z-index:120;background:#7f1d1d;color:#fecaca;border:1px solid #ef4444;border-radius:9px;padding:8px;font-size:12px;display:none}.v31-toast.show{display:block}.v31-fab{position:fixed;left:10px;bottom:62px;z-index:40;background:#16a34a;color:#fff;border:none;border-radius:99px;padding:9px 12px;font-weight:800;font-size:12px;box-shadow:0 4px 12px rgba(0,0,0,.5)}.v31-fab.rec{background:#dc2626}.v31-modal{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:100;display:none;padding:12px;overflow-y:auto}.v31-modal.open{display:block}.v31-mbox{background:#1e293b;border:1px solid #38bdf8;border-radius:12px;max-width:620px;margin:20px auto;padding:12px;color:#f8fafc}.v31-mic{background:#334155;color:#38bdf8;border:1px solid #38bdf8;border-radius:8px;padding:4px 8px;font-size:12px;font-weight:700;margin-top:4px}';
   document.head.appendChild(st);
 
-  // ---------- Error Logging Toast (Tech Point 7) ----------
-  var toast = document.createElement('div');
-  toast.id = 'v31ErrorToast';
-  toast.className = 'v31-toast';
-  document.body.appendChild(toast);
-  var toastTimer = null;
-  function showError(msg){
-    toast.innerText = '⚠️ App Error: ' + msg + ' (Copy karke report karein)';
-    toast.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 8000);
-  }
-  window.addEventListener('error', function(e){ showError(e.message || 'Script error'); });
-  window.addEventListener('unhandledrejection', function(e){ showError(String(e.reason || 'Promise error')); });
+  var toast=document.createElement('div'); toast.className='v31-toast'; document.body.appendChild(toast);
+  function err(m){ toast.innerText='⚠️ '+m; toast.classList.add('show'); setTimeout(function(){toast.classList.remove('show');},6000); }
+  window.addEventListener('error',function(e){ err(e.message||'Error'); });
+  window.addEventListener('unhandledrejection',function(e){ err(String(e.reason||'Promise error')); });
 
-  // ---------- Voice Input (Citizen Point 4) ----------
-  var lastField = null;
-  document.addEventListener('focusin', function(e){
-    var t = e.target;
-    if(t && (t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && t.type !== 'date' && t.type !== 'checkbox'))) {
-      lastField = t;
-    }
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition, rec=null, isRec=false, lastIn=null;
+  document.addEventListener('focusin',function(e){ var t=e.target; if(t&&(t.tagName==='TEXTAREA'||(t.tagName==='INPUT'&&t.type!=='date'&&t.type!=='checkbox'))) lastIn=t; });
+  function stopV(){ if(rec){try{rec.stop();}catch(e){}} isRec=false; var b=document.getElementById('v31Fab'); if(b){b.classList.remove('rec'); b.innerText='🎤 बोलें';} }
+  function startV(field){
+    if(!SR){ alert('Voice support nahi hai, Chrome use karein.'); return; }
+    if(isRec){ stopV(); return; }
+    var f=field||lastIn; if(!f){ alert('Pehle text box par tap karein, phir mic dabayein.'); return; }
+    rec=new SR(); rec.lang=(typeof lang!=='undefined'&&lang==='en')?'en-IN':'hi-IN';
+    rec.onstart=function(){ isRec=true; var b=document.getElementById('v31Fab'); if(b){b.classList.add('rec'); b.innerText='⏹ रोकें';} };
+    rec.onresult=function(ev){ f.value=(f.value?f.value+' ':'')+ev.results[0][0].transcript; };
+    rec.onerror=function(ev){ err('Voice: '+ev.error); stopV(); };
+    rec.onend=function(){ stopV(); };
+    rec.start();
+  }
+  ['incident','inFacts','ctNote'].forEach(function(id){
+    var el=document.getElementById(id); if(!el||el.dataset.v31m) return; el.dataset.v31m='1';
+    var b=document.createElement('button'); b.className='v31-mic'; b.innerText='🎤 बोलकर भरें'; b.onclick=function(){startV(el);};
+    el.parentNode.insertBefore(b,el.nextSibling);
   });
+  var fab=document.createElement('button'); fab.id='v31Fab'; fab.className='v31-fab'; fab.innerText='🎤 बोलें'; fab.onclick=function(){startV(null);}; document.body.appendChild(fab);
 
-  var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  var recognition = null, isRec = false, recField = null;
-
-  function stopVoice(){
-    if(recognition){
-      try { recognition.stop(); } catch(e){}
-    }
-    isRec = false;
-    var fb = document.getElementById('v31FloatMic');
-    if(fb){ fb.classList.remove('rec'); fb.innerText = '🎤 बोलें'; }
+  function wrapTxt(c,t,x,y,mw,lh){ var w=String(t||'').split(/\s+/), l=''; for(var i=0;i<w.length;i++){ var tl=l?l+' '+w[i]:w[i]; if(c.measureText(tl).width>mw&&l){ c.fillText(l,x,y); l=w[i]; y+=lh; } else l=tl; } if(l){ c.fillText(l,x,y); y+=lh; } return y; }
+  function makeCard(){
+    var sel=document.getElementById('issueSelect'), key=sel?sel.value:'';
+    if(!key){ alert('Pehle 1. समस्या me problem select karein.'); return; }
+    var d=(typeof TRIAGE_DATA!=='undefined'&&TRIAGE_DATA[key])?(TRIAGE_DATA[key][lang]||TRIAGE_DATA[key].en):null;
+    var cv=document.createElement('canvas'); cv.width=900; cv.height=1200; var c=cv.getContext('2d');
+    c.fillStyle='#0f172a'; c.fillRect(0,0,900,1200); c.fillStyle='#1d4ed8'; c.fillRect(0,0,900,140);
+    c.fillStyle='#fff'; c.font='bold 38px sans-serif'; c.fillText('⚖️ LegalDesk India — Adhikar Card',36,65);
+    c.font='24px sans-serif'; c.fillStyle='#dbeafe'; c.fillText('Free Citizen Legal Self-Help Card',36,108);
+    var y=200; c.fillStyle='#38bdf8'; c.font='bold 34px sans-serif'; y=wrapTxt(c,(d&&d.title)||'कानूनी जानकारी',36,y,820,44)+14;
+    if(d&&d.laws){ c.fillStyle='#e0f2fe'; c.font='bold 23px sans-serif'; y=wrapTxt(c,'धारा/कानून: '+d.laws.join(' • '),36,y,820,32)+12; }
+    c.fillStyle='#fde68a'; c.font='bold 26px sans-serif'; c.fillText('क्या करें:',36,y+10); y+=52;
+    c.fillStyle='#f8fafc'; c.font='23px sans-serif';
+    var steps=(d&&d.steps)||[]; for(var i=0;i<steps.length&&i<6;i++){ y=wrapTxt(c,(i+1)+'. '+steps[i],36,y,820,32)+8; }
+    if(d&&d.docs&&y<960){ c.fillStyle='#86efac'; c.font='bold 24px sans-serif'; c.fillText('ज़रूरी दस्तावेज़:',36,y+10); y+=44; c.fillStyle='#e2e8f0'; c.font='21px sans-serif'; y=wrapTxt(c,d.docs.join(' | '),36,y,820,30); }
+    c.fillStyle='#0b1220'; c.fillRect(0,1080,900,120); c.fillStyle='#fbbf24'; c.font='bold 23px sans-serif'; c.fillText('Helplines: 112 • 15100 (Legal Aid) • 1930 (Cyber)',36,1128);
+    c.fillStyle='#94a3b8'; c.font='19px sans-serif'; c.fillText('Self-help only (BCI Rule 36 Compliant)',36,1168);
+    var url=cv.toDataURL('image/png'); window._v31Card=url;
+    openModal('<h3>🖼️ Adhikar Card Ready</h3><img src="'+url+'" style="width:100%;border-radius:8px;margin:8px 0;"/><a class="action green" style="display:block;text-align:center;text-decoration:none;" download="adhikar-card.png" href="'+url+'">📥 Download PNG</a><a class="action wa" style="display:block;text-align:center;text-decoration:none;margin-top:6px;" target="_blank" href="https://wa.me/?text='+encodeURIComponent('LegalDesk Adhikar Card: https://freegfpgan.github.io/legaldesk/')+'">🟢 WhatsApp</a><button class="action gray" onclick="document.getElementById(\'v31Modal\').classList.remove(\'open\')">Close</button>');
   }
 
-  function startVoice(targetField){
-    if(!SpeechRec){
-      alert('Is browser me Voice Input support nahi hai. Chrome use karein.');
-      return;
-    }
-    if(isRec){ stopVoice(); return; }
-    recField = targetField || lastField;
-    if(!recField){
-      alert('Pehle kisi Text/Textarea box par tap karke cursor rakhein, phir mic dabayein.');
-      return;
-    }
-    try {
-      recognition = new SpeechRec();
-      var curLang = (typeof lang !== 'undefined') ? lang : 'hi';
-      recognition.lang = (curLang === 'en') ? 'en-IN' : 'hi-IN';
-      recognition.interimResults = false;
-      recognition.maxAlternatives = 1;
-      recognition.onstart = function(){
-        isRec = true;
-        var fb = document.getElementById('v31FloatMic');
-        if(fb){ fb.classList.add('rec'); fb.innerText = '⏹ रोकें'; }
-      };
-      recognition.onresult = function(ev){
-        var text = ev.results[0][0].transcript;
-        if(recField){
-          var existing = recField.value ? recField.value + ' ' : '';
-          recField.value = existing + text;
-        }
-      };
-      recognition.onerror = function(ev){
-        showError('Voice: ' + ev.error);
-        stopVoice();
-      };
-      recognition.onend = function(){ stopVoice(); };
-      recognition.start();
-    } catch(err){
-      showError('Mic start nahi hua: ' + err.message);
-      stopVoice();
-    }
+  function openModal(html){
+    var m=document.getElementById('v31Modal');
+    if(!m){ m=document.createElement('div'); m.id='v31Modal'; m.className='v31-modal'; m.innerHTML='<div class="v31-mbox" id="v31MBox"></div>'; m.onclick=function(e){if(e.target===m)m.classList.remove('open');}; document.body.appendChild(m); }
+    document.getElementById('v31MBox').innerHTML=html; m.classList.add('open');
   }
 
-  function injectVoiceButtons(){
-    // Inline mic for main textareas
-    var ids = ['incident','inFacts','ctNote'];
-    ids.forEach(function(id){
-      var el = document.getElementById(id);
-      if(!el || el.dataset.v31Mic) return;
-      el.dataset.v31Mic = '1';
-      var wrap = document.createElement('div');
-      wrap.className = 'v31-mic-inline';
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'v31-btn-mic';
-      b.innerText = '🎤 बोलकर भरें';
-      b.onclick = function(){ startVoice(el); };
-      wrap.appendChild(b);
-      el.parentNode.insertBefore(wrap, el.nextSibling);
-    });
-
-    // Floating mic button
-    if(!document.getElementById('v31FloatMic')){
-      var fb = document.createElement('button');
-      fb.id = 'v31FloatMic';
-      fb.className = 'v31-float';
-      fb.innerText = '🎤 बोलें';
-      fb.onclick = function(){ startVoice(null); };
-      document.body.appendChild(fb);
-    }
+  function dlIcs(title,date,desc){
+    if(!date){ alert('Date select karein.'); return; }
+    var d=date.replace(/-/g,'');
+    var ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:'+Date.now()+'@ld\r\nDTSTAMP:'+d+'T090000Z\r\nDTSTART;VALUE=DATE:'+d+'\r\nDTEND;VALUE=DATE:'+d+'\r\nSUMMARY:'+(title||'Hearing')+'\r\nDESCRIPTION:'+(desc||'').replace(/\n/g,'\\n')+'\r\nEND:VEVENT\r\nEND:VCALENDAR';
+    var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})); a.download='legaldesk-reminder.ics'; a.click();
   }
 
-  // ---------- Adhikar Card Generator (Citizen Point 3) ----------
-  function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight){
-    var words = String(text || '').split(/\s+/);
-    var line = '';
-    for(var n=0; n<words.length; n++){
-      var testLine = line ? line + ' ' + words[n] : words[n];
-      if(ctx.measureText(testLine).width > maxWidth && line){
-        ctx.fillText(line, x, y);
-        line = words[n];
-        y += lineHeight;
-      } else {
-        line = testLine;
+  function injectAdv(){
+    var card=document.querySelector('#advocate .card'), subs=document.querySelector('#advocate .subtabs');
+    if(!card||!subs) return;
+    var tabs=[['crmP','CRM Clients'],['icsP','Reminder .ics'],['feeP','Court Fee'],['pdfP','PDF Merge'],['chP','Chamber Profile']];
+    tabs.forEach(function(t){
+      if(!document.getElementById('v31tab_'+t[0])){
+        var b=document.createElement('button'); b.className='sub-btn'; b.innerText=t[1]; b.id='v31tab_'+t[0];
+        b.onclick=function(){ document.querySelectorAll('#advocate .subpanel').forEach(function(p){p.classList.remove('active');}); document.querySelectorAll('#advocate .sub-btn').forEach(function(x){x.classList.remove('active');}); document.getElementById(t[0]).classList.add('active'); b.classList.add('active'); if(t[0]==='crmP') v31RenderCrm(); if(t[0]==='chP') loadChamber(); };
+        subs.appendChild(b);
       }
-    }
-    if(line) { ctx.fillText(line, x, y); y += lineHeight; }
-    return y;
-  }
-
-  function openAdhikarCard(){
-    var box = document.querySelector('#triageResult .result-box');
-    if(!box){
-      alert('Pehle 1. समस्या tab me koi problem select karein.');
-      return;
-    }
-    var issueSel = document.getElementById('issueSelect');
-    var key = issueSel ? issueSel.value : '';
-    var d = (typeof TRIAGE_DATA !== 'undefined' && TRIAGE_DATA[key]) ? (TRIAGE_DATA[key][lang] || TRIAGE_DATA[key].en) : null;
-    var title = d ? d.title : 'कानूनी जानकारी';
-    var laws = d ? (d.laws || []).join(' • ') : '';
-    var steps = d ? (d.steps || []) : [];
-    var docs = d ? (d.docs || []) : [];
-
-    // Draw on Canvas 900 x 1200 (High Res)
-    var cv = document.createElement('canvas');
-    cv.width = 900; cv.height = 1200;
-    var ctx = cv.getContext('2d');
-
-    // Background
-    ctx.fillStyle = '#0f172a';
-    ctx.fillRect(0, 0, 900, 1200);
-    // Header banner
-    ctx.fillStyle = '#1d4ed8';
-    ctx.fillRect(0, 0, 900, 150);
-    ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 42px sans-serif';
-    ctx.fillText('⚖️ LegalDesk India — Adhikar Card', 40, 68);
-    ctx.font = '26px sans-serif';
-    ctx.fillStyle = '#dbeafe';
-    ctx.fillText('Free Citizen Legal Self-Help Card', 40, 112);
-
-    // Title
-    var y = 210;
-    ctx.fillStyle = '#38bdf8';
-    ctx.font = 'bold 36px sans-serif';
-    y = wrapCanvasText(ctx, title, 40, y, 820, 46);
-
-    // Laws badge text
-    if(laws){
-      ctx.fillStyle = '#e0f2fe';
-      ctx.font = 'bold 24px sans-serif';
-      y = wrapCanvasText(ctx, 'कानून/धारा: ' + laws, 40, y + 12, 820, 34) + 12;
-    }
-
-    // Steps
-    ctx.fillStyle = '#fde68a';
-    ctx.font = 'bold 28px sans-serif';
-    ctx.fillText('क्या करें (Step-by-Step):', 40, y + 15);
-    y += 58;
-    ctx.fillStyle = '#f8fafc';
-    ctx.font = '25px sans-serif';
-    for(var i=0; i<steps.length && i<6; i++){
-      y = wrapCanvasText(ctx, (i+1) + '. ' + steps[i], 40, y, 820, 34);
-      y += 8;
-    }
-
-    // Docs
-    if(docs.length && y < 960){
-      ctx.fillStyle = '#86efac';
-      ctx.font = 'bold 26px sans-serif';
-      ctx.fillText('ज़रूरी दस्तावेज़:', 40, y + 15);
-      y += 48;
-      ctx.fillStyle = '#e2e8f0';
-      ctx.font = '23px sans-serif';
-      y = wrapCanvasText(ctx, docs.join(' | '), 40, y, 820, 32);
-    }
-
-    // Footer
-    ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 1080, 900, 120);
-    ctx.fillStyle = '#fbbf24';
-    ctx.font = 'bold 24px sans-serif';
-    ctx.fillText('Helplines: 112 (Emergency) • 15100 (Free Legal Aid) • 1930 (Cyber)', 40, 1128);
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = '20px sans-serif';
-    ctx.fillText('Self-help only (BCI Rule 36 Compliant) • freegfpgan.github.io/legaldesk', 40, 1168);
-
-    var dataUrl = cv.toDataURL('image/png');
-
-    // Modal preview
-    var m = document.getElementById('v31Modal');
-    if(!m){
-      m = document.createElement('div');
-      m.id = 'v31Modal';
-      m.className = 'v31-modal';
-      m.innerHTML = '<div class="v31-modal-box" id="v31ModalBox"></div>';
-      m.onclick = function(e){ if(e.target === m) m.classList.remove('open'); };
-      document.body.appendChild(m);
-    }
-    var mb = document.getElementById('v31ModalBox');
-    mb.innerHTML = '<h3>📄 Adhikar Card Ready</h3>' +
-      '<img src="' + dataUrl + '" style="width:100%;border-radius:8px;border:1px solid #334155;margin:8px 0;" />' +
-      '<button class="action green" onclick="v31DownloadCard()">📥 Download PNG</button>' +
-      '<button class="action wa" onclick="v31ShareCardText()">🟢 WhatsApp Par Bhejein</button>' +
-      '<button class="action gray" onclick="document.getElementById(\'v31Modal\').classList.remove(\'open\')">Close</button>';
-    window._v31CardUrl = dataUrl;
-    window._v31CardText = title + '\n' + box.innerText + '\nHelpline: 15100 / 1930 / 112\nLegalDesk: https://freegfpgan.github.io/legaldesk/';
-    m.classList.add('open');
-  }
-
-  function v31DownloadCard(){
-    if(!window._v31CardUrl) return;
-    var a = document.createElement('a');
-    a.href = window._v31CardUrl;
-    a.download = 'adhikar-card.png';
-    a.click();
-  }
-  function v31ShareCardText(){
-    window.open('https://wa.me/?text=' + encodeURIComponent(window._v31CardText || ''), '_blank');
-  }
-
-  // ---------- Chamber Profile Auto-fill (Adv Point 5) ----------
-  function getChamber(){
-    return JSON.parse(localStorage.getItem('legaldesk_chamber') || '{}');
-  }
-  function saveChamberProfile(){
-    var p = {
-      name: (document.getElementById('chName').value || '').trim(),
-      bar: (document.getElementById('chBar').value || '').trim(),
-      addr: (document.getElementById('chAddr').value || '').trim(),
-      phone: (document.getElementById('chPhone').value || '').trim(),
-      court: (document.getElementById('chCourt').value || '').trim()
-    };
-    localStorage.setItem('legaldesk_chamber', JSON.stringify(p));
-    alert('Chamber profile save ho gaya!');
-    renderChamberForm();
-  }
-  function renderChamberForm(){
-    var p = getChamber();
-    if(document.getElementById('chName')) document.getElementById('chName').value = p.name || '';
-    if(document.getElementById('chBar')) document.getElementById('chBar').value = p.bar || '';
-    if(document.getElementById('chAddr')) document.getElementById('chAddr').value = p.addr || '';
-    if(document.getElementById('chPhone')) document.getElementById('chPhone').value = p.phone || '';
-    if(document.getElementById('chCourt')) document.getElementById('chCourt').value = p.court || '';
-  }
-  function applyChamberToDraftFields(){
-    var p = getChamber();
-    if(!p.name){ alert('Pehle Chamber Profile save karein.'); return; }
-    if(document.getElementById('senderName')) document.getElementById('senderName').value = p.name + (p.bar ? ' (Reg: ' + p.bar + ')' : '');
-    if(document.getElementById('senderPhone')) document.getElementById('senderPhone').value = p.phone || '';
-    if(document.getElementById('senderAddress')) document.getElementById('senderAddress').value = p.addr || '';
-    if(document.getElementById('cvClient')) document.getElementById('cvClient').value = p.name || '';
-    if(document.getElementById('cvCourt')) document.getElementById('cvCourt').value = p.court || '';
-    alert('Advocate profile fields me auto-fill ho gaya!');
-  }
-  function applyChamberToCourtDraft(){
-    var p = getChamber();
-    if(!p.name) return;
-    var out = document.getElementById('advDraftOutput');
-    if(out && out.innerText){
-      out.innerText = out.innerText + '\n\n---\nAdvocate: ' + p.name + (p.bar ? ' | Bar Reg: ' + p.bar : '') + '\n' + (p.addr || '') + ' | Mob: ' + (p.phone || '');
-    }
-  }
-
-  // ---------- .ics Calendar Export (Adv Point 1) ----------
-  function downloadIcs(title, dateStr, details){
-    if(!dateStr){ alert('Date select karein.'); return; }
-    var d = dateStr.replace(/-/g, '');
-    var ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//LegalDesk India//EN\r\nBEGIN:VEVENT\r\n' +
-      'UID:' + Date.now() + '@legaldesk\r\n' +
-      'DTSTAMP:' + d + 'T090000Z\r\n' +
-      'DTSTART;VALUE=DATE:' + d + '\r\n' +
-      'DTEND;VALUE=DATE:' + d + '\r\n' +
-      'SUMMARY:' + (title || 'Court Hearing / Deadline') + '\r\n' +
-      'DESCRIPTION:' + (details || 'LegalDesk India Reminder').replace(/\n/g, '\\n') + '\r\n' +
-      'END:VEVENT\r\nEND:VCALENDAR';
-    var blob = new Blob([ics], {type:'text/calendar'});
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'legaldesk-reminder.ics';
-    a.click();
-  }
-
-  function exportCaseIcs(){
-    var t = document.getElementById('ctNo') ? document.getElementById('ctNo').value : '';
-    var c = document.getElementById('ctCourt') ? document.getElementById('ctCourt').value : '';
-    var n = document.getElementById('ctNext') ? document.getElementById('ctNext').value : '';
-    var adv = document.getElementById('ctAdv') ? document.getElementById('ctAdv').value : '';
-    downloadIcs('Hearing: ' + (t || 'Case'), n, 'Court: ' + c + '\nCase: ' + t + '\nAdvocate: ' + adv);
-  }
-
-  // ---------- Multi-Client CRM (Adv Point 2) ----------
-  function getCrm(){
-    return JSON.parse(localStorage.getItem('legaldesk_crm') || '[]');
-  }
-  function saveCrm(arr){
-    localStorage.setItem('legaldesk_crm', JSON.stringify(arr.slice(0, 200)));
-  }
-  function addCrmClient(){
-    var name = (document.getElementById('crmName').value || '').trim();
-    if(!name){ alert('Client Name likhein.'); return; }
-    var arr = getCrm();
-    arr.unshift({
-      id: Date.now(),
-      name: name,
-      phone: (document.getElementById('crmPhone').value || '').trim(),
-      opp: (document.getElementById('crmOpp').value || '').trim(),
-      court: (document.getElementById('crmCourt').value || '').trim(),
-      status: document.getElementById('crmStatus').value,
-      next: document.getElementById('crmNext').value,
-      note: (document.getElementById('crmNote').value || '').trim()
+      if(!document.getElementById(t[0])){
+        var d=document.createElement('div'); d.id=t[0]; d.className='subpanel';
+        if(t[0]==='crmP') d.innerHTML='<h3>Client CRM</h3><div class="v31-grid2"><div><label>Client</label><input id="crmName"/></div><div><label>Mobile</label><input id="crmPhone"/></div></div><div class="v31-grid2"><div><label>Opposite</label><input id="crmOpp"/></div><div><label>Court</label><input id="crmCourt"/></div></div><div class="v31-grid2"><div><label>Status</label><select id="crmStatus"><option>Active</option><option>New</option><option>Closed</option></select></div><div><label>Next Date</label><input type="date" id="crmNext"/></div></div><label>Note</label><textarea id="crmNote" rows="2"></textarea><button class="action" onclick="v31AddCrm()">💾 Add Client</button><input id="crmSearch" placeholder="Search..." oninput="v31RenderCrm()" style="margin-top:8px;"/><div id="crmList" style="margin-top:8px;"></div>';
+        else if(t[0]==='icsP') d.innerHTML='<h3>Hearing .ics</h3><label>Title</label><input id="icsTitle" placeholder="Hearing / Deadline"/><label>Date</label><input type="date" id="icsDate"/><label>Details</label><textarea id="icsDesc" rows="2"></textarea><button class="action" onclick="v31DlIcs()">📅 Download .ics</button>';
+        else if(t[0]==='feeP') d.innerHTML='<h3>Court Fee Calc (Approx)</h3><label>Claim Amount ₹</label><input type="number" id="feeAmt" placeholder="100000"/><div class="v31-grid2"><div><label>State</label><select id="feeState"><option value="gen">General</option><option value="delhi">Delhi</option><option value="mh">Maharashtra</option><option value="up">UP</option></select></div><div><label>Type</label><select id="feeType"><option value="civil">Civil Suit</option><option value="consumer">Consumer</option><option value="cheque">Cheque 138</option></select></div></div><button class="action" onclick="v31CalcFee()">Calculate</button><div id="feeOut" style="margin-top:8px;"></div>';
+        else if(t[0]==='pdfP') d.innerHTML='<h3>PDF Merge + Page Numbers</h3><p style="font-size:12px;color:#94a3b8;">PDF ya Photos chunein—sab 1 PDF me merge honge aur "Page X of Y" lagega.</p><input type="file" id="pdfFiles" multiple accept="application/pdf,image/*"/><button class="action" onclick="v31MergePdf()">📎 Merge & Download PDF</button><div id="pdfStatus" style="margin-top:6px;font-size:12px;color:#fde68a;"></div>';
+        else if(t[0]==='chP') d.innerHTML='<h3>Advocate Chamber Profile</h3><label>Advocate Name</label><input id="chName"/><label>Bar Reg No</label><input id="chBar"/><label>Chamber Address</label><input id="chAddr"/><div class="v31-grid2"><div><label>Mobile</label><input id="chPhone"/></div><div><label>Default Court</label><input id="chCourt"/></div></div><button class="action green" onclick="v31SaveChamber()">💾 Save</button><button class="action" onclick="v31FillChamber()">⚡ Draft Me Auto-fill</button>';
+        card.appendChild(d);
+      }
     });
-    saveCrm(arr);
-    document.getElementById('crmName').value = '';
-    document.getElementById('crmPhone').value = '';
-    document.getElementById('crmOpp').value = '';
-    document.getElementById('crmCourt').value = '';
-    document.getElementById('crmNote').value = '';
-    renderCrm();
-  }
-  function renderCrm(){
-    var box = document.getElementById('crmList');
-    if(!box) return;
-    var q = (document.getElementById('crmSearch') ? document.getElementById('crmSearch').value : '').trim().toLowerCase();
-    var arr = getCrm().filter(function(c){
-      if(!q) return true;
-      return (c.name+' '+c.phone+' '+c.opp+' '+c.court+' '+c.note).toLowerCase().indexOf(q) !== -1;
-    });
-    if(!arr.length){
-      box.innerHTML = '<div class="v31-card">Koi client save nahi hai.</div>';
-      return;
+    var tc=document.querySelector('#triage .card');
+    if(tc&&!document.getElementById('v31AdBtn')){ var ab=document.createElement('button'); ab.id='v31AdBtn'; ab.className='action green'; ab.innerText='🖼️ Adhikar Card (PNG) Banayein'; ab.onclick=makeCard; tc.appendChild(ab); }
+    var cc=document.querySelector('#casetrack .card');
+    if(cc&&!document.getElementById('v31CaseIcs')){ var cb=document.createElement('button'); cb.id='v31CaseIcs'; cb.className='action green'; cb.innerText='📅 Agli Sunwayi .ics Export'; cb.onclick=function(){ var n=document.getElementById('ctNext'), t=document.getElementById('ctNo'); dlIcs('Hearing: '+(t?t.value:'Case'), n?n.value:'', 'LegalDesk Reminder'); }; var ref=document.getElementById('ctActions')||document.getElementById('ctBriefOut'); if(ref&&ref.parentNode) ref.parentNode.insertBefore(cb,ref.nextSibling); }
+    var lp=document.getElementById('limPanel');
+    if(lp&&!document.getElementById('limCustomDays')){
+      var ex=document.createElement('div');
+      ex.innerHTML='<hr style="border-color:#334155;margin:10px 0;"/><h3>Custom Deadline (+ Sundays)</h3><div class="v31-grid2"><div><label>Custom Days</label><input type="number" id="limCustomDays" placeholder="30"/></div><div style="padding-top:22px;"><label><input type="checkbox" id="limExclSun" style="width:16px;height:16px;"/> Exclude Sundays</label></div></div><button class="action" onclick="v31CustomLim()">Calculate Custom</button><div id="limCustomOut"></div>';
+      lp.appendChild(ex);
     }
-    var h = '';
-    arr.forEach(function(c){
-      var cls = c.status === 'Closed' ? 'v31-badge closed' : 'v31-badge';
-      h += '<div class="v31-card"><div><span class="'+cls+'">'+c.status+'</span> <strong>'+c.name+'</strong></div>' +
-        '<div style="color:#cbd5e1;font-size:12.5px;margin-top:4px;">Opp: '+(c.opp||'—')+' | Court: '+(c.court||'—')+'</div>' +
-        '<div style="color:#cbd5e1;font-size:12.5px;">Mob: '+(c.phone||'—')+' | Next: '+(c.next||'—')+'</div>' +
-        '<div style="color:#94a3b8;font-size:12px;margin-top:4px;">'+(c.note||'')+'</div>' +
-        '<div style="margin-top:6px;">' +
-        (c.next ? '<a class="link-btn" href="#" onclick="v31ExportCrmIcs('+c.id+');return false;">📅 .ics</a>' : '') +
-        '<a class="link-btn" style="background:#475569;" href="#" onclick="v31DeleteCrm('+c.id+');return false;">Delete</a>' +
-        '</div></div>';
-    });
-    box.innerHTML = h;
-  }
-  function v31DeleteCrm(id){
-    var arr = getCrm().filter(function(c){ return c.id !== id; });
-    saveCrm(arr);
-    renderCrm();
-  }
-  function v31ExportCrmIcs(id){
-    var c = getCrm().filter(function(x){ return x.id === id; })[0];
-    if(c) downloadIcs('Hearing: ' + c.name, c.next, 'Client: '+c.name+'\nOpp: '+c.opp+'\nCourt: '+c.court);
   }
 
-  // ---------- Court Fee & Stamp Duty Calculator (Adv Point 3) ----------
-  function calcCourtFee(){
-    var amt = parseFloat(document.getElementById('feeAmt').value || '0');
-    var state = document.getElementById('feeState').value;
-    var type = document.getElementById('feeType').value;
-    var out = document.getElementById('feeOut');
-    if(!amt || amt <= 0){ out.innerHTML = '<div class="v31-card">Sahi claim amount daalein.</div>'; return; }
+  function getCrm(){ return JSON.parse(localStorage.getItem('ld_crm')||'[]'); }
+  window.v31AddCrm=function(){
+    var n=(document.getElementById('crmName').value||'').trim(); if(!n){ alert('Client name likhein.'); return; }
+    var a=getCrm(); a.unshift({id:Date.now(),name:n,phone:document.getElementById('crmPhone').value,opp:document.getElementById('crmOpp').value,court:document.getElementById('crmCourt').value,status:document.getElementById('crmStatus').value,next:document.getElementById('crmNext').value,note:document.getElementById('crmNote').value});
+    localStorage.setItem('ld_crm',JSON.stringify(a.slice(0,200))); document.getElementById('crmName').value=''; window.v31RenderCrm();
+  };
+  window.v31RenderCrm=function(){
+    var box=document.getElementById('crmList'); if(!box) return;
+    var q=(document.getElementById('crmSearch').value||'').toLowerCase();
+    var a=getCrm().filter(function(c){ return !q||(c.name+' '+c.opp+' '+c.court+' '+c.phone).toLowerCase().indexOf(q)!==-1; });
+    box.innerHTML=a.length?a.map(function(c){ return '<div class="v31-card"><strong>'+c.name+'</strong> ('+c.status+')<div>Opp: '+c.opp+' | Court: '+c.court+'</div><div>Next: '+c.next+' | Mob: '+c.phone+'</div><div style="font-size:12px;color:#94a3b8;">'+c.note+'</div><a class="link-btn" style="margin-top:4px;display:inline-block;" href="#" onclick="v31DelCrm('+c.id+');return false;">Delete</a></div>'; }).join(''):'<div class="v31-card">Koi client nahi.</div>';
+  };
+  window.v31DelCrm=function(id){ localStorage.setItem('ld_crm',JSON.stringify(getCrm().filter(function(c){return c.id!==id;}))); window.v31RenderCrm(); };
 
-    // Approximate rule-of-thumb slabs (with clear disclaimer)
-    var rate = 0.075; // 7.5%
-    var minFee = 100, maxFee = 150000;
-    if(state === 'delhi'){ rate = 0.075; minFee = 200; maxFee = 200000; }
-    else if(state === 'maharashtra'){ rate = 0.06; minFee = 200; maxFee = 300000; }
-    else if(state === 'up'){ rate = 0.075; minFee = 100; maxFee = 150000; }
+  window.v31DlIcs=function(){ dlIcs(document.getElementById('icsTitle').value||'Hearing',document.getElementById('icsDate').value,document.getElementById('icsDesc').value); };
 
-    if(type === 'consumer' || type === 'cheque'){ rate = 0; minFee = 0; maxFee = 0; }
+  window.v31CalcFee=function(){
+    var amt=parseFloat(document.getElementById('feeAmt').value||'0'), st=document.getElementById('feeState').value, tp=document.getElementById('feeType').value, out=document.getElementById('feeOut');
+    if(!amt||amt<=0){ out.innerHTML='<div class="v31-card">Amount daalein.</div>'; return; }
+    var rate=st==='mh'?0.06:0.075, min=st==='delhi'?200:100, max=st==='mh'?300000:200000;
+    if(tp==='consumer'||tp==='cheque'){ rate=0; min=0; max=0; }
+    var fee=Math.min(max,Math.max(min,Math.round(amt*rate)));
+    out.innerHTML='<div class="v31-card"><strong>Approx Court Fee: ₹'+fee.toLocaleString('en-IN')+'</strong><div style="font-size:12px;color:#fde68a;margin-top:4px;">Approx only—state slab/court rules se verify karein.</div></div>';
+  };
 
-    var fee = Math.min(maxFee, Math.max(minFee, Math.round(amt * rate)));
-    var stamp = Math.round(amt * 0.001); // nominal 0.1% approx (state dependent)
-    out.innerHTML = '<div class="v31-card"><strong>Approx Court Fee: ₹' + fee.toLocaleString('en-IN') + '</strong>' +
-      '<div>Nominal Stamp/Paper est.: ₹' + stamp.toLocaleString('en-IN') + '</div>' +
-      '<div style="color:#fde68a;font-size:12px;margin-top:6px;">Note: Yeh sirf approximate calculation hai; actual state slab, court type aur exemptions local rules se verify karein.</div></div>';
-  }
-
-  // ---------- PDF Merge & Page Numbering (Adv Point 4) ----------
-  function loadPdfLib(cb){
-    if(window.PDFLib){ cb(); return; }
-    var s = document.createElement('script');
-    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js';
-    s.onload = function(){ cb(); };
-    s.onerror = function(){ showError('PDF library load nahi hui (internet check karein).'); };
-    document.head.appendChild(s);
-  }
-
-  function runPdfMerge(){
-    var inp = document.getElementById('pdfFiles');
-    var status = document.getElementById('pdfStatus');
-    if(!inp || !inp.files || !inp.files.length){
-      alert('Kam se kam 2 PDF/Photo files select karein.');
-      return;
+  window.v31MergePdf=function(){
+    var inp=document.getElementById('pdfFiles'), st=document.getElementById('pdfStatus');
+    if(!inp||!inp.files||inp.files.length<1){ alert('PDF/Photo select karein.'); return; }
+    function run(){
+      (async function(){
+        try{
+          var L=window.PDFLib, doc=await L.PDFDocument.create();
+          for(var i=0;i<inp.files.length;i++){
+            var f=inp.files[i]; st.innerText='⏳ '+(i+1)+'/'+inp.files.length+' '+f.name;
+            var b=await f.arrayBuffer();
+            if(f.type==='application/pdf'||f.name.toLowerCase().endsWith('.pdf')){
+              var src=await L.PDFDocument.load(b,{ignoreEncryption:true});
+              var pgs=await doc.copyPages(src,src.getPageIndices()); pgs.forEach(function(p){doc.addPage(p);});
+            } else if(f.type.indexOf('image/')===0){
+              var img=f.type==='image/png'?await doc.embedPng(b):await doc.embedJpg(b);
+              var pg=doc.addPage([595.28,841.89]); var sc=Math.min(560/img.width,790/img.height);
+              pg.drawImage(img,{x:(595.28-img.width*sc)/2,y:(841.89-img.height*sc)/2,width:img.width*sc,height:img.height*sc});
+            }
+          }
+          var font=await doc.embedFont(L.StandardFonts.Helvetica), list=doc.getPages(), tot=list.length;
+          list.forEach(function(pg,idx){ pg.drawText('Page '+(idx+1)+' of '+tot,{x:260,y:18,size:9,font:font,color:L.rgb(.4,.4,.4)}); });
+          var out=await doc.save(), a=document.createElement('a');
+          a.href=URL.createObjectURL(new Blob([out],{type:'application/pdf'})); a.download='legaldesk-merged.pdf'; a.click();
+          st.innerText='✅ Merge ho gaya ('+tot+' pages)';
+        }catch(e){ st.innerText='❌ '+e.message; err('PDF: '+e.message); }
+      })();
     }
-    status.innerText = '⏳ PDF library load ho rahi hai...';
-    loadPdfLib(function(){
-      mergeFiles(inp.files, status);
-    });
-  }
+    if(window.PDFLib) run(); else { var s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js'; s.onload=run; s.onerror=function(){err('pdf-lib load fail');}; document.head.appendChild(s); }
+  };
 
-  async function mergeFiles(files, statusEl){
-    try {
-      var PDFDocument = window.PDFLib.PDFDocument;
-      var rgb = window.PDFLib.rgb;
-      var StandardFonts = window.PDFLib.StandardFonts;
-      var merged = await PDFDocument.create();
+  window.v31SaveChamber=function(){
+    var p={name:document.getElementById('chName').value,bar:document.getElementById('chBar').value,addr:document.getElementById('chAddr').value,phone:document.getElementById('chPhone').value,court:document.getElementById('chCourt').value};
+    localStorage.setItem('ld_chamber',JSON.stringify(p)); alert('Saved!');
+  };
+  function loadChamber(){ var p=JSON.parse(localStorage.getItem('ld_chamber')||'{}'); ['name','bar','addr','phone','court'].forEach(function(k){ var el=document.getElementById('ch'+k.charAt(0).toUpperCase()+k.slice(1)); if(el) el.value=p[k]||''; }); }
+  window.v31FillChamber=function(){
+    var p=JSON.parse(localStorage.getItem('ld_chamber')||'{}'); if(!p.name){ alert('Pehle save karein.'); return; }
+    if(document.getElementById('senderName')) document.getElementById('senderName').value=p.name+(p.bar?' ('+p.bar+')':'');
+    if(document.getElementById('senderPhone')) document.getElementById('senderPhone').value=p.phone||'';
+    if(document.getElementById('senderAddress')) document.getElementById('senderAddress').value=p.addr||'';
+    if(document.getElementById('cvClient')) document.getElementById('cvClient').value=p.name||'';
+    if(document.getElementById('cvCourt')) document.getElementById('cvCourt').value=p.court||'';
+    alert('Auto-fill ho gaya!');
+  };
 
-      for(var i=0; i<files.length; i++){
-        var f = files[i];
-        statusEl.innerText = '⏳ Processing ' + (i+1) + '/' + files.length + ': ' + 
+  window.v31CustomLim=function(){
+    var d=document.getElementById('limDate').value, days=parseInt(document.getElementById('limCustomDays').value||'0',10), ex=document.getElementById('limExclSun').checked, out=document.getElementById('limCustomOut');
+    if(!d||!days){ out.innerHTML='<div class="v31-card">Date aur days daalein.</div>'; return; }
+    var cur=new Date(d), c=0; while(c<days){ cur.setDate(cur.getDate()+1); if(ex&&cur.getDay()===0) continue; c++; }
+    var ds=cur.toISOString().slice(0,10);
+    out.innerHTML='<div class="v31-card"><strong>Deadline: '+cur.toLocaleDateString('en-IN')+'</strong><div><a class="link-btn" style="display:inline-block;margin-top:5px;" href="#" onclick="v31DlIcs(\'Deadline\',\''+ds+'\',\'\');return false;">📅 .ics</a></div></div>';
+  };
+
+  var f=document.querySelector('footer');
+  if(f&&!document.getElementById('v31Ver')){ var vd=document.createElement('div'); vd.id='v31Ver'; vd.style.cssText='margin-top:6px;font-size:11px;color:#94a3b8;'; vd.innerHTML='Version: '+VER+' • <a href="#" onclick="alert(\'Chrome menu se Add to Home Screen karein\');return false;" style="color:#38bdf8;">📲 Install</a> • <a href="#" onclick="location.reload(true);return false;" style="color:#38bdf8;">🔄 Update</a>'; f.appendChild(vd); }
+
+  injectAdv();
+  if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
+})();
