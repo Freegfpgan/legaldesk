@@ -44,7 +44,7 @@ window.UI_TEXT = {
     emptyDiary: "No saved drafts yet.",
     advH: "Advocate Practice Desk (BCI-Safe)",
     advNote: "No lawyer ranking, rating or commission-referral—only practice utility tools.",
-    subTabs: ["Limitation Calc", "Client Intake", "Court Drafts"],
+    subTabs: ["Limitation Calc",  "Court Drafts"],
     limH: "Limitation / Deadline Calculator",
     limCaseL: "Case Type:",
     limDateL: "Trigger Date (Incident/Notice/Memo Date):",
