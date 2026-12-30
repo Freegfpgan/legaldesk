@@ -4,8 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>LegalDesk India v2.0</title>
-  <link rel="manifest" href="manifest.json" />
-  <meta name="description" content="LegalDesk India - Free Citizen Legal Self-Help & Advocate Practice Desk." />
+<link rel="manifest" href="manifest.json" />
+<meta name="description" content="LegalDesk India - Free Citizen Legal Self-Help & Advocate Practice Desk." />
 <link rel="icon" href="icon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="style.css" />
 </head>
@@ -24,8 +24,7 @@
     <button class="tab-btn" onclick="showTab('draft',this)"></button>
     <button class="tab-btn" onclick="showTab('diary',this)"></button>
     <button class="tab-btn" onclick="showTab('advocate',this)"></button>
-    <button class="tab-btn" onclick="showTab('lawlib',this)" id="lawTabBtn">6. कानून</button>
-    <button class="tab-btn" onclick="showTab('casetrack',this)" id="caseTabBtn">7. मेरा केस</button>
+    <button class="tab-btn" onclick="showTab('lawlib',this)" id="lawTabBtn"></button>
   </div>
 
   <!-- 1. TRIAGE -->
@@ -112,10 +111,10 @@
 
   <!-- 5. ADVOCATE DESK -->
   <div id="advocate" class="panel">
-    <div class="card">
+    <div class="card" id="advCard">
       <h2 id="advH"></h2>
       <p id="advNote" style="font-size:12px;color:#fde68a;margin-bottom:10px;"></p>
-      <div class="subtabs">
+      <div class="subtabs" id="advSubtabs">
         <button class="sub-btn active" onclick="showSub('limPanel',this)"></button>
         <button class="sub-btn" onclick="showSub('intakePanel',this)"></button>
         <button class="sub-btn" onclick="showSub('courtPanel',this)"></button>
@@ -135,6 +134,19 @@
         <input type="date" id="limDate" />
         <button class="action" id="limBtn" onclick="calcLimitation()"></button>
         <div id="limResult"></div>
+
+        <hr style="border-color:#334155;margin:12px 0;" />
+        <h3>Custom Deadline (+ Sunday Exclude)</h3>
+        <div class="grid2">
+          <div><label>Custom Days</label><input type="number" id="limCustomDays" placeholder="e.g. 30 / 60 / 90" /></div>
+          <div style="display:flex;align-items:flex-end;padding-bottom:8px;">
+            <label style="display:flex;gap:6px;align-items:center;">
+              <input type="checkbox" id="limExclSun" style="width:18px;height:18px;" /> Exclude Sundays
+            </label>
+          </div>
+        </div>
+        <button class="action" onclick="calcCustomLimitation()">Custom Date Calculate</button>
+        <div id="limCustomOut" style="margin-top:6px;"></div>
       </div>
 
       <div id="intakePanel" class="subpanel">
@@ -170,124 +182,44 @@
     </div>
   </div>
 
-  <div class="card" style="text-align:center;">
-  <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">Data sirf aapke phone me save hota hai (No server tracking).</p>
-  <button class="action wa" onclick="shareApp()">📢 Is Tool Ko Share Karein</button>
-  </div>
-<!-- 6. LAW LIBRARY & MAPPER -->
-<div id="lawlib" class="panel">
-  <div class="card">
-    <h2 id="lawH">कानून: Section Mapper & Books PDF</h2>
-    <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">Purani ↔ Nayi dhara (IPC/CrPC/IEA ↔ BNS/BNSS/BSA) aur 7 कानूनी किताबें (Hindi/English PDF)।</p>
+  <!-- 6. LAW LIBRARY & MAPPER -->
+  <div id="lawlib" class="panel">
+    <div class="card">
+      <h2 id="lawH">कानून: Section Mapper & Books PDF</h2>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">Purani ↔ Nayi dhara (IPC/CrPC/IEA ↔ BNS/BNSS/BSA) aur 7 कानूनी किताबें।</p>
 
-    <div class="subtabs">
-      <button class="sub-btn active" onclick="showSub('mapPanel',this)">Section Mapper</button>
-      <button class="sub-btn" onclick="showSub('bookPanel',this)">7 Books PDF</button>
-      <button class="sub-btn" onclick="showSub('helplinePanel',this)">Helplines & Free Aid</button>
-    </div>
+      <div class="subtabs" id="lawSubtabs">
+        <button class="sub-btn active" onclick="showSub('mapPanel',this)">Section Mapper</button>
+        <button class="sub-btn" onclick="showSub('bookPanel',this)">7 Books PDF</button>
+        <button class="sub-btn" onclick="showSub('helplinePanel',this)">Helplines & Free Aid</button>
+      </div>
 
-    <div id="mapPanel" class="subpanel active">
-      <label>Section / Keyword खोजें (जैसे: 420, 498A, 154, FIR, 65B)</label>
-      <input id="mapSearch" placeholder="420 / 154 / 498A / cheating / FIR" oninput="renderMapper()" />
-      <div id="mapResult"></div>
-    </div>
+      <div id="mapPanel" class="subpanel active">
+        <label>Section / Keyword खोजें (जैसे: 420, 498A, 154, FIR, 65B)</label>
+        <input id="mapSearch" placeholder="420 / 154 / 498A / cheating / FIR" oninput="renderMapper()" />
+        <div id="mapResult"></div>
+      </div>
 
-    <div id="bookPanel" class="subpanel">
-      <p style="font-size:12px;color:#fde68a;margin-bottom:8px;">नीचे Local PDF button तभी खुलेगा जब आप GitHub के <code>pdfs/</code> फोल्डर में PDF फाइलें अपलोड करेंगे (फाइल नाम नीचे लिखे अनुसार)। Official Portal हमेशा काम करेगा।</p>
-      <div id="bookList"></div>
-    </div>
-    <div id="helplinePanel" class="subpanel">
-  <label>हेल्पलाइन खोजें (जैसे: 1930, 181, NALSA, Cyber, Women)</label>
-  <input id="helplineSearch" placeholder="Search helpline or category..." oninput="renderHelplines()" />
-  <div id="freeAidBox" style="margin-top:10px;"></div>
-  <h3 style="margin-top:12px;">📞 ज़रूरी हेल्पलाइन नंबर (Tap to Call)</h3>
-  <div id="helplineList"></div>
-    </div>
-  </div>
-</div>
-  <!-- 7. CASE TRACKER & GUIDE -->
-<div id="casetrack" class="panel">
-  <div class="card" style="border:1px solid var(--accent);">
-  <h2>🔍 CNR Number से Turant Case Status</h2>
-  <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">
-    16 अक्षरों का CNR नंबर डालें (बिना स्पेस/हाइफ़न) — जैसे: <code>MHAU010012342023</code>
-  </p>
-  <input id="quickCnr" placeholder="16-character CNR number" maxlength="16" style="text-transform:uppercase;" />
-  <button class="action green" onclick="openCnrDirect()">⚡ 1-Click Case Status (Free)</button>
-  <button class="action" onclick="openOfficialEcourts()">🌐 Official eCourts पर खोलें (CAPTCHA)</button>
-  <button class="action gray" onclick="smsCnr()">📩 SMS से Status मंगाओ (9766899899)</button>
-  <p style="font-size:11px;color:var(--muted);margin-top:6px;">
-    Free direct link public search खोलता है; official portal पर CNR अपने आप copy हो जाएगा।
-  </p>
-  </div>
-  <div class="card">
-    <h2>मेरा केस (Case Tracker & Process Guide)</h2>
-    <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">Data सिर्फ इसी फोन में सेव होता है। Official status eCourts/NJDG पर verify करें।</p>
+      <div id="bookPanel" class="subpanel">
+        <p style="font-size:12px;color:#fde68a;margin-bottom:8px;">Official India Code / Legislative portal links se सीधे किताब का पेज/PDF खोलें।</p>
+        <div id="bookList"></div>
+      </div>
 
-    <div class="row">
-      <div><label>Case / CNR Number</label><input id="ctNo" placeholder="CNR / Case No." /></div>
-      <div><label>Case Type</label><input id="ctType" placeholder="Criminal / Civil / 138 NI" /></div>
-    </div>
-    <label>Court Name</label><input id="ctCourt" placeholder="District Court / Magistrate Court" />
-    <div class="row">
-      <div><label>Vaadi (Petitioner)</label><input id="ctVaadi" placeholder="Complainant Name" /></div>
-      <div><label>Prativadi (Respondent)</label><input id="ctPrativadi" placeholder="Accused/Defendant" /></div>
-    </div>
-    <div class="row">
-      <div><label>Advocate Name</label><input id="ctAdv" placeholder="Advocate Name" /></div>
-      <div><label>Agli Sunwayi (Next Date)</label><input type="date" id="ctNext" /></div>
-    </div>
-    <div class="row">
-      <div><label>Pichli Sunwayi Date</label><input type="date" id="ctLast" /></div>
-      <div><label>Current Stage</label>
-        <select id="ctStage">
-          <option value="admission">Summons / Notice</option>
-          <option value="appearance">Appearance / Vakalatnama</option>
-          <option value="bail">Bail</option>
-          <option value="chargesheet">Chargesheet / Investigation</option>
-          <option value="charge">Framing of Charge</option>
-          <option value="evidence">Evidence / Witness</option>
-          <option value="arguments">Final Arguments</option>
-          <option value="judgment">Judgment / Order</option>
-        </select>
+      <div id="helplinePanel" class="subpanel">
+        <label>हेल्पलाइन खोजें (जैसे: 1930, 181, NALSA, Cyber, Women)</label>
+        <input id="helplineSearch" placeholder="Search helpline or category..." oninput="renderHelplines()" />
+        <div id="freeAidBox" style="margin-top:10px;"></div>
+        <h3 style="margin-top:12px;">📞 ज़रूरी हेल्पलाइन नंबर (Tap to Call)</h3>
+        <div id="helplineList"></div>
       </div>
     </div>
-    <label>Pichli Sunwayi me kya hua / Mamla kya hai</label>
-    <textarea id="ctNote" rows="2" placeholder="Order copy mili, next date..."></textarea>
-
-    <button class="action" onclick="saveCaseInfo()">💾 Case Details Save & Guide Dekhein</button>
-    <div id="ctCountdown" class="countdown" style="display:none;"></div>
-    <div id="ctStageGuide"></div>
-    <div id="ctBriefOut" class="draft-output" style="display:none;"></div>
-
-    <div id="ctActions" style="display:none;margin-top:8px;">
-      <button class="action green" onclick="copyCaseBrief()">📋 Copy Case Brief</button>
-      <button class="action wa" onclick="shareCaseBrief()">🟢 WhatsApp Share</button>
-      <button class="action" onclick="saveCaseBriefDiary()">💾 Diary में Save</button>
-    </div>
-
-    <hr style="border-color:var(--border);margin:14px 0;" />
-    <h3>Official Case Status Check (Free)</h3>
-    <div>
-      <a class="link-btn" target="_blank" href="https://services.ecourts.gov.in/ecourtindia_v6/">eCourts Status ↗</a>
-      <a class="link-btn" target="_blank" href="https://njdg.ecourts.gov.in/njdg_v3/">NJDG ↗</a>
-      <a class="link-btn" target="_blank" href="https://main.sci.gov.in/case-status">Supreme Court ↗</a>
-    </div>
-    <p style="font-size:11.5px;color:var(--muted);margin-top:6px;">CNR नंबर eCourts पर अपने वकील/कोर्ट रसीद से मिलता है।</p>
-
-    <h3>Court Terms (Simple Hindi/English)</h3>
-    <div id="ctTermsList"></div>
   </div>
-</div>
-  <footer>LegalDesk India • <span id="jsStatus" style="color:#f59e0b;font-weight:bold;">Loading...</span></footer>
+
+  <footer>LegalDesk India • <span id="jsStatus" style="color:#22c55e;font-weight:bold;">✅ App Ready v2.0</span></footer>
 </div>
 
 <script src="data.js"></script>
 <script src="app.js"></script>
 <script>setLang('hi');</script>
-  <script src="v3.js"></script>
-  <script src="v31.js"></script>
-  <script src="v32.js"></script>
-  <script src="clean.js"></script>
 </body>
 </html>
