@@ -25,6 +25,7 @@
     <button class="tab-btn" onclick="showTab('diary',this)"></button>
     <button class="tab-btn" onclick="showTab('advocate',this)"></button>
     <button class="tab-btn" onclick="showTab('lawlib',this)" id="lawTabBtn"></button>
+    <button class="tab-btn" onclick="showTab('casetrack',this)" id="caseTabBtn"></button>
   </div>
 
   <!-- 1. TRIAGE -->
@@ -93,7 +94,6 @@
       <div id="draftOutput" class="draft-output" style="display:none;"></div>
       <div id="draftButtons" style="display:none;margin-top:7px;">
         <button class="action green" id="copyBtn" onclick="copyDraft()"></button>
-        <button class="action wa" id="waBtn" onclick="shareWhatsApp()"></button>
         <button class="action" id="saveBtn" onclick="saveToDiary()"></button>
         <button class="action gray" id="printBtn" onclick="window.print()"></button>
       </div>
@@ -208,10 +208,25 @@
       <div id="helplinePanel" class="subpanel">
         <label>हेल्पलाइन खोजें (जैसे: 1930, 181, NALSA, Cyber, Women)</label>
         <input id="helplineSearch" placeholder="Search helpline or category..." oninput="renderHelplines()" />
-        <div id="freeAidBox" style="margin-top:10px;"></div>
         <h3 style="margin-top:12px;">📞 ज़रूरी हेल्पलाइन नंबर (Tap to Call)</h3>
         <div id="helplineList"></div>
       </div>
+    </div>
+  </div>
+
+  <!-- 7. CASE TRACKER (CNR ONLY) -->
+  <div id="casetrack" class="panel">
+    <div class="card" style="border:1px solid var(--accent);">
+      <h2>🔍 CNR Number से Turant Case Status</h2>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">
+        16 अक्षरों का CNR नंबर डालें (बिना स्पेस/हाइफ़न) — जैसे: <code>MHAU010012342023</code>
+      </p>
+      <input id="quickCnr" placeholder="16-character CNR number" maxlength="16" style="text-transform:uppercase;" />
+      <button class="action green" onclick="openCnrDirect()">⚡ 1-Click Case Status (Free)</button>
+      <button class="action" onclick="openOfficialEcourts()">🌐 Official eCourts पर खोलें (CAPTCHA)</button>
+      <p style="font-size:11px;color:var(--muted);margin-top:6px;">
+        Free direct link public search खोलता है; official portal पर CNR अपने आप copy हो जाएगा।
+      </p>
     </div>
   </div>
 
