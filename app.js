@@ -28,25 +28,22 @@ function setLang(l){
   document.getElementById('limCaseL').innerText = t.limCaseL;
   document.getElementById('limDateL').innerText = t.limDateL;
   document.getElementById('limBtn').innerText = t.limBtn;
-  document.getElementById('intakeH').innerText = t.intakeH;
   document.getElementById('courtH').innerText = t.courtH;
   document.getElementById('courtTypeL').innerText = t.courtTypeL;
   var lawH = document.getElementById('lawH');
-  if(lawH) lawH.innerText = lang === 'hi' ? 'कानून: Section Mapper & Books PDF' : 'Laws: Section Mapper & Books PDF';
+  if(lawH) lawH.innerText = lang === 'hi' ? 'कानून: Books PDF & Helplines' : 'Laws: Books PDF & Helplines';
   renderTriage(); renderChecklist(); renderDiary();
-  if(typeof renderMapper === 'function') renderMapper();
   if(typeof renderBooks === 'function') renderBooks();
   if(typeof renderHelplines === 'function') renderHelplines();
 }
 
 function showTab(id, btn){
-  var ps=document.querySelectorAll('.panel'), bs=document.querySelectorAll('.tab-btn');
-  ps.forEach(function(p){p.classList.remove('active')});
-  bs.forEach(function(b){b.classList.remove('active')});
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active')});
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active')});
   document.getElementById(id).classList.add('active');
   btn.classList.add('active');
   if(id==='diary') renderDiary();
-  if(id==='advocate'){ renderCrm(); }
+  if(id==='advocate') renderCrm();
 }
 
 function showSub(id, btn){
@@ -57,12 +54,10 @@ function showSub(id, btn){
   btn.classList.add('active');
 }
 
-/* ================= TRIAGE ================= */
 function renderTriage(){
   var val=document.getElementById('issueSelect').value, box=document.getElementById('triageResult');
   if(!val){box.innerHTML='';return;}
-  var d=TRIAGE_DATA[val][lang] || TRIAGE_DATA[val].en;
-  var t=UI_TEXT[lang];
+  var d=TRIAGE_DATA[val][lang] || TRIAGE_DATA[val].en, t=UI_TEXT[lang];
   var h='<div class="result-box"><h3>'+d.title+'</h3><div>';
   d.laws.forEach(function(l){h+='<span class="badge">'+l+'</span>'});
   h+='</div><div>';
@@ -74,7 +69,6 @@ function renderTriage(){
   box.innerHTML=h+'</ul></div>';
 }
 
-/* ================= CHECKLIST ================= */
 function renderChecklist(){
   var val=document.getElementById('docSelect').value, area=document.getElementById('checklistArea');
   if(!val){area.innerHTML='';return;}
@@ -93,7 +87,6 @@ function updateScore(total){
   document.getElementById('scoreText').innerText=c+' / '+total+' ('+pct+'% Safe)';
 }
 
-/* ================= DRAFT GENERATOR ================= */
 function generateDraft(){
   var type=document.getElementById('draftType').value;
   var sName=document.getElementById('senderName').value || "[Name]";
@@ -121,33 +114,33 @@ function generateDraft(){
     sub="CONSUMER COMPLAINT DRAFT (CONSUMER PROTECTION ACT 2019)";
     body="Before District Consumer Disputes Redressal Commission\nComplainant: "+sName+", "+sAddr+", Mob: "+sPhone+"\nOpposite Party: "+oName+", "+oAddr+"\n\nSubject: Defective product/deficiency in service regarding "+amt+"\n\nFacts: "+inc+"\n\nPrayer: Refund/Replacement of Rs. "+amt+", compensation for mental agony and litigation costs.";
   } else if(type==='reply_notice'){
-  sub="REPLY TO LEGAL NOTICE";
-  body="To,\n"+oName+"\n"+oAddr+"\n\n1. I, "+sName+" ("+sAddr+", Mob: "+sPhone+"), have received your legal notice regarding: "+amt+".\n2. The allegations made therein are denied in toto.\n3. Details of my reply: "+inc+"\n\nPlease note that no liability is admitted, and any further action will be contested as per law.\n\nSincerely,\n"+sName;
-} else if(type==='eviction_reply'){
-  sub="REPLY TO RENT EVICTION / LANDLORD NOTICE";
-  body="To,\n"+oName+"\n"+oAddr+"\n\n1. I, "+sName+", tenant of property: "+amt+", reply to your notice.\n2. All rent dues have been paid / disputed as follows: "+inc+"\n3. You cannot evict without due legal process under applicable Rent Act.\n\nPlease resolve the matter mutually, failing which appropriate legal remedies shall be availed.";
-} else if(type==='rti_app'){
-  sub="APPLICATION UNDER RIGHT TO INFORMATION ACT, 2005 (SEC 6)";
-  body="To,\nThe Public Information Officer (PIO)\n"+oName+"\n"+oAddr+"\n\n1. Name & Address of Applicant: "+sName+", "+sAddr+", Mob: "+sPhone+".\n2. Details of information sought: "+inc+"\n3. Period of information: "+amt+"\n\nPlease provide the requested information within 30 days as per RTI Act 2005, failing which First Appeal under Sec 19 shall be preferred.";
-} else if(type==='maintenance_app'){
-  sub="APPLICATION FOR MAINTENANCE UNDER BNSS 2023 SEC 144";
-  body="Before the Hon'ble Magistrate / Family Court\n\nApplicant: "+sName+", "+sAddr+", Mob: "+sPhone+"\nOpposite Party: "+oName+", "+oAddr+"\n\n1. Applicant is legally entitled to maintenance from Opposite Party.\n2. Opposite Party has failed to provide maintenance despite sufficient means.\n3. Monthly requirement / dues: Rs. "+amt+"\n4. Details: "+inc+"\n\nPrayer: Direct Opposite Party to pay monthly maintenance and interim relief.";
-} else if(type==='money_recovery'){
-  sub="LEGAL NOTICE FOR RECOVERY OF MONEY / UDHAAR";
-  body="To,\n"+oName+"\n"+oAddr+"\n\n1. That you borrowed Rs. "+amt+" from me on/for: "+inc+".\n2. Despite repeated requests, you have failed to repay the amount.\n3. Please treat this as final notice.\n\nYou are called upon to repay Rs. "+amt+" within 15 days, failing which civil recovery suit shall be filed before competent Court.";
-} else if(type==='bank_complaint'){
-  sub="COMPLAINT TO BANK / RBI OMBUDSMAN";
-  body="To,\nThe Grievance Redressal Officer / Banking Ombudsman\n"+oName+"\n"+oAddr+"\n\nComplainant: "+sName+", "+sAddr+", Mob: "+sPhone+"\n\nSubject: Complaint regarding bank/loan app issue of Rs. "+amt+"\n\nDetails: "+inc+"\n\nRequest: Resolve the issue, reverse wrongful charges/freeze account, and take action against recovery harassment under RBI Fair Practices Code.";
-} else if(type==='bail_app'){
-  sub="BAIL / ANTICIPATORY BAIL APPLICATION (BNSS 2023)";
-  body="Before the Hon'ble Sessions / High Court\n\nApplicant/Accused: "+sName+", "+sAddr+", Mob: "+sPhone+"\nCase/FIR Details: "+oName+" / "+amt+"\n\n1. Applicant is innocent and falsely implicated.\n2. Facts: "+inc+"\n3. Applicant is ready to abide by all conditions.\n\nPrayer: Grant bail / anticipatory bail in the interest of justice under BNSS Sec 480/482/483.";
-} else if(type==='mact_claim'){
-  sub="NOTICE / CLAIM FOR MOTOR ACCIDENT COMPENSATION (MACT)";
-  body="To,\n"+oName+"\n"+oAddr+"\n\n1. That on the date of incident, a motor accident occurred due to rash/negligent driving involving your vehicle: "+amt+".\n2. Details of injury/loss: "+inc+"\n3. Claimant: "+sName+", "+sAddr+", Mob: "+sPhone+".\n\nYou are called upon to settle the claim / provide insurance details, failing which MACT petition under MV Act Sec 166 shall be filed.";
-} else if(type==='posh_complaint'){
-  sub="COMPLAINT OF SEXUAL HARASSMENT AT WORKPLACE (POSH ACT 2013)";
-  body="To,\nThe Presiding Officer, Internal Committee (IC) / Local Committee\n"+oName+"\n"+oAddr+"\n\nComplainant: "+sName+", "+sAddr+", Mob: "+sPhone+"\nRespondent: "+amt+"\n\n1. A workplace sexual harassment incident occurred as detailed: "+inc+"\n2. Request: Conduct inquiry under POSH Act 2013, provide interim relief/safety, and recommend action.";
-} else {
+    sub="REPLY TO LEGAL NOTICE";
+    body="To,\n"+oName+"\n"+oAddr+"\n\n1. I, "+sName+" ("+sAddr+", Mob: "+sPhone+"), have received your legal notice regarding: "+amt+".\n2. The allegations made therein are denied in toto.\n3. Details of my reply: "+inc+"\n\nPlease note that no liability is admitted, and any further action will be contested as per law.\n\nSincerely,\n"+sName;
+  } else if(type==='eviction_reply'){
+    sub="REPLY TO RENT EVICTION / LANDLORD NOTICE";
+    body="To,\n"+oName+"\n"+oAddr+"\n\n1. I, "+sName+", tenant of property: "+amt+", reply to your notice.\n2. All rent dues have been paid / disputed as follows: "+inc+"\n3. You cannot evict without due legal process under applicable Rent Act.\n\nPlease resolve the matter mutually, failing which appropriate legal remedies shall be availed.";
+  } else if(type==='rti_app'){
+    sub="APPLICATION UNDER RIGHT TO INFORMATION ACT, 2005 (SEC 6)";
+    body="To,\nThe Public Information Officer (PIO)\n"+oName+"\n"+oAddr+"\n\n1. Name & Address of Applicant: "+sName+", "+sAddr+", Mob: "+sPhone+".\n2. Details of information sought: "+inc+"\n3. Period of information: "+amt+"\n\nPlease provide the requested information within 30 days as per RTI Act 2005, failing which First Appeal under Sec 19 shall be preferred.";
+  } else if(type==='maintenance_app'){
+    sub="APPLICATION FOR MAINTENANCE UNDER BNSS 2023 SEC 144";
+    body="Before the Hon'ble Magistrate / Family Court\n\nApplicant: "+sName+", "+sAddr+", Mob: "+sPhone+"\nOpposite Party: "+oName+", "+oAddr+"\n\n1. Applicant is legally entitled to maintenance from Opposite Party.\n2. Opposite Party has failed to provide maintenance despite sufficient means.\n3. Monthly requirement / dues: Rs. "+amt+"\n4. Details: "+inc+"\n\nPrayer: Direct Opposite Party to pay monthly maintenance and interim relief.";
+  } else if(type==='money_recovery'){
+    sub="LEGAL NOTICE FOR RECOVERY OF MONEY / UDHAAR";
+    body="To,\n"+oName+"\n"+oAddr+"\n\n1. That you borrowed Rs. "+amt+" from me on/for: "+inc+".\n2. Despite repeated requests, you have failed to repay the amount.\n3. Please treat this as final notice.\n\nYou are called upon to repay Rs. "+amt+" within 15 days, failing which civil recovery suit shall be filed before competent Court.";
+  } else if(type==='bank_complaint'){
+    sub="COMPLAINT TO BANK / RBI OMBUDSMAN";
+    body="To,\nThe Grievance Redressal Officer / Banking Ombudsman\n"+oName+"\n"+oAddr+"\n\nComplainant: "+sName+", "+sAddr+", Mob: "+sPhone+"\n\nSubject: Complaint regarding bank/loan app issue of Rs. "+amt+"\n\nDetails: "+inc+"\n\nRequest: Resolve the issue, reverse wrongful charges/freeze account, and take action against recovery harassment under RBI Fair Practices Code.";
+  } else if(type==='bail_app'){
+    sub="BAIL / ANTICIPATORY BAIL APPLICATION (BNSS 2023)";
+    body="Before the Hon'ble Sessions / High Court\n\nApplicant/Accused: "+sName+", "+sAddr+", Mob: "+sPhone+"\nCase/FIR Details: "+oName+" / "+amt+"\n\n1. Applicant is innocent and falsely implicated.\n2. Facts: "+inc+"\n3. Applicant is ready to abide by all conditions.\n\nPrayer: Grant bail / anticipatory bail in the interest of justice under BNSS Sec 480/482/483.";
+  } else if(type==='mact_claim'){
+    sub="NOTICE / CLAIM FOR MOTOR ACCIDENT COMPENSATION (MACT)";
+    body="To,\n"+oName+"\n"+oAddr+"\n\n1. That on the date of incident, a motor accident occurred due to rash/negligent driving involving your vehicle: "+amt+".\n2. Details of injury/loss: "+inc+"\n3. Claimant: "+sName+", "+sAddr+", Mob: "+sPhone+".\n\nYou are called upon to settle the claim / provide insurance details, failing which MACT petition under MV Act Sec 166 shall be filed.";
+  } else if(type==='posh_complaint'){
+    sub="COMPLAINT OF SEXUAL HARASSMENT AT WORKPLACE (POSH ACT 2013)";
+    body="To,\nThe Presiding Officer, Internal Committee (IC) / Local Committee\n"+oName+"\n"+oAddr+"\n\nComplainant: "+sName+", "+sAddr+", Mob: "+sPhone+"\nRespondent: "+amt+"\n\n1. A workplace sexual harassment incident occurred as detailed: "+inc+"\n2. Request: Conduct inquiry under POSH Act 2013, provide interim relief/safety, and recommend action.";
+  } else {
     sub="COMPLAINT FOR CYBER FRAUD / ONLINE OFFENCE";
     body="To,\nCyber Crime Cell / SHO\n"+oAddr+"\n\nI, "+sName+" ("+sAddr+", Mob: "+sPhone+"), report online fraud against "+oName+" involving "+amt+".\nDetails: "+inc+"\n\nRequest: Freeze beneficiary account, register FIR/Zero FIR under IT Act 2000 & BNSS 2023.";
   }
@@ -173,7 +166,6 @@ function saveToDiaryText(txt){
 
 function saveToDiary(){ saveToDiaryText(document.getElementById('draftOutput').innerText); }
 
-/* ================= DIARY ================= */
 function renderDiary(){
   var list=document.getElementById('diaryList');
   if(!list) return;
@@ -193,7 +185,6 @@ function deleteDiary(idx){
   renderDiary();
 }
 
-/* ================= ADVOCATE CORE ================= */
 function calcLimitation(){
   var key=document.getElementById('limCase').value;
   var dVal=document.getElementById('limDate').value;
@@ -208,22 +199,6 @@ function calcLimitation(){
   });
   out.innerHTML=h+'</ul><small style="color:#94a3b8;">Note: Dates excluding court holidays; verify court calendar.</small></div>';
 }
-
-function genIntake(){
-  var c=document.getElementById('inClient').value||"[Client]";
-  var o=document.getElementById('inOpp').value||"[Opposite]";
-  var f=document.getElementById('inForum').value||"[Court/Forum]";
-  var x=document.getElementById('inFacts').value||"[Facts]";
-  var n=document.getElementById('inNext').value||"[Next Date]";
-  var txt="CLIENT INTAKE / CASE BRIEF\nDate: "+new Date().toLocaleDateString('en-IN')+
-    "\n\nClient: "+c+"\nOpposite Party: "+o+"\nCourt / Forum: "+f+"\nNext Date / Priority: "+n+
-    "\n\nFacts & Relief:\n"+x+"\n\nChecklist: ID Proof | Cause documents | Notices | Affidavit | Vakalatnama";
-  var out=document.getElementById('intakeOutput');
-  out.innerText=txt; out.style.display='block';
-  document.getElementById('advSaveBtn').style.display='block';
-}
-
-function saveIntake(){ saveToDiaryText(document.getElementById('intakeOutput').innerText); }
 
 function genCourtDraft(){
   var t=document.getElementById('courtType').value;
@@ -246,21 +221,15 @@ function genCourtDraft(){
 function copyAdvDraft(){ if(navigator.clipboard) navigator.clipboard.writeText(document.getElementById('advDraftOutput').innerText); alert('Copied!'); }
 function saveAdvDraft(){ saveToDiaryText(document.getElementById('advDraftOutput').innerText); }
 
-/* ================= ADVOCATE EXTRAS ================= */
 function downloadIcs(title, dateStr, details){
   if(!dateStr){ alert('Date select karein.'); return; }
   var d = dateStr.replace(/-/g, '');
   var ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//LegalDesk India//EN\r\nBEGIN:VEVENT\r\n' +
-    'UID:' + Date.now() + '@legaldesk\r\n' +
-    'DTSTAMP:' + d + 'T090000Z\r\n' +
-    'DTSTART;VALUE=DATE:' + d + '\r\n' +
-    'DTEND;VALUE=DATE:' + d + '\r\n' +
-    'SUMMARY:' + (title || 'Court Hearing / Deadline') + '\r\n' +
-    'DESCRIPTION:' + (details || 'LegalDesk India Reminder').replace(/\n/g, '\\n') + '\r\n' +
-    'END:VEVENT\r\nEND:VCALENDAR';
-  var blob = new Blob([ics], {type:'text/calendar'});
+    'UID:' + Date.now() + '@legaldesk\r\nDTSTAMP:' + d + 'T090000Z\r\nDTSTART;VALUE=DATE:' + d +
+    '\r\nDTEND;VALUE=DATE:' + d + '\r\nSUMMARY:' + (title || 'Court Hearing') + '\r\nDESCRIPTION:' +
+    (details || 'LegalDesk Reminder').replace(/\n/g, '\\n') + '\r\nEND:VEVENT\r\nEND:VCALENDAR';
   var a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
+  a.href = URL.createObjectURL(new Blob([ics], {type:'text/calendar'}));
   a.download = 'legaldesk-reminder.ics';
   a.click();
 }
@@ -273,8 +242,7 @@ function addCrmClient(){
   if(!name){ alert('Client Name likhein.'); return; }
   var arr = getCrm();
   arr.unshift({
-    id: Date.now(),
-    name: name,
+    id: Date.now(), name: name,
     phone: (document.getElementById('crmPhone').value || '').trim(),
     opp: (document.getElementById('crmOpp').value || '').trim(),
     court: (document.getElementById('crmCourt').value || '').trim(),
@@ -286,8 +254,7 @@ function addCrmClient(){
   });
   saveCrm(arr);
   ['crmName','crmPhone','crmOpp','crmCourt','crmCase','crmNextNote','crmNote'].forEach(function(id){
-    var el = document.getElementById(id);
-    if(el) el.value = '';
+    var el = document.getElementById(id); if(el) el.value = '';
   });
   renderCrm();
   alert('Client save ho gaya!');
@@ -299,12 +266,9 @@ function renderCrm(){
   var q = (document.getElementById('crmSearch') ? document.getElementById('crmSearch').value : '').trim().toLowerCase();
   var arr = getCrm().filter(function(c){
     if(!q) return true;
-    return (c.name+' '+c.phone+' '+c.opp+' '+c.court+' '+c.caseNo+' '+c.note).toLowerCase().indexOf(q) !== -1;
+    return (c.name+' '+c.phone+' '+c.opp+' '+c.court+' '+(c.caseNo||'')+' '+(c.note||'')).toLowerCase().indexOf(q) !== -1;
   });
-  if(!arr.length){
-    box.innerHTML = '<div class="sub-card">Koi client save nahi hai.</div>';
-    return;
-  }
+  if(!arr.length){ box.innerHTML = '<div class="sub-card">Koi client save nahi hai.</div>'; return; }
   var h = '';
   arr.forEach(function(c){
     var cls = c.status === 'Closed' ? 'badge-crm closed' : 'badge-crm';
@@ -326,12 +290,9 @@ function renderCrm(){
 
 function buildCrmBrief(c){
   return 'CLIENT CASE BRIEF\nDate: '+new Date().toLocaleDateString('en-IN')+
-    '\n\nClient: '+(c.name||'—')+
-    '\nMobile: '+(c.phone||'—')+
-    '\nOpposite Party: '+(c.opp||'—')+
-    '\nCourt / Forum: '+(c.court||'—')+
-    '\nCase / FIR No: '+(c.caseNo||'—')+
-    '\nStatus: '+(c.status||'Active')+
+    '\n\nClient: '+(c.name||'—')+'\nMobile: '+(c.phone||'—')+
+    '\nOpposite Party: '+(c.opp||'—')+'\nCourt / Forum: '+(c.court||'—')+
+    '\nCase / FIR No: '+(c.caseNo||'—')+'\nStatus: '+(c.status||'Active')+
     '\nNext Date: '+(c.next||'—')+(c.nextNote?' ('+c.nextNote+')':'')+
     '\n\nFacts / Notes:\n'+(c.note||'—')+
     '\n\nChecklist: ID Proof | Cause documents | Notices | Affidavit | Vakalatnama';
@@ -351,11 +312,7 @@ function shareCrmBrief(id){
   window.open('https://wa.me/?text='+encodeURIComponent(buildCrmBrief(c)),'_blank');
 }
 
-function deleteCrm(id){
-  saveCrm(getCrm().filter(function(c){ return c.id !== id; }));
-  renderCrm();
-}
-
+function deleteCrm(id){ saveCrm(getCrm().filter(function(c){ return c.id !== id; })); renderCrm(); }
 function exportCrmIcs(id){
   var c = getCrm().filter(function(x){ return x.id === id; })[0];
   if(c) downloadIcs('Hearing: ' + c.name, c.next, 'Client: '+c.name+'\nOpp: '+c.opp+'\nCourt: '+c.court);
@@ -370,7 +327,6 @@ function calcCourtFee(){
   var rate = 0.075, minFee = 100, maxFee = 150000;
   if(state === 'delhi'){ rate = 0.075; minFee = 200; maxFee = 200000; }
   else if(state === 'maharashtra'){ rate = 0.06; minFee = 200; maxFee = 300000; }
-  else if(state === 'up'){ rate = 0.075; minFee = 100; maxFee = 150000; }
   if(type === 'consumer' || type === 'cheque'){ rate = 0; minFee = 0; maxFee = 0; }
   var fee = Math.min(maxFee, Math.max(minFee, Math.round(amt * rate)));
   var stamp = Math.round(amt * 0.001);
@@ -384,64 +340,52 @@ function calcCustomLimitation(){
   var days = parseInt(document.getElementById('limCustomDays').value || '0', 10);
   var exclSun = document.getElementById('limExclSun').checked;
   var out = document.getElementById('limCustomOut');
-  if(!dVal || !days || days <= 0){
-    out.innerHTML = '<div class="sub-card">Trigger date aur custom days daalein.</div>';
-    return;
-  }
+  if(!dVal || !days || days <= 0){ out.innerHTML = '<div class="sub-card">Trigger date aur custom days daalein.</div>'; return; }
   var base = new Date(dVal), count = 0, cur = new Date(base.getTime());
-  while(count < days){
-    cur.setDate(cur.getDate() + 1);
-    if(exclSun && cur.getDay() === 0) continue;
-    count++;
-  }
+  while(count < days){ cur.setDate(cur.getDate() + 1); if(exclSun && cur.getDay() === 0) continue; count++; }
   var ds = cur.toISOString().slice(0,10);
   out.innerHTML = '<div class="sub-card"><strong>Custom Deadline: ' + cur.toLocaleDateString('en-IN') + '</strong>' +
     '<div style="font-size:12px;color:#94a3b8;">(+' + days + ' days' + (exclSun ? ', Sundays excluded' : '') + ')</div>' +
-    '<a class="link-btn" style="margin-top:6px;display:inline-block;" href="#" onclick="exportLimIcs(\'' + ds + '\');return false;">📅 Add to Calendar (.ics)</a>' +
-    '<div style="color:#fde68a;font-size:11.5px;margin-top:6px;">Note: Public/court holidays alag se check karein.</div></div>';
+    '<a class="link-btn" style="margin-top:6px;display:inline-block;" href="#" onclick="exportLimIcs(\'' + ds + '\');return false;">📅 Add to Calendar (.ics)</a></div>';
 }
 
-function exportLimIcs(dstr){ downloadIcs('Custom Limitation Deadline', dstr, 'LegalDesk Limitation Calculator'); }
+function exportLimIcs(dstr){ downloadIcs('Custom Limitation Deadline', dstr, 'LegalDesk Calculator'); }
+function createIcs(){ downloadIcs(document.getElementById('icsTitle').value || 'Hearing', document.getElementById('icsDate').value, document.getElementById('icsDesc').value || ''); }
 
 function initAdvocateExtras(){
   var subtabs = document.getElementById('advSubtabs');
   var advCard = document.getElementById('advCard');
   if(!subtabs || !advCard) return;
-
   var tabs = [
     {id:'crmPanel', label:'CRM Clients'},
     {id:'icsPanel', label:'Reminder .ics'},
     {id:'feePanel', label:'Court Fee'}
   ];
-
   tabs.forEach(function(t){
     if(!document.getElementById('v31tab_' + t.id)){
       var b = document.createElement('button');
-      b.className = 'sub-btn';
-      b.id = 'v31tab_' + t.id;
-      b.innerText = t.label;
+      b.className = 'sub-btn'; b.id = 'v31tab_' + t.id; b.innerText = t.label;
       b.onclick = function(){ showSub(t.id, b); if(t.id==='crmPanel') renderCrm(); };
       subtabs.appendChild(b);
     }
     if(!document.getElementById(t.id)){
       var div = document.createElement('div');
-      div.id = t.id;
-      div.className = 'subpanel';
+      div.id = t.id; div.className = 'subpanel';
       if(t.id === 'crmPanel'){
         div.innerHTML =
-  '<h3>CRM & Case Brief (Offline)</h3>' +
-  '<div class="grid2"><div><label>Client Name</label><input id="crmName" placeholder="Client Name" /></div>' +
-  '<div><label>Mobile</label><input id="crmPhone" placeholder="98XXXXXXXX" /></div></div>' +
-  '<div class="grid2"><div><label>Opposite Party</label><input id="crmOpp" placeholder="Opposite" /></div>' +
-  '<div><label>Court / Forum</label><input id="crmCourt" placeholder="District Court / Labour Court" /></div></div>' +
-  '<div class="grid2"><div><label>Case / FIR No. (optional)</label><input id="crmCase" placeholder="Case/FIR/CNR No." /></div>' +
-  '<div><label>Status</label><select id="crmStatus"><option>Active</option><option>New</option><option>Closed</option></select></div></div>' +
-  '<div class="grid2"><div><label>Next Follow-up / Hearing Date</label><input type="date" id="crmNext" /></div>' +
-  '<div><label>Next Date Priority (optional)</label><input id="crmNextNote" placeholder="e.g. Evidence / Argument" /></div></div>' +
-  '<label>Facts / Case Notes</label><textarea id="crmNote" rows="3" placeholder="Brief facts, relief, documents checklist..."></textarea>' +
-  '<button class="action" onclick="addCrmClient()">💾 Add Client & Brief</button>' +
-  '<label style="margin-top:10px;">Search Clients</label><input id="crmSearch" placeholder="Search name/opp/court/case..." oninput="renderCrm()" />' +
-  '<div id="crmList" style="margin-top:8px;"></div>';
+          '<h3>CRM & Case Brief (Offline)</h3>' +
+          '<div class="grid2"><div><label>Client Name</label><input id="crmName" placeholder="Client Name" /></div>' +
+          '<div><label>Mobile</label><input id="crmPhone" placeholder="98XXXXXXXX" /></div></div>' +
+          '<div class="grid2"><div><label>Opposite Party</label><input id="crmOpp" placeholder="Opposite" /></div>' +
+          '<div><label>Court / Forum</label><input id="crmCourt" placeholder="District Court / Labour Court" /></div></div>' +
+          '<div class="grid2"><div><label>Case / FIR No. (optional)</label><input id="crmCase" placeholder="Case/FIR/CNR No." /></div>' +
+          '<div><label>Status</label><select id="crmStatus"><option>Active</option><option>New</option><option>Closed</option></select></div></div>' +
+          '<div class="grid2"><div><label>Next Follow-up / Hearing Date</label><input type="date" id="crmNext" /></div>' +
+          '<div><label>Next Date Priority (optional)</label><input id="crmNextNote" placeholder="e.g. Evidence / Argument" /></div></div>' +
+          '<label>Facts / Case Notes</label><textarea id="crmNote" rows="3" placeholder="Brief facts, relief, documents checklist..."></textarea>' +
+          '<button class="action" onclick="addCrmClient()">💾 Add Client & Brief</button>' +
+          '<label style="margin-top:10px;">Search Clients</label><input id="crmSearch" placeholder="Search name/opp/court/case..." oninput="renderCrm()" />' +
+          '<div id="crmList" style="margin-top:8px;"></div>';
       } else if(t.id === 'icsPanel'){
         div.innerHTML =
           '<h3>Hearing Reminder (.ics Calendar Export)</h3>' +
@@ -455,57 +399,22 @@ function initAdvocateExtras(){
           '<label>Claim Amount (₹)</label><input type="number" id="feeAmt" placeholder="100000" />' +
           '<div class="grid2"><div><label>State</label><select id="feeState"><option value="generic">General / Other</option><option value="delhi">Delhi</option><option value="maharashtra">Maharashtra</option><option value="up">Uttar Pradesh</option></select></div>' +
           '<div><label>Case Type</label><select id="feeType"><option value="civil">Civil Suit / Recovery</option><option value="consumer">Consumer Complaint</option><option value="cheque">Cheque Bounce (138)</option></select></div></div>' +
-          '<button class="action" onclick="calcCourtFee()">Calculate</button>' +
-          '<div id="feeOut" style="margin-top:8px;"></div>';
+          '<button class="action" onclick="calcCourtFee()">Calculate</button><div id="feeOut" style="margin-top:8px;"></div>';
       }
       advCard.appendChild(div);
     }
   });
 }
 
-function createIcs(){
-  downloadIcs(
-    document.getElementById('icsTitle').value || 'Hearing',
-    document.getElementById('icsDate').value,
-    document.getElementById('icsDesc').value || ''
-  );
-}
-
-/* ================= LAWS: MAPPER / BOOKS / HELPLINES ================= */
 function toggleLang(){
   var next = (lang === 'hi') ? 'en' : 'hi';
   setLang(next);
-
   var mapIssue = next === 'hi'
-? ['-- चुनें --','वेतन / नौकरी के पैसे','पुलिस FIR मना कर रही','किराया / डिपॉजिट','उपभोक्ता शिकायत','चेक बाउंस','साइबर क्राइम / धोखाधड़ी','प्रॉपर्टी / बिल्डर डिले','महिला सुरक्षा / घरेलू हिंसा','ट्रैफिक चालान / RTO','PF / EPFO पैसे नहीं निकले','परिवार / भरण-पोषण (BNSS 144)','गिरफ्तारी / जमानत अधिकार','लोन ऐप / रिकवरी धमकी','इंश्योरेंस क्लेम रिजेक्ट','RTI - जानकारी नहीं मिली']
-: ['-- Select --','Salary / Job Dues','Police FIR Refusal','Rent / Deposit','Consumer Complaint','Cheque Bounce','Cyber Crime / Fraud','Property / Builder Delay','Women Safety / DV','Traffic Challan / RTO','PF / EPFO Withdrawal','Family / Maintenance (BNSS 144)','Arrest / Bail / Custody Rights','Loan App / Recovery Harassment','Insurance Claim Reject','RTI - Info Not Provided'];
-  
+  ? ['-- चुनें --','वेतन / नौकरी के पैसे','पुलिस FIR मना कर रही','किराया / डिपॉजिट','उपभोक्ता शिकायत','चेक बाउंस','साइबर क्राइम / धोखाधड़ी','प्रॉपर्टी / बिल्डर डिले','महिला सुरक्षा / घरेलू हिंसा','ट्रैफिक चालान / RTO','PF / EPFO पैसे नहीं निकले','परिवार / भरण-पोषण (BNSS 144)','गिरफ्तारी / जमानत अधिकार','लोन ऐप / रिकवरी धमकी','इंश्योरेंस क्लेम रिजेक्ट','RTI - जानकारी नहीं मिली']
+  : ['-- Select --','Salary / Job Dues','Police FIR Refusal','Rent / Deposit','Consumer Complaint','Cheque Bounce','Cyber Crime / Fraud','Property / Builder Delay','Women Safety / DV','Traffic Challan / RTO','PF / EPFO Withdrawal','Family / Maintenance (BNSS 144)','Arrest / Bail / Custody Rights','Loan App / Recovery Harassment','Insurance Claim Reject','RTI - Info Not Provided'];
   var iss = document.getElementById('issueSelect');
-  for(var i=0; i<iss.options.length && i<mapIssue.length; i++){
-    iss.options[i].text = mapIssue[i];
-  }
+  for(var i=0; i<iss.options.length && i<mapIssue.length; i++) iss.options[i].text = mapIssue[i];
   document.getElementById('jsStatus').innerText = '✅ App Ready v2.0 (' + next.toUpperCase() + ')';
-}
-
-function renderMapper(){
-  var el = document.getElementById('mapSearch');
-  var box = document.getElementById('mapResult');
-  if(!el || !box || typeof SECTION_MAPPER === 'undefined') return;
-  var q = (el.value || '').trim().toLowerCase();
-  var list = SECTION_MAPPER.filter(function(x){
-    var text = (x.old+' '+x.new+' '+x.hi+' '+x.en+' '+x.k).toLowerCase();
-    return !q || text.indexOf(q) !== -1;
-  });
-  if(!list.length){
-    box.innerHTML = '<div class="map-card">कोई मैच नहीं मिला।</div>';
-    return;
-  }
-  var h = '';
-  list.slice(0, 40).forEach(function(x){
-    var meaning = (lang === 'hi') ? x.hi : x.en;
-    h += '<div class="map-card"><strong>'+x.old+'</strong><span class="map-arrow">→</span><strong>'+x.new+'</strong><div style="margin-top:4px;color:#cbd5e1;">'+meaning+'</div></div>';
-  });
-  box.innerHTML = h;
 }
 
 function renderBooks(){
@@ -531,17 +440,14 @@ function renderHelplines(){
     var text = (item.name_hi+' '+item.name_en+' '+item.cat_hi+' '+item.cat_en+' '+item.num+' '+item.desc_hi+' '+item.desc_en).toLowerCase();
     return !q || text.indexOf(q) !== -1;
   });
-  if(!list.length){
-    listBox.innerHTML = '<div class="map-card">कोई हेल्पलाइन नहीं मिली।</div>';
-    return;
-  }
+  if(!list.length){ listBox.innerHTML = '<div class="map-card">कोई हेल्पलाइन नहीं मिली।</div>'; return; }
   var h = '';
   list.forEach(function(x){
     var name = (lang === 'hi') ? x.name_hi : x.name_en;
     var cat = (lang === 'hi') ? x.cat_hi : x.cat_en;
     var desc = (lang === 'hi') ? x.desc_hi : x.desc_en;
     var callBtn = '<a class="link-btn" style="background:#16a34a;" href="tel:'+x.num+'">📞 Call '+x.disp+'</a>';
-    var waBtn = '<a class="link-btn" style="background:#25D366;color:#000;" target="_blank" href="https://wa.me/91'+x.num+'?text='+encodeURIComponent('Hello, I need legal help regarding: ')+'">🟢 WhatsApp</a>';
+    var waBtn = '<a class="link-btn" style="background:#25D366;color:#000;" target="_blank" href="https://wa.me/91'+x.num+'">🟢 WhatsApp</a>';
     var siteBtn = x.url ? '<a class="link-btn" target="_blank" href="'+x.url+'">🌐 Portal ↗</a>' : '';
     h += '<div class="map-card"><div><span class="badge">'+cat+'</span><strong>'+name+'</strong></div>'+
          '<div style="color:#cbd5e1;margin:4px 0;font-size:12.5px;">'+desc+'</div>'+
@@ -550,37 +456,22 @@ function renderHelplines(){
   listBox.innerHTML = h;
 }
 
-/* ================= CNR CASE STATUS (7. मेरा केस) ================= */
 function getCnrValue(){
   var el = document.getElementById('quickCnr');
   if(!el) return '';
   var v = (el.value || '').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
-  if(v.length !== 16){
-    alert('CNR 16 अक्षरों का होना चाहिए (जैसे MHAU010012342023)।');
-    return '';
-  }
+  if(v.length !== 16){ alert('CNR 16 अक्षरों का होना चाहिए (जैसे MHAU010012342023)।'); return ''; }
   return v;
 }
-
-function openCnrDirect(){
-  var cnr = getCnrValue();
-  if(!cnr) return;
-  window.open('https://ecourtsindia.com/cnr/' + cnr, '_blank');
-}
-
+function openCnrDirect(){ var cnr = getCnrValue(); if(cnr) window.open('https://ecourtsindia.com/cnr/' + cnr, '_blank'); }
 function openOfficialEcourts(){
-  var cnr = getCnrValue();
-  if(!cnr) return;
-  if(navigator.clipboard){
-    navigator.clipboard.writeText(cnr);
-  }
-  alert('CNR copy हो गया: ' + cnr + '\nअब eCourts पेज पर CNR paste करें और CAPTCHA भरें।');
+  var cnr = getCnrValue(); if(!cnr) return;
+  if(navigator.clipboard) navigator.clipboard.writeText(cnr);
+  alert('CNR copy हो गया: ' + cnr);
   window.open('https://services.ecourts.gov.in/ecourtindia_v6/', '_blank');
 }
 
-/* ================= INIT ================= */
 initAdvocateExtras();
-renderMapper();
 renderBooks();
 renderHelplines();
 document.getElementById('jsStatus').innerText = '✅ App Ready v2.0';
