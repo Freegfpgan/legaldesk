@@ -478,14 +478,10 @@ function renderBooks(){
   var h = '';
   LAW_BOOKS.forEach(function(b){
     var title = (lang === 'hi') ? b.hi : b.en;
-    var searchUrl = 'https://www.indiacode.nic.in/handle/123456789/1362/simple-search?query=' + encodeURIComponent(b.en);
-    if(b.code === 'constitution'){
-      searchUrl = 'https://legislative.gov.in/constitution-of-india/';
-    }
     h += '<div class="diary-item"><strong>'+title+'</strong><div class="pdf-grid">'+
-      '<a class="link-btn" target="_blank" href="'+searchUrl+'">📥 Official PDF / Page</a>'+
-      '<a class="link-btn" style="background:#475569;" target="_blank" href="'+b.off+'">🌐 Official Portal ↗</a>'+
-      '</div><div style="font-size:11px;color:#94a3b8;margin-top:4px;">India Code / Legislative Dept से मुफ्त PDF मिलेगी।</div></div>';
+      '<a class="link-btn" href="pdfs/'+b.code+'_hi.pdf" target="_blank">📥 हिंदी PDF</a>'+
+      '<a class="link-btn" href="pdfs/'+b.code+'_en.pdf" target="_blank">📥 English PDF</a>'+
+      '</div><a class="link-btn" style="background:#475569;margin-top:6px;display:inline-block;" href="'+b.off+'" target="_blank">🌐 Official Portal ↗</a></div>';
   });
   box.innerHTML = h;
 }
