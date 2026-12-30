@@ -215,7 +215,88 @@ window.TRIAGE_DATA = {
       steps: ["Verify/seed UAN and KYC (Aadhaar/Bank/PAN) on EPFO portal.", "Ask employer to update exit date / Form 11 or 19.", "Raise online claim; if rejected, check reason.", "File grievance on EPFiGMS or written complaint to Regional PF Commissioner."],
       docs: ["UAN & Password", "Aadhaar/Bank/PAN KYC", "Cancelled Cheque/Passbook", "Joining/Resignation proof"]
     }
+  },
+  ,
+maintenance: {
+  hi: {
+    title: "परिवार / भरण-पोषण / गुज़ारा भत्ता नहीं मिल रहा (BNSS 144)",
+    laws: ["BNSS 2023 Sec 144 (पहले CrPC 125)", "Senior Citizens Act 2007", "Hindu Marriage Act Sec 24/25"],
+    links: [["NALSA Free Legal Aid", "https://nalsa.gov.in"], ["eCourts", "https://ecourts.gov.in"]],
+    steps: ["पत्नी/बच्चे/माता-पिता अपने ज़िले के Magistrate या Family Court में application दे सकते हैं।", "आय प्रमाण, विवाह प्रमाण, बच्चों के स्कूल/मेडिकल खर्च के बिल लगाएं।", "दूसरे पक्ष की आय (salary/ITR/property) की जानकारी दें।", "DLSA (15100) से मुफ्त वकील और interim maintenance के लिए apply करें।"],
+    docs: ["Marriage Certificate/Proof", "Aadhaar & Address Proof", "Children School/Medical Bills", "Opposite Party Income Proof", "Bank Statement"]
+  },
+  en: {
+    title: "Family / Maintenance / Alimony Issue (BNSS 144)",
+    laws: ["BNSS 2023 Sec 144", "Senior Citizens Act 2007", "HMA Sec 24/25"],
+    links: [["NALSA Free Legal Aid", "https://nalsa.gov.in"], ["eCourts", "https://ecourts.gov.in"]],
+    steps: ["Wife/children/parents can apply before Magistrate or Family Court.", "Attach income proof, marriage proof, school/medical bills.", "Provide details of opposite party's income/salary/ITR.", "Apply for free lawyer via DLSA (15100) and interim maintenance."],
+    docs: ["Marriage Certificate/Proof", "Aadhaar & Address Proof", "Children School/Medical Bills", "Opposite Party Income Proof", "Bank Statement"]
   }
+},
+bail: {
+  hi: {
+    title: "पुलिस गिरफ्तारी / जमानत / हिरासत के अधिकार",
+    laws: ["BNSS 2023 Sec 35, 47, 58, 480, 482, 483", "Article 22 Constitution"],
+    links: [["eCourts", "https://ecourts.gov.in"], ["NALSA", "https://nalsa.gov.in"]],
+    steps: ["गिरफ्तारी के आधार बताना और परिवार/वकील को सूचित करना पुलिस का कर्तव्य है (BNSS 47)।", "24 घंटे में Magistrate के सामने पेश करना अनिवार्य है (BNSS 58)।", "गिरफ्तारी से पहले डर हो तो High/Sessions Court में Anticipatory Bail (BNSS 482) लगाएं।", "महिला को सूर्यास्त के बाद विशेष अनुमति के बिना गिरफ्तार नहीं किया जा सकता (BNSS 43(5))।"],
+    docs: ["Arrest Memo / Notice", "FIR Copy", "ID Proof", "Medical Papers (if injury)", "Surety Documents"]
+  },
+  en: {
+    title: "Police Arrest / Bail / Custody Rights",
+    laws: ["BNSS Sec 35, 47, 58, 480, 482, 483", "Article 22"],
+    links: [["eCourts", "https://ecourts.gov.in"], ["NALSA", "https://nalsa.gov.in"]],
+    steps: ["Police must inform grounds of arrest and inform family/lawyer (BNSS 47).", "Must produce arrested person before Magistrate within 24 hrs (BNSS 58).", "If fearing arrest, apply for Anticipatory Bail in Sessions/High Court (BNSS 482).", "Woman cannot be arrested after sunset without special permission (BNSS 43(5))."],
+    docs: ["Arrest Memo / Notice", "FIR Copy", "ID Proof", "Medical Papers (if injury)", "Surety Documents"]
+  }
+},
+loan_app: {
+  hi: {
+    title: "लोन ऐप / रिकवरी एजेंट धमकी / बैंक फ्रॉड",
+    laws: ["RBI Fair Practices Code", "IT Act 2000", "BNS 2023 Sec 351 (Intimidation)"],
+    links: [["RBI Ombudsman", "https://cms.rbi.org.in"], ["Cybercrime 1930", "https://cybercrime.gov.in"]],
+    steps: ["रिकवरी एजेंट की कॉल/धमकी/फोटो मॉर्फिंग के screenshots और call recording रखें।", "ऐप के RBI registered NBFC होने की जांच करें।", "RBI CMS Portal पर online complaint दर्ज करें।", "धमकी/बदनामी हो तो local police में written complaint / Cyber 1930 पर शिकायत दें।"],
+    docs: ["Loan App Name & Loan Agreement", "Call Recording / Screenshots", "Contact List Harassment Proof", "Bank Statement", "Complaint Copy"]
+  },
+  en: {
+    title: "Loan App / Recovery Agent Harassment / Bank Fraud",
+    laws: ["RBI Fair Practices Code", "IT Act 2000", "BNS Sec 351"],
+    links: [["RBI Ombudsman", "https://cms.rbi.org.in"], ["Cybercrime 1930", "https://cybercrime.gov.in"]],
+    steps: ["Save screenshots/call recordings of recovery threats or photo morphing.", "Check if the app/NBFC is RBI registered.", "File complaint on RBI CMS portal.", "For threats/defamation, file written police complaint or report on Cyber 1930."],
+    docs: ["Loan App Name & Agreement", "Call Recording / Screenshots", "Harassment Proof", "Bank Statement", "Complaint Copy"]
+  }
+},
+insurance: {
+  hi: {
+    title: "इंश्योरेंस क्लेम रिजेक्ट या देरी",
+    laws: ["Insurance Act 1938", "IRDAI Protection of Policyholders Regulations 2017"],
+    links: [["IRDAI Bima Bharosa", "https://bimabharosa.irdai.gov.in"], ["IRDAI Portal", "https://irdai.gov.in"]],
+    steps: ["Insurer के Grievance Redressal Officer (GRO) को written complaint दें (15 दिन)।", "जवाब न मिले या संतुष्ट न हों तो IRDAI **Bima Bharosa** portal पर complaint दर्ज करें।", "Policy copy, premium receipts, claim form और rejection letter संभाल कर रखें।", "Ombudsman का फैसला न आए तो Consumer Court में शिकायत करें।"],
+    docs: ["Policy Document", "Premium Receipts", "Claim Form & Rejection Letter", "Hospital/Repair Bills", "GRO Complaint Copy"]
+  },
+  en: {
+    title: "Insurance Claim Rejected or Delayed",
+    laws: ["Insurance Act 1938", "IRDAI Regulations 2017"],
+    links: [["IRDAI Bima Bharosa", "https://bimabharosa.irdai.gov.in"], ["IRDAI Portal", "https://irdai.gov.in"]],
+    steps: ["Send written complaint to insurer's Grievance Redressal Officer (15 days).", "If unresolved, file complaint on IRDAI Bima Bharosa portal.", "Keep policy copy, premium receipts, claim form and rejection letter.", "If still unresolved, approach Insurance Ombudsman or Consumer Court."],
+    docs: ["Policy Document", "Premium Receipts", "Claim Form & Rejection Letter", "Hospital/Repair Bills", "GRO Complaint Copy"]
+  }
+},
+rti: {
+  hi: {
+    title: "RTI - सरकारी जानकारी नहीं मिल रही",
+    laws: ["Right to Information Act, 2005 Sec 6, 7, 19"],
+    links: [["RTI Online Portal", "https://rtionline.gov.in"], ["CIC", "https://cic.gov.in"]],
+    steps: ["संबंधित सरकारी विभाग के Public Information Officer (PIO) को ₹10 फीस के साथ RTI application दें।", "30 दिन में जवाब न मिले या असंतुष्ट हों तो 30 दिन के अंदर First Appeal (Sec 19) दें।", "Central Govt के लिए rtionline.gov.in पर online apply करें।", "First Appeal में भी जवाब न मिले तो State/Central Information Commission में Second Appeal करें।"],
+    docs: ["RTI Application Copy", "IPO/Postal Order/Court Fee Receipt", "Speed Post Receipt", "Reply/No Reply Proof"]
+  },
+  en: {
+    title: "RTI - Government Information Not Provided",
+    laws: ["RTI Act, 2005 Sec 6, 7, 19"],
+    links: [["RTI Online", "https://rtionline.gov.in"], ["CIC", "https://cic.gov.in"]],
+    steps: ["File RTI application with ₹10 fee to Public Information Officer (PIO).", "If no reply in 30 days or unsatisfied, file First Appeal under Sec 19 within 30 days.", "For Central Govt, apply online at rtionline.gov.in.", "If still no relief, file Second Appeal before Information Commission."],
+    docs: ["RTI Application Copy", "Fee Receipt", "Speed Post Receipt", "Reply/No Reply Proof"]
+  }
+}
 };
 
 window.CHECKLIST_DATA = {
@@ -238,7 +319,47 @@ window.CHECKLIST_DATA = {
   builder: {
     hi: ["RERA registration number और project details","Carpet area और possession date","Payment plan और delay penalty clause","Refund policy with interest","Parking/amenities की स्पष्ट लिखित बात","Mutation/registry और maintenance charges","Force majeure clause की सीमा","Dispute resolution / RERA jurisdiction"],
     en: ["RERA registration number & project details","Carpet area & possession date","Payment plan & delay penalty clause","Refund policy with interest","Written clarity on parking/amenities","Mutation/registry & maintenance charges","Force majeure clause limits","Dispute resolution / RERA jurisdiction"]
-  }
+  },,
+saledeed: {
+  hi: ["दोनों पक्षों के नाम, पता और ID proof","Property का पूरा विवरण (khasra/plot/flat)","Title chain और 30 साल का record","Encumbrance Certificate (loan/girvi check)","Payment mode और bank transfer proof","Possession date और vacant handover","Registry, stamp duty aur mutation clause","Pending tax, electricity/water dues"],
+  en: ["Names, address & ID of both parties","Full property details (khasra/plot/flat)","Title chain & 30-year record","Encumbrance Certificate (loan check)","Payment mode & bank transfer proof","Possession date & vacant handover","Registry, stamp duty & mutation clause","Pending tax, electricity/water dues"]
+},
+will: {
+  hi: ["Testator (वसीयतकर्ता) का नाम, उम्र और स्वस्थ मानसिक स्थिति","स्पष्ट property list और beneficiary नाम","Executor (निष्पादक) का नाम और अधिकार","दो स्वतंत्र गवाह (Witnesses) और signature","Registration/Notary की जानकारी","Revocation (रद्द करने) का clause","कोई coercion/fraud नहीं होने की पुष्टि","Original will की safe custody"],
+  en: ["Testator name, age & sound mind","Clear property list & beneficiary names","Executor name & powers","Two independent witnesses & signatures","Registration/Notary details","Revocation clause","Confirmation of no coercion/fraud","Safe custody of original will"]
+},
+poa: {
+  hi: ["Principal (देने वाला) और Agent (पाने वाला) का विवरण","Specific powers (sale/bank/court) स्पष्ट लिखे हों","POA की validity period और expiry","Revocation (वापस लेने) का clause","Sub-delegation की अनुमति है या नहीं","Registration/Notary और witness","मूल दस्तावेज़ किसके पास रहेगा","Misuse पर जवाबदेही clause"],
+  en: ["Principal & Agent details","Explicit specific powers (sale/bank/court)","Validity period & expiry","Revocation clause","Whether sub-delegation allowed","Registration/Notary & witnesses","Custody of original deed","Accountability for misuse"]
+},
+partnership: {
+  hi: ["Firm/LLP का नाम और व्यवसाय का उद्देश्य","Capital contribution और profit/loss ratio","प्रत्येक partner की भूमिका और duties","Bank account operation (single/joint)","नया partner जुड़ने/निकलने के नियम","Retirement, death और dissolution clause","Dispute resolution / arbitration clause","Registration (Registrar of Firms/LLP)"],
+  en: ["Firm/LLP name & business objective","Capital contribution & profit/loss ratio","Each partner's role & duties","Bank operation (single/joint)","Admission/exit rules for partners","Retirement, death & dissolution clause","Dispute resolution / arbitration","Registration (Registrar of Firms/LLP)"]
+},
+promissory: {
+  hi: ["Lender और Borrower का पूरा नाम व पता","Amount (अंकों और शब्दों में) स्पष्ट","Date, place और repayment timeline","Interest rate (सालाना/मासिक) स्पष्ट","Signature और proper Revenue Stamp","Cheque / security / guarantor details","Witness या ID proof attached हो","Late payment पर penalty clause"],
+  en: ["Full name & address of Lender and Borrower","Amount clearly in figures & words","Date, place & repayment timeline","Clear interest rate (annual/monthly)","Signatures & proper Revenue Stamp","Cheque/security/guarantor details","Witness or ID proof attached","Late payment penalty clause"]
+},
+insurance: {
+  hi: ["Policy schedule, sum insured और nominee","Exclusions और waiting period (खासकर health)","Network hospitals/garages की लिस्ट","Claim intimation timeline (24–48 hrs)","जरूरी claim documents की सूची","Premium due date और grace period","Pre-existing disease disclosure","Grievance Officer / Ombudsman details"],
+  en: ["Policy schedule, sum insured & nominee","Exclusions & waiting period","Network hospitals/garages list","Claim intimation timeline (24-48 hrs)","List of required claim documents","Premium due date & grace period","Pre-existing disease disclosure","Grievance Officer / Ombudsman details"]
+},
+vehicle: {
+  hi: ["RC book और ownership transfer form 29/30","Bank NOC (अगर loan चल रहा है)","Pending challan और blacklist check","Insurance transfer/NOC की स्थिति","PUC और Fitness certificate","Engine/Chassis number मिलान","Token tax और dues की जानकारी","Delivery note और keys का receipt"],
+  en: ["RC book & ownership transfer form 29/30","Bank NOC (if loan active)","Pending challan & blacklist check","Insurance transfer/NOC status","PUC & Fitness certificate","Engine/Chassis number match","Token tax & dues details","Delivery note & keys receipt"]
+},
+contractor: {
+  hi: ["Scope of work और approved drawing/design","Material quality और brand specifications","Payment milestones (advance/ slab/ final)","Timeline और delay penalty clause","Labour safety और site responsibility","Warranty / defect liability period","Advance refund condition","Dispute forum / jurisdiction"],
+  en: ["Scope of work & approved drawing/design","Material quality & brand specifications","Payment milestones (advance/slab/final)","Timeline & delay penalty clause","Labour safety & site responsibility","Warranty / defect liability period","Advance refund condition","Dispute forum / jurisdiction"]
+},
+nda: {
+  hi: ["Parties का नाम और effective date","Confidential information की स्पष्ट परिभाषा","Permitted use (सिर्फ project के लिए)","Non-compete / non-solicit की सीमा","IP / Copyright ownership clause","Duration (कितने साल तक valid)","Breach पर penalty / remedy","Jurisdiction / arbitration"],
+  en: ["Parties' names & effective date","Clear definition of confidential information","Permitted use (project only)","Limits of non-compete/non-solicit","IP / Copyright ownership clause","Duration (how many years valid)","Penalty / remedy on breach","Jurisdiction / arbitration"]
+},
+court_poa: {
+  hi: ["Court का नाम और Case Number","Party/Applicant का नाम और पता","Advocate/Agent का नाम व Bar Reg No","Authority (appear/plead/sign) स्पष्ट","Notary / Court stamp और date","Withdrawal / change advocate clause","Original Vakalatnama की copy","Case file acknowledgement"],
+  en: ["Court name & Case Number","Party/Applicant name & address","Advocate/Agent name & Bar Reg No","Explicit authority (appear/plead/sign)","Notary / Court stamp & date","Withdrawal/change advocate clause","Copy of original Vakalatnama","Case file acknowledgement"]
+}
 };
 
 window.LIMITATION_CASES = {
