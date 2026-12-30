@@ -4,15 +4,12 @@ window.onerror = function(m){ var s=document.getElementById('jsStatus'); if(s) s
 function setLang(l){
   lang = l;
   var t = UI_TEXT[lang];
-  
-  // हर एलिमेंट को पहले चेक करो, फिर innerText सेट करो
-  var el = document.getElementById('langBtn'); if(el) el.innerText = lang === 'hi' ? 'English' : 'हिंदी';
+  var el;
+  el = document.getElementById('langBtn'); if(el) el.innerText = lang === 'hi' ? 'English' : 'हिंदी';
   el = document.getElementById('subTitle'); if(el) el.innerText = t.sub;
   el = document.getElementById('discText'); if(el) el.innerText = t.disc;
-  
   var btns = document.querySelectorAll('.tab-btn');
-  for(var i=0; i<t.tabs.length && i<btns.length; i++) btns[i].innerText = t.tabs[i];
-  
+  for(var i=0;i<t.tabs.length && i<btns.length;i++) btns[i].innerText = t.tabs[i];
   el = document.getElementById('triageH'); if(el) el.innerText = t.triageH;
   el = document.getElementById('triageL'); if(el) el.innerText = t.triageL;
   el = document.getElementById('checkH'); if(el) el.innerText = t.checkH;
@@ -26,19 +23,15 @@ function setLang(l){
   el = document.getElementById('diarySub'); if(el) el.innerText = t.diarySub;
   el = document.getElementById('advH'); if(el) el.innerText = t.advH;
   el = document.getElementById('advNote'); if(el) el.innerText = t.advNote;
-  
   var sb = document.querySelectorAll('#advSubtabs .sub-btn');
-  for(var j=0; j<t.subTabs.length && j<sb.length; j++) sb[j].innerText = t.subTabs[j];
-  
+  for(var j=0;j<t.subTabs.length && j<sb.length;j++) sb[j].innerText = t.subTabs[j];
   el = document.getElementById('limH'); if(el) el.innerText = t.limH;
   el = document.getElementById('limCaseL'); if(el) el.innerText = t.limCaseL;
   el = document.getElementById('limDateL'); if(el) el.innerText = t.limDateL;
   el = document.getElementById('limBtn'); if(el) el.innerText = t.limBtn;
   el = document.getElementById('courtH'); if(el) el.innerText = t.courtH;
   el = document.getElementById('courtTypeL'); if(el) el.innerText = t.courtTypeL;
-  
   el = document.getElementById('lawH'); if(el) el.innerText = lang === 'hi' ? 'कानून: Books PDF & Helplines' : 'Laws: Books PDF & Helplines';
-  
   renderTriage(); renderChecklist(); renderDiary();
   if(typeof renderBooks === 'function') renderBooks();
   if(typeof renderHelplines === 'function') renderHelplines();
