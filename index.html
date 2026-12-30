@@ -34,7 +34,6 @@
       <h2 id="triageH"></h2>
       <label id="triageL"></label>
       <select id="issueSelect" onchange="renderTriage()">
-        <select id="issueSelect" onchange="renderTriage()">
   <option value="">-- Select --</option>
   <option value="salary">Salary / Job Dues</option>
   <option value="fir">Police FIR Refusal</option>
@@ -51,7 +50,6 @@
   <option value="loan_app">Loan App / Recovery Harassment</option>
   <option value="insurance">Insurance Claim Reject</option>
   <option value="rti">RTI - Info Not Provided</option>
-        </select>
       </select>
       <div id="triageResult"></div>
     </div>
@@ -63,12 +61,22 @@
       <h2 id="checkH"></h2>
       <label id="docL"></label>
       <select id="docSelect" onchange="renderChecklist()">
-        <option value="">-- Select --</option>
-        <option value="rent">Rent Agreement</option>
-        <option value="job">Job Offer / Contract</option>
-        <option value="loan">Loan / Udhaar Agreement</option>
-        <option value="freelance">Freelance / Service Contract</option>
-        <option value="builder">Builder / Property Agreement</option>
+  <option value="">-- Select --</option>
+  <option value="rent">Rent Agreement</option>
+  <option value="job">Job Offer / Contract</option>
+  <option value="loan">Loan / Udhaar Agreement</option>
+  <option value="freelance">Freelance / Service Contract</option>
+  <option value="builder">Builder / Property Agreement</option>
+  <option value="saledeed">Sale Deed / Property Purchase</option>
+  <option value="will">Will / Gift Deed</option>
+  <option value="poa">Power of Attorney</option>
+  <option value="partnership">Partnership / LLP Deed</option>
+  <option value="promissory">Promissory Note / Receipt</option>
+  <option value="insurance">Insurance Policy</option>
+  <option value="vehicle">Second-hand Vehicle Sale</option>
+  <option value="contractor">Contractor / Construction</option>
+  <option value="nda">NDA / Consultancy Agreement</option>
+  <option value="court_poa">Affidavit / Vakalatnama</option>
       </select>
       <div id="checklistArea" style="margin-top:10px;"></div>
     </div>
@@ -79,12 +87,21 @@
     <div class="card">
       <h2 id="draftH"></h2>
       <select id="draftType">
-        <option value="salary_notice">Legal Notice - Unpaid Salary</option>
-        <option value="deposit_notice">Legal Notice - Security Deposit</option>
-        <option value="fir_app">Complaint - FIR Refusal</option>
-        <option value="cheque_notice">Notice - Cheque Bounce Sec 138</option>
-        <option value="consumer_draft">Consumer Complaint Draft</option>
-        <option value="cyber_draft">Cyber Crime Complaint Draft</option>
+  <option value="salary_notice">Legal Notice - Unpaid Salary</option>
+  <option value="deposit_notice">Legal Notice - Security Deposit</option>
+  <option value="fir_app">Complaint - FIR Refusal</option>
+  <option value="cheque_notice">Notice - Cheque Bounce Sec 138</option>
+  <option value="consumer_draft">Consumer Complaint Draft</option>
+  <option value="cyber_draft">Cyber Crime Complaint Draft</option>
+  <option value="reply_notice">Reply to Legal Notice</option>
+  <option value="eviction_reply">Reply to Rent Eviction Notice</option>
+  <option value="rti_app">RTI Application (Sec 6)</option>
+  <option value="maintenance_app">Maintenance Application (BNSS 144)</option>
+  <option value="money_recovery">Money Recovery / Udhaar Notice</option>
+  <option value="bank_complaint">Bank / RBI Ombudsman Complaint</option>
+  <option value="bail_app">Bail / Anticipatory Bail Application</option>
+  <option value="mact_claim">Motor Accident Claim Notice</option>
+  <option value="posh_complaint">POSH / Workplace Harassment Complaint</option>
       </select>
       <div class="row">
         <div><label>Name</label><input id="senderName" placeholder="Rahul Sharma" /></div>
