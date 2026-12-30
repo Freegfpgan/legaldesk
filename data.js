@@ -325,6 +325,63 @@ window.LAW_BOOKS = [
   {code:"iea",hi:"भारतीय साक्ष्य अधिनियम (IEA), 1872",en:"Indian Evidence Act (IEA), 1872",off:"https://www.indiacode.nic.in"},
   {code:"constitution",hi:"भारत का संविधान",en:"Constitution of India",off:"https://legislative.gov.in/constitution-of-india/"}
 ];
+window.HELPLINES = [
+  {cat_hi:"मुफ्त कानूनी सहायता", cat_en:"Free Legal Aid", name_hi:"NALSA Legal Aid Helpline", name_en:"NALSA Legal Aid Helpline", num:"15100", disp:"15100", url:"https://nalsa.gov.in", desc_hi:"गरीब/जरूरतमंद नागरिकों को मुफ्त वकील और कानूनी सहायता।", desc_en:"Free lawyer and legal aid for eligible citizens across India."},
+  {cat_hi:"आपातकालीन", cat_en:"Emergency", name_hi:"National Emergency (Police/Fire/Ambulance)", name_en:"National Emergency", num:"112", disp:"112", url:"", desc_hi:"किसी भी आपात स्थिति में तुरंत मदद।", desc_en:"All-in-one emergency response number."},
+  {cat_hi:"साइबर फ्रॉड", cat_en:"Cyber Fraud", name_hi:"Cyber Crime Financial Helpline", name_en:"Cyber Crime Helpline", num:"1930", disp:"1930", url:"https://cybercrime.gov.in", desc_hi:"ऑनलाइन ठगी/UPI फ्रॉड पर तुरंत बैंक फ्रीज के लिए (24 घंटे के अंदर)।", desc_en:"Report online financial fraud immediately for bank freeze."},
+  {cat_hi:"महिला सुरक्षा", cat_en:"Women Safety", name_hi:"Women Helpline (Domestic Abuse)", name_en:"Women Helpline", num:"181", disp:"181", url:"https://ncw.nic.in", desc_hi:"घरेलू हिंसा, उत्पीड़न या महिला सुरक्षा के लिए 24x7 मदद।", desc_en:"24x7 support for women in distress/domestic violence."},
+  {cat_hi:"महिला सुरक्षा", cat_en:"Women Safety", name_hi:"NCW WhatsApp Helpline", name_en:"NCW WhatsApp Helpline", num:"7827170170", disp:"7827170170", url:"https://ncw.nic.in", desc_hi:"राष्ट्रीय महिला आयोग का WhatsApp हेल्पलाइन नंबर।", desc_en:"National Commission for Women 24x7 WhatsApp helpline."},
+  {cat_hi:"बाल सुरक्षा", cat_en:"Child Safety", name_hi:"Childline India", name_en:"Childline India", num:"1098", disp:"1098", url:"https://childlineindia.org", desc_hi:"बच्चों की सुरक्षा, शोषण या मदद के लिए 24x7।", desc_en:"24x7 helpline for children in need or danger."},
+  {cat_hi:"उपभोक्ता", cat_en:"Consumer", name_hi:"National Consumer Helpline", name_en:"National Consumer Helpline", num:"1915", disp:"1915", url:"https://consumerhelpline.gov.in", desc_hi:"खराब सामान या सेवा की शिकायत के लिए।", desc_en:"For defective products or deficient services."},
+  {cat_hi:"वरिष्ठ नागरिक", cat_en:"Senior Citizens", name_hi:"Elder Line", name_en:"Elder Line", num:"14567", disp:"14567", url:"https://socialjustice.gov.in", desc_hi:"बुजुर्गों के लिए मुफ्त कानूनी व सामाजिक मदद।", desc_en:"Free legal and social support for senior citizens."},
+  {cat_hi:"पुलिस/आपात", cat_en:"Police", name_hi:"Police Helpline", name_en:"Police Helpline", num:"100", disp:"100", url:"", desc_hi:"तुरंत पुलिस सहायता।", desc_en:"Immediate police assistance."},
+  {cat_hi:"एंबुलेंस", cat_en:"Ambulance", name_hi:"Ambulance", name_en:"Ambulance", num:"108", disp:"108", url:"", desc_hi:"मेडिकल आपातकालीन सेवा।", desc_en:"Medical emergency ambulance."},
+  {cat_hi:"भ्रष्टाचार", cat_en:"Anti-Corruption", name_hi:"CVC / Vigilance Helpline", name_en:"CVC Helpline", num:"1064", disp:"1064", url:"https://cvc.gov.in", desc_hi:"सरकारी विभागों में भ्रष्टाचार की शिकायत।", desc_en:"Report corruption in government departments."},
+  {cat_hi:"SC/ST अत्याचार", cat_en:"SC/ST Atrocities", name_hi:"SC/ST Helpline", name_en:"SC/ST Helpline", num:"14566", disp:"14566", url:"https://socialjustice.gov.in", desc_hi:"SC/ST समुदाय के अत्याचार व अधिकारों के लिए।", desc_en:"Helpline for SC/ST atrocity complaints and rights."},
+  {cat_hi:"श्रमिक/मजदूर", cat_en:"Labour", name_hi:"e-Shram / Labour Helpline", name_en:"Labour Helpline", num:"14434", disp:"14434", url:"https://eshram.gov.in", desc_hi:"असंगठित श्रमिकों और मजदूरों के हित के लिए।", desc_en:"Support for unorganised workers and labour rights."},
+  {cat_hi:"मानसिक स्वास्थ्य", cat_en:"Mental Health", name_hi:"Tele-MANAS", name_en:"Tele-MANAS", num:"14416", disp:"14416", url:"https://telemanas.mohfw.gov.in", desc_hi:"तनाव या मानसिक परेशानी में मुफ्त सलाह।", desc_en:"Free mental health counselling helpline."}
+];
+
+window.FREE_AID_INFO = {
+  hi: {
+    title: "मुफ्त कानूनी सहायता (NALSA/DLSA) कैसे पाएं?",
+    who: [
+      "महिलाएं और बच्चे",
+      "SC / ST वर्ग के व्यक्ति",
+      "दिव्यांग (Disabled) व्यक्ति",
+      "औद्योगिक कर्मचारी / श्रमिक",
+      "हिंसा, तस्करी या आपदा के पीड़ित",
+      "कम आय वाले व्यक्ति (सालाना आय सीमा राज्य के अनुसार)",
+      "हिरासत/जेल में बंद व्यक्ति"
+    ],
+    steps: [
+      "अपने ज़िले के District Court परिसर में DLSA (District Legal Services Authority) कार्यालय जाएं या 15100 पर कॉल करें।",
+      "Free Legal Aid Application फॉर्म भरें और आय प्रमाण / जाति प्रमाण / मामले के कागज़ लगाएं।",
+      "DLSA आपको मुफ्त वकील (Panel Lawyer) और कोर्ट खर्च में सहायता देगा।",
+      "आप https://nalsa.gov.in पर ऑनलाइन भी अपने राज्य/जिले का DLSA ढूंढ सकते हैं।",
+      "सरकारी पोर्टल: NALSA (15100), e-Daakhil (edaakhil.nic.in), Lok Adalat (lokadalat.nic.in)।"
+    ]
+  },
+  en: {
+    title: "How to get Free Legal Aid (NALSA/DLSA)?",
+    who: [
+      "Women and Children",
+      "SC / ST community members",
+      "Persons with disabilities",
+      "Industrial workmen / Labourers",
+      "Victims of violence, trafficking or disaster",
+      "Low-income persons (income limit varies by state)",
+      "Persons in custody / prison"
+    ],
+    steps: [
+      "Visit DLSA (District Legal Services Authority) office at your District Court or call 15100.",
+      "Fill the Free Legal Aid application and attach income/caste proof and case papers.",
+      "DLSA will provide a free panel lawyer and cover legal expenses.",
+      "You can also find your state/district DLSA online at https://nalsa.gov.in.",
+      "Official portals: NALSA (15100), e-Daakhil (edaakhil.nic.in), Lok Adalat (lokadalat.nic.in)."
+    ]
+  }
+};
 window.CASE_STAGES = {
   admission: {
     hi: { name:"Summons / Notice / Admission", meaning:"Court ne case दर्ज कर लिया है और दूसरे पक्ष को नोटिस/समन भेजा है।", next:"अगली तारीख पर दूसरे पक्ष का जवाब (Written Statement / Reply) या Appearance आता है।", todo:"नोटिस की कॉपी, ID proof और केस के सभी दस्तावेज़ अपने advocate को दें।", ask:"क्या नोटिस सर्व हुआ? क्या मुझे अगली तारीख पर कोर्ट जाना है?" },
