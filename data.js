@@ -318,7 +318,7 @@ window.CHECKLIST_DATA = {
   builder: {
     hi: ["RERA registration number और project details","Carpet area और possession date","Payment plan और delay penalty clause","Refund policy with interest","Parking/amenities की स्पष्ट लिखित बात","Mutation/registry और maintenance charges","Force majeure clause की सीमा","Dispute resolution / RERA jurisdiction"],
     en: ["RERA registration number & project details","Carpet area & possession date","Payment plan & delay penalty clause","Refund policy with interest","Written clarity on parking/amenities","Mutation/registry & maintenance charges","Force majeure clause limits","Dispute resolution / RERA jurisdiction"]
-  },,
+  },
 saledeed: {
   hi: ["दोनों पक्षों के नाम, पता और ID proof","Property का पूरा विवरण (khasra/plot/flat)","Title chain और 30 साल का record","Encumbrance Certificate (loan/girvi check)","Payment mode और bank transfer proof","Possession date और vacant handover","Registry, stamp duty aur mutation clause","Pending tax, electricity/water dues"],
   en: ["Names, address & ID of both parties","Full property details (khasra/plot/flat)","Title chain & 30-year record","Encumbrance Certificate (loan check)","Payment mode & bank transfer proof","Possession date & vacant handover","Registry, stamp duty & mutation clause","Pending tax, electricity/water dues"]
