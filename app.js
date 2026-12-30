@@ -8,7 +8,7 @@ function setLang(l){
   document.getElementById('subTitle').innerText = t.sub;
   document.getElementById('discText').innerText = t.disc;
   var btns = document.querySelectorAll('.tab-btn');
-  for(var i=0;i<t.tabs.length;i++) btns[i].innerText = t.tabs[i];
+  for(var i=0;i<t.tabs.length && i<btns.length;i++) btns[i].innerText = t.tabs[i];
   document.getElementById('triageH').innerText = t.triageH;
   document.getElementById('triageL').innerText = t.triageL;
   document.getElementById('checkH').innerText = t.checkH;
@@ -23,8 +23,8 @@ function setLang(l){
   document.getElementById('diarySub').innerText = t.diarySub;
   document.getElementById('advH').innerText = t.advH;
   document.getElementById('advNote').innerText = t.advNote;
-  var sb = document.querySelectorAll('.sub-btn');
-  for(var j=0;j<t.subTabs.length;j++) sb[j].innerText = t.subTabs[j];
+  var sb = document.querySelectorAll('#advSubtabs .sub-btn');
+  for(var j=0;j<t.subTabs.length && j<sb.length;j++) sb[j].innerText = t.subTabs[j];
   document.getElementById('limH').innerText = t.limH;
   document.getElementById('limCaseL').innerText = t.limCaseL;
   document.getElementById('limDateL').innerText = t.limDateL;
@@ -32,7 +32,13 @@ function setLang(l){
   document.getElementById('intakeH').innerText = t.intakeH;
   document.getElementById('courtH').innerText = t.courtH;
   document.getElementById('courtTypeL').innerText = t.courtTypeL;
+  var lawH = document.getElementById('lawH');
+  if(lawH) lawH.innerText = lang === 'hi' ? 'कानून: Section Mapper & Books PDF' : 'Laws: Section Mapper & Books PDF';
   renderTriage(); renderChecklist(); renderDiary();
+  if(typeof renderMapper === 'function') renderMapper();
+  if(typeof renderBooks === 'function') renderBooks();
+  if(typeof renderFreeAid === 'function') renderFreeAid();
+  if(typeof renderHelplines === 'function') renderHelplines();
 }
 
 function showTab(id, btn){
@@ -42,15 +48,18 @@ function showTab(id, btn){
   document.getElementById(id).classList.add('active');
   btn.classList.add('active');
   if(id==='diary') renderDiary();
+  if(id==='advocate'){ renderCrm(); }
 }
 
 function showSub(id, btn){
-  document.querySelectorAll('.subpanel').forEach(function(p){p.classList.remove('active')});
-  document.querySelectorAll('.sub-btn').forEach(function(b){b.classList.remove('active')});
+  var wrap = btn.closest('.card') || document;
+  wrap.querySelectorAll('.subpanel').forEach(function(p){p.classList.remove('active')});
+  wrap.querySelectorAll('.sub-btn').forEach(function(b){b.classList.remove('active')});
   document.getElementById(id).classList.add('active');
   btn.classList.add('active');
 }
 
+/* ================= TRIAGE ================= */
 function renderTriage(){
   var val=document.getElementById('issueSelect').value, box=document.getElementById('triageResult');
   if(!val){box.innerHTML='';return;}
@@ -67,6 +76,7 @@ function renderTriage(){
   box.innerHTML=h+'</ul></div>';
 }
 
+/* ================= CHECKLIST ================= */
 function renderChecklist(){
   var val=document.getElementById('docSelect').value, area=document.getElementById('checklistArea');
   if(!val){area.innerHTML='';return;}
@@ -85,6 +95,7 @@ function updateScore(total){
   document.getElementById('scoreText').innerText=c+' / '+total+' ('+pct+'% Safe)';
 }
 
+/* ================= DRAFT GENERATOR ================= */
 function generateDraft(){
   var type=document.getElementById('draftType').value;
   var sName=document.getElementById('senderName').value || "[Name]";
@@ -141,6 +152,7 @@ function saveToDiaryText(txt){
 
 function saveToDiary(){ saveToDiaryText(document.getElementById('draftOutput').innerText); }
 
+/* ================= DIARY ================= */
 function renderDiary(){
   var list=document.getElementById('diaryList');
   if(!list) return;
@@ -160,6 +172,7 @@ function deleteDiary(idx){
   renderDiary();
 }
 
+/* ================= ADVOCATE CORE ================= */
 function calcLimitation(){
   var key=document.getElementById('limCase').value;
   var dVal=document.getElementById('limDate').value;
@@ -212,7 +225,196 @@ function genCourtDraft(){
 function copyAdvDraft(){ if(navigator.clipboard) navigator.clipboard.writeText(document.getElementById('advDraftOutput').innerText); alert('Copied!'); }
 function saveAdvDraft(){ saveToDiaryText(document.getElementById('advDraftOutput').innerText); }
 
-document.getElementById('jsStatus').innerText='✅ App Ready v2.0';
+/* ================= ADVOCATE EXTRAS (CRM / ICS / FEE / CUSTOM LIM) ================= */
+function downloadIcs(title, dateStr, details){
+  if(!dateStr){ alert('Date select karein.'); return; }
+  var d = dateStr.replace(/-/g, '');
+  var ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//LegalDesk India//EN\r\nBEGIN:VEVENT\r\n' +
+    'UID:' + Date.now() + '@legaldesk\r\n' +
+    'DTSTAMP:' + d + 'T090000Z\r\n' +
+    'DTSTART;VALUE=DATE:' + d + '\r\n' +
+    'DTEND;VALUE=DATE:' + d + '\r\n' +
+    'SUMMARY:' + (title || 'Court Hearing / Deadline') + '\r\n' +
+    'DESCRIPTION:' + (details || 'LegalDesk India Reminder').replace(/\n/g, '\\n') + '\r\n' +
+    'END:VEVENT\r\nEND:VCALENDAR';
+  var blob = new Blob([ics], {type:'text/calendar'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'legaldesk-reminder.ics';
+  a.click();
+}
+
+function getCrm(){ return JSON.parse(localStorage.getItem('legaldesk_crm') || '[]'); }
+function saveCrm(arr){ localStorage.setItem('legaldesk_crm', JSON.stringify(arr.slice(0, 200))); }
+
+function addCrmClient(){
+  var name = (document.getElementById('crmName').value || '').trim();
+  if(!name){ alert('Client Name likhein.'); return; }
+  var arr = getCrm();
+  arr.unshift({
+    id: Date.now(), name: name,
+    phone: (document.getElementById('crmPhone').value || '').trim(),
+    opp: (document.getElementById('crmOpp').value || '').trim(),
+    court: (document.getElementById('crmCourt').value || '').trim(),
+    status: document.getElementById('crmStatus').value,
+    next: document.getElementById('crmNext').value,
+    note: (document.getElementById('crmNote').value || '').trim()
+  });
+  saveCrm(arr);
+  document.getElementById('crmName').value = '';
+  document.getElementById('crmPhone').value = '';
+  document.getElementById('crmOpp').value = '';
+  document.getElementById('crmCourt').value = '';
+  document.getElementById('crmNote').value = '';
+  renderCrm();
+}
+
+function renderCrm(){
+  var box = document.getElementById('crmList');
+  if(!box) return;
+  var q = (document.getElementById('crmSearch') ? document.getElementById('crmSearch').value : '').trim().toLowerCase();
+  var arr = getCrm().filter(function(c){
+    if(!q) return true;
+    return (c.name+' '+c.phone+' '+c.opp+' '+c.court+' '+c.note).toLowerCase().indexOf(q) !== -1;
+  });
+  if(!arr.length){
+    box.innerHTML = '<div class="sub-card">Koi client save nahi hai.</div>';
+    return;
+  }
+  var h = '';
+  arr.forEach(function(c){
+    var cls = c.status === 'Closed' ? 'badge-crm closed' : 'badge-crm';
+    h += '<div class="sub-card"><div><span class="'+cls+'">'+c.status+'</span> <strong>'+c.name+'</strong></div>' +
+      '<div style="color:#cbd5e1;font-size:12.5px;margin-top:4px;">Opp: '+(c.opp||'—')+' | Court: '+(c.court||'—')+'</div>' +
+      '<div style="color:#cbd5e1;font-size:12.5px;">Mob: '+(c.phone||'—')+' | Next: '+(c.next||'—')+'</div>' +
+      '<div style="color:#94a3b8;font-size:12px;margin-top:4px;">'+(c.note||'')+'</div>' +
+      '<div style="margin-top:6px;">' +
+      (c.next ? '<a class="link-btn" href="#" onclick="exportCrmIcs('+c.id+');return false;">📅 .ics</a>' : '') +
+      '<a class="link-btn" style="background:#475569;" href="#" onclick="deleteCrm('+c.id+');return false;">Delete</a>' +
+      '</div></div>';
+  });
+  box.innerHTML = h;
+}
+
+function deleteCrm(id){
+  saveCrm(getCrm().filter(function(c){ return c.id !== id; }));
+  renderCrm();
+}
+
+function exportCrmIcs(id){
+  var c = getCrm().filter(function(x){ return x.id === id; })[0];
+  if(c) downloadIcs('Hearing: ' + c.name, c.next, 'Client: '+c.name+'\nOpp: '+c.opp+'\nCourt: '+c.court);
+}
+
+function calcCourtFee(){
+  var amt = parseFloat(document.getElementById('feeAmt').value || '0');
+  var state = document.getElementById('feeState').value;
+  var type = document.getElementById('feeType').value;
+  var out = document.getElementById('feeOut');
+  if(!amt || amt <= 0){ out.innerHTML = '<div class="sub-card">Sahi claim amount daalein.</div>'; return; }
+  var rate = 0.075, minFee = 100, maxFee = 150000;
+  if(state === 'delhi'){ rate = 0.075; minFee = 200; maxFee = 200000; }
+  else if(state === 'maharashtra'){ rate = 0.06; minFee = 200; maxFee = 300000; }
+  else if(state === 'up'){ rate = 0.075; minFee = 100; maxFee = 150000; }
+  if(type === 'consumer' || type === 'cheque'){ rate = 0; minFee = 0; maxFee = 0; }
+  var fee = Math.min(maxFee, Math.max(minFee, Math.round(amt * rate)));
+  var stamp = Math.round(amt * 0.001);
+  out.innerHTML = '<div class="sub-card"><strong>Approx Court Fee: ₹' + fee.toLocaleString('en-IN') + '</strong>' +
+    '<div>Nominal Stamp/Paper est.: ₹' + stamp.toLocaleString('en-IN') + '</div>' +
+    '<div style="color:#fde68a;font-size:12px;margin-top:6px;">Note: Approx calculation; state slab/court type se verify karein.</div></div>';
+}
+
+function calcCustomLimitation(){
+  var dVal = document.getElementById('limDate').value;
+  var days = parseInt(document.getElementById('limCustomDays').value || '0', 10);
+  var exclSun = document.getElementById('limExclSun').checked;
+  var out = document.getElementById('limCustomOut');
+  if(!dVal || !days || days <= 0){
+    out.innerHTML = '<div class="sub-card">Trigger date aur custom days daalein.</div>';
+    return;
+  }
+  var base = new Date(dVal), count = 0, cur = new Date(base.getTime());
+  while(count < days){
+    cur.setDate(cur.getDate() + 1);
+    if(exclSun && cur.getDay() === 0) continue;
+    count++;
+  }
+  var ds = cur.toISOString().slice(0,10);
+  out.innerHTML = '<div class="sub-card"><strong>Custom Deadline: ' + cur.toLocaleDateString('en-IN') + '</strong>' +
+    '<div style="font-size:12px;color:#94a3b8;">(+' + days + ' days' + (exclSun ? ', Sundays excluded' : '') + ')</div>' +
+    '<a class="link-btn" style="margin-top:6px;display:inline-block;" href="#" onclick="exportLimIcs(\'' + ds + '\');return false;">📅 Add to Calendar (.ics)</a>' +
+    '<div style="color:#fde68a;font-size:11.5px;margin-top:6px;">Note: Public/court holidays alag se check karein.</div></div>';
+}
+
+function exportLimIcs(dstr){ downloadIcs('Custom Limitation Deadline', dstr, 'LegalDesk Limitation Calculator'); }
+
+function initAdvocateExtras(){
+  var subtabs = document.getElementById('advSubtabs');
+  var advCard = document.getElementById('advCard');
+  if(!subtabs || !advCard) return;
+
+  var tabs = [
+    {id:'crmPanel', label:'CRM Clients'},
+    {id:'icsPanel', label:'Reminder .ics'},
+    {id:'feePanel', label:'Court Fee'}
+  ];
+
+  tabs.forEach(function(t){
+    if(!document.getElementById('v31tab_' + t.id)){
+      var b = document.createElement('button');
+      b.className = 'sub-btn';
+      b.id = 'v31tab_' + t.id;
+      b.innerText = t.label;
+      b.onclick = function(){ showSub(t.id, b); if(t.id==='crmPanel') renderCrm(); };
+      subtabs.appendChild(b);
+    }
+    if(!document.getElementById(t.id)){
+      var div = document.createElement('div');
+      div.id = t.id;
+      div.className = 'subpanel';
+      if(t.id === 'crmPanel'){
+        div.innerHTML =
+          '<h3>Multi-Client CRM (Offline)</h3>' +
+          '<div class="grid2"><div><label>Client Name</label><input id="crmName" placeholder="Client Name" /></div>' +
+          '<div><label>Mobile</label><input id="crmPhone" placeholder="98XXXXXXXX" /></div></div>' +
+          '<div class="grid2"><div><label>Opposite Party</label><input id="crmOpp" placeholder="Opposite" /></div>' +
+          '<div><label>Court / Forum</label><input id="crmCourt" placeholder="Court" /></div></div>' +
+          '<div class="grid2"><div><label>Status</label><select id="crmStatus"><option>Active</option><option>New</option><option>Closed</option></select></div>' +
+          '<div><label>Next Follow-up Date</label><input type="date" id="crmNext" /></div></div>' +
+          '<label>Notes / Stage</label><textarea id="crmNote" rows="2" placeholder="Facts, next step..."></textarea>' +
+          '<button class="action" onclick="addCrmClient()">💾 Add Client</button>' +
+          '<label style="margin-top:10px;">Search Clients</label><input id="crmSearch" placeholder="Search name/court..." oninput="renderCrm()" />' +
+          '<div id="crmList" style="margin-top:8px;"></div>';
+      } else if(t.id === 'icsPanel'){
+        div.innerHTML =
+          '<h3>Hearing Reminder (.ics Calendar Export)</h3>' +
+          '<label>Event Title</label><input id="icsTitle" placeholder="Hearing / Notice deadline" />' +
+          '<label>Date</label><input type="date" id="icsDate" />' +
+          '<label>Details</label><textarea id="icsDesc" rows="2" placeholder="Court, Case No., Notes"></textarea>' +
+          '<button class="action" onclick="createIcs()">📅 Download .ics</button>';
+      } else if(t.id === 'feePanel'){
+        div.innerHTML =
+          '<h3>Court Fee & Stamp Duty Calculator (Approx)</h3>' +
+          '<label>Claim Amount (₹)</label><input type="number" id="feeAmt" placeholder="100000" />' +
+          '<div class="grid2"><div><label>State</label><select id="feeState"><option value="generic">General / Other</option><option value="delhi">Delhi</option><option value="maharashtra">Maharashtra</option><option value="up">Uttar Pradesh</option></select></div>' +
+          '<div><label>Case Type</label><select id="feeType"><option value="civil">Civil Suit / Recovery</option><option value="consumer">Consumer Complaint</option><option value="cheque">Cheque Bounce (138)</option></select></div></div>' +
+          '<button class="action" onclick="calcCourtFee()">Calculate</button>' +
+          '<div id="feeOut" style="margin-top:8px;"></div>';
+      }
+      advCard.appendChild(div);
+    }
+  });
+}
+
+function createIcs(){
+  downloadIcs(
+    document.getElementById('icsTitle').value || 'Hearing',
+    document.getElementById('icsDate').value,
+    document.getElementById('icsDesc').value || ''
+  );
+}
+
+/* ================= LAWS: MAPPER / BOOKS / HELPLINES ================= */
 function toggleLang(){
   var next = (lang === 'hi') ? 'en' : 'hi';
   setLang(next);
@@ -222,22 +424,12 @@ function toggleLang(){
   : ['-- Select --','Salary / Job Dues','Police FIR Refusal','Rent / Deposit','Consumer Complaint','Cheque Bounce','Cyber Crime / Fraud','Property / Builder Delay','Women Safety / DV','Traffic Challan / RTO','PF / EPFO Withdrawal'];
 
   var iss = document.getElementById('issueSelect');
-  for(var i=0; i<iss.options.length; i++){
+  for(var i=0; i<iss.options.length && i<mapIssue.length; i++){
     iss.options[i].text = mapIssue[i];
   }
-
   document.getElementById('jsStatus').innerText = '✅ App Ready v2.0 (' + next.toUpperCase() + ')';
-  if(document.getElementById('lawlib')){ renderMapper(); renderBooks(); }
 }
-function shareApp(){
-  var url = 'https://freegfpgan.github.io/legaldesk/';
-  var msg = 'Free Legal Self-Help & Advocate Desk (No login, No tracking): ' + url;
-  if(navigator.share){
-    navigator.share({title:'LegalDesk India', text:msg, url:url});
-  } else {
-    window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
-  }
-}
+
 function renderMapper(){
   var el = document.getElementById('mapSearch');
   var box = document.getElementById('mapResult');
@@ -265,150 +457,18 @@ function renderBooks(){
   var h = '';
   LAW_BOOKS.forEach(function(b){
     var title = (lang === 'hi') ? b.hi : b.en;
+    var searchUrl = 'https://www.indiacode.nic.in/handle/123456789/1362/simple-search?query=' + encodeURIComponent(b.en);
+    if(b.code === 'constitution'){
+      searchUrl = 'https://legislative.gov.in/constitution-of-india/';
+    }
     h += '<div class="diary-item"><strong>'+title+'</strong><div class="pdf-grid">'+
-      '<a class="link-btn" href="pdfs/'+b.code+'_hi.pdf" target="_blank">📥 हिंदी PDF</a>'+
-      '<a class="link-btn" href="pdfs/'+b.code+'_en.pdf" target="_blank">📥 English PDF</a>'+
-      '</div><a class="link-btn" style="background:#475569;margin-top:6px;" href="'+b.off+'" target="_blank">🌐 Official Portal ↗</a></div>';
+      '<a class="link-btn" target="_blank" href="'+searchUrl+'">📥 Official PDF / Page</a>'+
+      '<a class="link-btn" style="background:#475569;" target="_blank" href="'+b.off+'">🌐 Official Portal ↗</a>'+
+      '</div><div style="font-size:11px;color:#94a3b8;margin-top:4px;">India Code / Legislative Dept से मुफ्त PDF मिलेगी।</div></div>';
   });
   box.innerHTML = h;
 }
 
-renderMapper();
-renderBooks();
-function loadCaseInfo(){
-  var c = JSON.parse(localStorage.getItem('legaldesk_case') || 'null');
-  if(!c) return;
-  document.getElementById('ctNo').value = c.no || '';
-  document.getElementById('ctType').value = c.type || '';
-  document.getElementById('ctCourt').value = c.court || '';
-  document.getElementById('ctVaadi').value = c.vaadi || '';
-  document.getElementById('ctPrativadi').value = c.prativadi || '';
-  document.getElementById('ctAdv').value = c.adv || '';
-  document.getElementById('ctNext').value = c.next || '';
-  document.getElementById('ctLast').value = c.last || '';
-  document.getElementById('ctStage').value = c.stage || 'admission';
-  document.getElementById('ctNote').value = c.note || '';
-  showCaseGuide(c);
-}
-
-function saveCaseInfo(){
-  var c = {
-    no: document.getElementById('ctNo').value.trim(),
-    type: document.getElementById('ctType').value.trim(),
-    court: document.getElementById('ctCourt').value.trim(),
-    vaadi: document.getElementById('ctVaadi').value.trim(),
-    prativadi: document.getElementById('ctPrativadi').value.trim(),
-    adv: document.getElementById('ctAdv').value.trim(),
-    next: document.getElementById('ctNext').value,
-    last: document.getElementById('ctLast').value,
-    stage: document.getElementById('ctStage').value,
-    note: document.getElementById('ctNote').value.trim()
-  };
-  localStorage.setItem('legaldesk_case', JSON.stringify(c));
-  showCaseGuide(c);
-  alert('Case details save ho gaye!');
-}
-
-function showCaseGuide(c){
-  var cd = document.getElementById('ctCountdown');
-  if(c.next){
-    var today = new Date(); today.setHours(0,0,0,0);
-    var nxt = new Date(c.next); nxt.setHours(0,0,0,0);
-    var diff = Math.ceil((nxt - today) / 86400000);
-    cd.style.display = 'block';
-    if(diff > 0) cd.innerText = '⏳ Agli sunwayi ' + diff + ' din baad (' + nxt.toLocaleDateString('en-IN') + ')';
-    else if(diff === 0) cd.innerText = '🔔 Aaj sunwayi hai (' + nxt.toLocaleDateString('en-IN') + ')';
-    else cd.innerText = '⚠️ Sunwayi date ' + Math.abs(diff) + ' din pehle thi — advocate se turant check karein!';
-  } else {
-    cd.style.display = 'none';
-  }
-
-  var st = CASE_STAGES[c.stage] || CASE_STAGES.admission;
-  var s = st[lang] || st.en;
-  var g = document.getElementById('ctStageGuide');
-  g.innerHTML = '<div class="result-box"><h3>Current Stage: '+s.name+'</h3>'+
-    '<p><strong>Matlab:</strong> '+s.meaning+'</p>'+
-    '<p><strong>Agla Step:</strong> '+s.next+'</p>'+
-    '<p><strong>Aapko Kya Karna Hai:</strong> '+s.todo+'</p>'+
-    '<p><strong>Advocate se Poochein:</strong> '+s.ask+'</p></div>';
-
-  var brief = 'CASE SUMMARY CARD\nDate: '+new Date().toLocaleDateString('en-IN')+
-    '\n\nCase No / CNR: '+(c.no||'[Not entered]')+
-    '\nCase Type: '+(c.type||'[Not entered]')+
-    '\nCourt: '+(c.court||'[Not entered]')+
-    '\nVaadi (Petitioner): '+(c.vaadi||'[Not entered]')+
-    '\nPrativadi (Respondent): '+(c.prativadi||'[Not entered]')+
-    '\nAdvocate: '+(c.adv||'[Not entered]')+
-    '\nLast Hearing: '+(c.last||'—')+
-    '\nLast Hearing Note: '+(c.note||'—')+
-    '\nNext Hearing: '+(c.next||'—')+
-    '\nCurrent Stage: '+s.name+
-    '\nAgla Step: '+s.next+
-    '\nDocuments to carry: '+s.todo+
-    '\nAsk advocate: '+s.ask;
-  var out = document.getElementById('ctBriefOut');
-  out.innerText = brief;
-  out.style.display = 'block';
-  document.getElementById('ctActions').style.display = 'block';
-}
-
-function copyCaseBrief(){
-  var txt = document.getElementById('ctBriefOut').innerText;
-  if(navigator.clipboard){ navigator.clipboard.writeText(txt).then(function(){ alert('Copied!'); }); }
-}
-function shareCaseBrief(){
-  var txt = document.getElementById('ctBriefOut').innerText;
-  window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
-}
-function saveCaseBriefDiary(){
-  saveToDiaryText(document.getElementById('ctBriefOut').innerText);
-}
-
-function renderCourtTerms(){
-  var box = document.getElementById('ctTermsList');
-  if(!box || typeof COURT_TERMS === 'undefined') return;
-  var h = '';
-  COURT_TERMS.forEach(function(x){
-    var m = (lang === 'hi') ? x.hi : x.en;
-    h += '<div class="map-card"><strong>'+x.t+'</strong><div style="color:#cbd5e1;margin-top:3px;">'+m+'</div></div>';
-  });
-  box.innerHTML = h;
-}
-
-loadCaseInfo();
-renderCourtTerms();
-function getCnrValue(){
-  var el = document.getElementById('quickCnr');
-  if(!el) return '';
-  var v = (el.value || '').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
-  if(v.length !== 16){
-    alert('CNR 16 अक्षरों का होना चाहिए (जैसे MHAU010012342023)।');
-    return '';
-  }
-  return v;
-}
-
-function openCnrDirect(){
-  var cnr = getCnrValue();
-  if(!cnr) return;
-  window.open('https://ecourtsindia.com/cnr/' + cnr, '_blank');
-}
-
-function openOfficialEcourts(){
-  var cnr = getCnrValue();
-  if(!cnr) return;
-  if(navigator.clipboard){
-    navigator.clipboard.writeText(cnr);
-  }
-  alert('CNR copy हो गया: ' + cnr + '\nअब eCourts पेज पर CNR paste करें और CAPTCHA भरें।');
-  window.open('https://services.ecourts.gov.in/ecourtindia_v6/', '_blank');
-}
-
-function smsCnr(){
-  var cnr = getCnrValue();
-  if(!cnr) return;
-  window.location.href = 'sms:9766899899?body=' + encodeURIComponent('ECOURTS ' + cnr);
-}
 function renderFreeAid(){
   var box = document.getElementById('freeAidBox');
   if(!box || typeof FREE_AID_INFO === 'undefined') return;
@@ -418,7 +478,7 @@ function renderFreeAid(){
   h += '</ul><div style="font-size:12px;color:#fde68a;margin:4px 0;">कैसे अप्लाई करें (Steps):</div><ul>';
   d.steps.forEach(function(s){ h += '<li>'+s+'</li>'; });
   h += '</ul><a class="link-btn" target="_blank" href="https://nalsa.gov.in">🌐 NALSA Portal ↗</a>';
-  h += '<a class="link-btn" target="_blank" href="https://lokadalat.nic.in">⚖️ Lok Adalat ↗</a>';
+  h += '<a class="link-btn" target="_blank" href="https://nalat.nic.in">⚖️ Lok Adalat ↗</a>';
   h += '<a class="link-btn" target="_blank" href="https://edaakhil.nic.in">🛒 e-Daakhil ↗</a></div>';
   box.innerHTML = h;
 }
@@ -451,5 +511,10 @@ function renderHelplines(){
   listBox.innerHTML = h;
 }
 
+/* ================= INIT ================= */
+initAdvocateExtras();
+renderMapper();
+renderBooks();
 renderFreeAid();
 renderHelplines();
+document.getElementById('jsStatus').innerText = '✅ App Ready v2.0';
