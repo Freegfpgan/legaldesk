@@ -29,7 +29,7 @@ window.UI_TEXT = {
   en: {
     sub: "Citizen Self-Help + Advocate Practice Desk (BCI Rule 36 Compliant)",
     disc: "Disclaimer: This tool is for legal awareness, self-help and practice utility only. No advocate-client relationship or solicitation.",
-    tabs: ["1. Issue", "2. Check", "3. Draft", "4. Diary", "5. Advocate"],
+    tabs: ["1. Issue", "2. Check", "3. Draft", "4. Diary", "5. Advocate", "6. Laws", "7. My Case"],
     triageH: "Select Your Legal Issue",
     triageL: "Problem Category:",
     stepsH: "What To Do (Step-by-Step):",
