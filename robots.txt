@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://freegfpgan.github.io/legaldesk/sitemap.xml
