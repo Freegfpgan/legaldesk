@@ -106,8 +106,7 @@ function showTab(id, btn){
   var target = document.getElementById(id);
   if(target) target.classList.add('active');
   if(btn) btn.classList.add('active');
-  if(id === 'diary') renderDiary();
-  if(id === 'advocate') renderCrm();
+  if(id === 'advocate'){ renderCrm(); renderDiary(); }
 }
 
 function showSub(id, btn){
