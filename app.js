@@ -498,6 +498,16 @@ function initAdvocateExtras(){
       advCard.appendChild(div);
     }
   });
+
+  // 👇 Yeh naya block Diary ka sub-tab button banata hai
+  if(!document.getElementById('v31tab_diaryPanel')){
+    var db = document.createElement('button');
+    db.className = 'sub-btn';
+    db.id = 'v31tab_diaryPanel';
+    db.innerText = 'Diary';
+    db.onclick = function(){ showSub('diaryPanel', db); renderDiary(); };
+    subtabs.appendChild(db);
+  }
 }
 
 /* ================= LAWS / BOOKS / HELPLINES ================= */
