@@ -33,6 +33,14 @@
     <div class="card">
       <h2 id="triageH"></h2>
       <label id="triageL"></label>
+      <div class="chips" id="quickChips">
+  <button type="button" class="chip" onclick="quickPick('salary')">Salary</button>
+  <button type="button" class="chip" onclick="quickPick('fir')">FIR Refusal</button>
+  <button type="button" class="chip" onclick="quickPick('cheque')">Cheque Bounce</button>
+  <button type="button" class="chip" onclick="quickPick('cyber')">Cyber Fraud</button>
+  <button type="button" class="chip" onclick="quickPick('rent')">Rent/Deposit</button>
+  <button type="button" class="chip" onclick="quickPick('maintenance')">Maintenance</button>
+      </div>
       <select id="issueSelect" onchange="renderTriage()">
         <option value="">-- Select --</option>
         <option value="salary">Salary / Job Dues</option>
