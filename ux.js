@@ -13,7 +13,7 @@
       deferredInstall.prompt();
       deferredInstall.userChoice.then(function(){ deferredInstall = null; });
     } else {
-      showToast('Chrome menu ⋮ → Add to Home screen');
+  showToast('Browser menu (⋮) → Add to Home screen / Install app');
     }
   };
 
