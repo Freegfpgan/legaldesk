@@ -1,4 +1,4 @@
-const CACHE = 'legaldesk-sec-v54';
+const CACHE = 'legaldesk-sec-v58';
 const ASSETS = ['./', './index.html', './style.css', './data.js', './app.js', './ux.js', './security.js', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', function(e){
