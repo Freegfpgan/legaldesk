@@ -102,6 +102,7 @@ function setLang(l){
 }
 
 function showTab(id, btn){
+  try { localStorage.setItem('ld_active_tab', id); } catch(e){}
   document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
   document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
   var target = document.getElementById(id);
