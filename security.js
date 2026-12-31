@@ -370,6 +370,10 @@
   }
 
   function initPinLock(){
+    var lb = document.getElementById('ldLockBtn'); if(lb) lb.remove();
+var ov = document.getElementById('ldLockOverlay'); if(ov) ov.remove();
+try { localStorage.removeItem('ld_pin_hash'); sessionStorage.removeItem('ld_unlocked'); } catch(e){}
+return;
     createLockUI();
     var header = document.querySelector('header');
     if(header && !document.getElementById('ldLockBtn')){
