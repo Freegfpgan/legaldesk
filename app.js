@@ -535,23 +535,36 @@ function renderHelplines(){
   var listBox = document.getElementById('helplineList');
   var searchEl = document.getElementById('helplineSearch');
   if(!listBox || typeof HELPLINES === 'undefined') return;
+
   var q = (searchEl && searchEl.value ? searchEl.value : '').trim().toLowerCase();
   var list = HELPLINES.filter(function(item){
-    var text = (item.name_hi + ' ' + item.name_en + ' ' + item.cat_hi + ' ' + item.cat_en + ' ' + item.num + ' ' + item.desc_hi + ' ' + item.desc_en).toLowerCase();
+    var text = (item.name_hi+' '+item.name_en+' '+item.cat_hi+' '+item.cat_en+' '+item.num+' '+item.desc_hi+' '+item.desc_en).toLowerCase();
     return !q || text.indexOf(q) !== -1;
   });
-  if(!list.length){ listBox.innerHTML = '<div class="map-card">कोई हेल्पलाइन नहीं मिली।</div>'; return; }
+
+  if(!list.length){
+    listBox.innerHTML = '<div class="map-card">कोई हेल्पलाइन नहीं मिली।</div>';
+    return;
+  }
+
   var h = '';
-  list.forEach(function(x){
+  list.forEach(function(x, idx){
+    var num = String(x.num || '').trim();
     var name = (lang === 'hi') ? x.name_hi : x.name_en;
     var cat = (lang === 'hi') ? x.cat_hi : x.cat_en;
     var desc = (lang === 'hi') ? x.desc_hi : x.desc_en;
-    var callBtn = '<a class="link-btn" style="background:#16a34a;" href="tel:' + x.num + '">📞 Call ' + x.disp + '</a>';
-    var waBtn = '<a class="link-btn" style="background:#25D366;color:#000;" target="_blank" href="https://wa.me/91' + x.num + '">🟢 WhatsApp</a>';
-    var siteBtn = x.url ? '<a class="link-btn" target="_blank" href="' + x.url + '">🌐 Portal ↗</a>' : '';
-    h += '<div class="map-card"><div><span class="badge">' + cat + '</span><strong>' + name + '</strong></div>' +
-         '<div style="color:#cbd5e1;margin:4px 0;font-size:12.5px;">' + desc + '</div>' +
-         '<div>' + callBtn + waBtn + siteBtn + '</div></div>';
+    var serial = idx + 1;
+
+    var callBtn = '<a class="link-btn" style="background:#16a34a;" href="tel:'+num+'">📞 Call '+x.disp+'</a>';
+    var siteBtn = x.url
+      ? '<a class="link-btn" target="_blank" rel="noopener noreferrer" href="'+x.url+'">🌐 Portal ↗</a>'
+      : '';
+
+    h += '<div class="map-card">' +
+         '<div><span class="badge">'+serial+'. '+cat+'</span> <strong>'+name+'</strong></div>' +
+         '<div style="color:#cbd5e1;margin:4px 0;font-size:12.5px;">'+desc+'</div>' +
+         '<div>'+callBtn+siteBtn+'</div>' +
+         '</div>';
   });
   listBox.innerHTML = h;
 }
