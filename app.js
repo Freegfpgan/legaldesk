@@ -1,4 +1,54 @@
 var lang = 'hi';
+var deferredInstall = null;
+window.addEventListener('beforeinstallprompt', function(e){
+  e.preventDefault();
+  deferredInstall = e;
+  var b = document.getElementById('installBtn');
+  if(b) b.style.display = 'inline-block';
+});
+function installApp(){
+  if(deferredInstall){
+    deferredInstall.prompt();
+    deferredInstall.userChoice.then(function(){ deferredInstall = null; });
+  } else {
+    showToast('Chrome menu ⋮ → Add to Home screen');
+  }
+}
+function showToast(msg){
+  var t = document.getElementById('ldToast');
+  if(!t){
+    t = document.createElement('div');
+    t.id = 'ldToast';
+    t.className = 'ld-toast';
+    document.body.appendChild(t);
+  }
+  t.innerText = msg;
+  t.classList.add('show');
+  clearTimeout(window._ldToastTimer);
+  window._ldToastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+}
+function quickPick(val){
+  var s = document.getElementById('issueSelect');
+  if(!s) return;
+  s.value = val;
+  renderTriage();
+  s.scrollIntoView({behavior:'smooth', block:'center'});
+}
+function copyTextSafe(txt, okMsg){
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(txt).then(function(){ showToast(okMsg || 'Copied!'); }).catch(function(){ fallbackCopy(txt, okMsg); });
+  } else {
+    fallbackCopy(txt, okMsg);
+  }
+}
+function fallbackCopy(txt, okMsg){
+  var ta = document.createElement('textarea');
+  ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); showToast(okMsg || 'Copied!'); }
+  catch(e){ alert('Copy failed, select manually.'); }
+  document.body.removeChild(ta);
+}
 window.onerror = function(m){
   var s = document.getElementById('jsStatus');
   if(s) s.innerText = '❌ Error: ' + m;
