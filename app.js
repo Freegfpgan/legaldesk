@@ -116,6 +116,7 @@ function showSub(id, btn){
   var target = document.getElementById(id);
   if(target) target.classList.add('active');
   if(btn) btn.classList.add('active');
+  if(id === 'diaryPanel') renderDiary();
 }
 
 /* ================= TRIAGE ================= */
