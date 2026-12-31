@@ -1,286 +1,199 @@
-<!DOCTYPE html>
-<html lang="hi">
-  <!-- SEO & Social Preview -->
-<meta name="theme-color" content="#0f172a" />
-<meta name="robots" content="index, follow" />
-<meta name="keywords" content="LegalDesk India, free legal help India, FIR refusal BNSS 173, cheque bounce notice 138, legal notice format, advocate tools India, free legal aid NALSA 15100, CNR case status, BNSS 144 maintenance" />
-<link rel="canonical" href="https://freegfpgan.github.io/legaldesk/" />
+(function(){
+  var EXTRA = {
+    salary: {
+      time:{hi:"15 din reminder; phir Labour Court",en:"15-day reminder; then Labour Court"},
+      helpline:"14434",
+      relief:{hi:["Pending salary + interest/compensation","PF/ESI/Gratuity dues","Wrongful termination reinstatement (case ke hisaab se)"],en:["Pending salary + interest/compensation","PF/ESI/Gratuity dues","Reinstatement if wrongful termination"]}
+    },
+    fir: {
+      time:{hi:"Zero FIR turant; FIR na ho to SP/Magistrate",en:"Zero FIR immediately; then SP/Magistrate"},
+      helpline:"112",
+      relief:{hi:["FIR/Zero FIR registration","Police investigation shuru hona","Sec 175(3) BNSS ke tahat Magistrate order"],en:["FIR/Zero FIR registration","Start of police investigation","Magistrate order u/s 175(3) BNSS"]}
+    },
+    rent: {
+      time:{hi:"15–30 din Refund Notice; Rent Act notice period",en:"15-30 day Refund Notice; Rent Act notice period"},
+      helpline:"15100",
+      relief:{hi:["Security deposit refund + interest","Lock-out/illegal eviction par damages","Proper notice period ke saath possession"],en:["Security deposit refund + interest","Damages for illegal lock-out/eviction","Possession with proper notice period"]}
+    },
+    consumer: {
+      time:{hi:"2 saal (730 din) limitation; mediation fast",en:"2 years (730 days) limitation; mediation is faster"},
+      helpline:"1915",
+      relief:{hi:["Refund / Replacement / Repair","Mental agony compensation","Litigation cost"],en:["Refund / Replacement / Repair","Compensation for mental agony","Litigation cost"]}
+    },
+    cheque: {
+      time:{hi:"Return memo se 30 din Notice → 15 din payment → 30 din complaint",en:"30 days Notice from memo → 15 days payment → 30 days complaint"},
+      helpline:"15100",
+      relief:{hi:["Cheque amount + interest","Sec 138 me 2 saal tak jail ya double amount fine","Legal expenses"],en:["Cheque amount + interest","Up to 2 years jail or double fine u/s 138","Legal expenses"]}
+    },
+    cyber: {
+      time:{hi:"Golden Hour: 24–48 hrs (turant 1930)",en:"Golden Hour: 24-48 hrs (call 1930 immediately)"},
+      helpline:"1930",
+      relief:{hi:["Transaction freeze / chargeback","Beneficiary account block","FIR/Zero FIR + cyber investigation"],en:["Transaction freeze / chargeback","Beneficiary account block","FIR/Zero FIR + cyber investigation"]}
+    },
+    property: {
+      time:{hi:"15 din builder/party notice; RERA complaint",en:"15-day builder/party notice; RERA complaint"},
+      helpline:"15100",
+      relief:{hi:["Possession with delay interest","Refund + compensation","RERA penalty on builder"],en:["Possession with delay interest","Refund + compensation","RERA penalty on builder"]}
+    },
+    women: {
+      time:{hi:"Emergency turant 112/181; Protection Order jaldi",en:"Emergency call 112/181; seek Protection Order fast"},
+      helpline:"181",
+      relief:{hi:["Protection Order + Residence Order","Maintenance/compensation","Criminal action against accused"],en:["Protection Order + Residence Order","Maintenance/compensation","Criminal action against accused"]}
+    },
+    traffic: {
+      time:{hi:"Challan dispute 30–60 din; virtual court option",en:"Challan dispute within 30-60 days; virtual court option"},
+      helpline:"1033",
+      relief:{hi:["Wrong challan cancellation","Fine reduction / court plea","License/RC clean status"],en:["Wrong challan cancellation","Fine reduction / court plea","Clean DL/RC status"]}
+    },
+    pf: {
+      time:{hi:"Claim reject hone par EPFiGMS grievance",en:"EPFiGMS grievance if claim rejected"},
+      helpline:"14434",
+      relief:{hi:["PF/ Pension withdrawal","Rejected claim reason fix","Arrears + interest"],en:["PF/Pension withdrawal","Fix rejected claim reason","Arrears + interest"]}
+    },
+    maintenance: {
+      time:{hi:"Interim maintenance jaldi; monthly order",en:"Interim maintenance fast; monthly order"},
+      helpline:"181",
+      relief:{hi:["Monthly maintenance + interim relief","Children education/medical expenses","Past arrears"],en:["Monthly maintenance + interim relief","Children education/medical expenses","Past arrears"]}
+    },
+    bail: {
+      time:{hi:"24 hrs Magistrate production; anticipatory bail before arrest",en:"24 hrs Magistrate production; anticipatory bail before arrest"},
+      helpline:"15100",
+      relief:{hi:["Bail / Anticipatory Bail","Custody se release","Fair investigation"],en:["Bail / Anticipatory Bail","Release from custody","Fair investigation"]}
+    },
+    loan_app: {
+      time:{hi:"Turant bank/RBI complaint; harassment proof save karo",en:"Immediate bank/RBI complaint; save harassment proof"},
+      helpline:"14448",
+      relief:{hi:["Harassment stop + account freeze","Wrong charges reversal","RBI action against NBFC/app"],en:["Stop harassment + account freeze","Reversal of wrong charges","RBI action against NBFC/app"]}
+    },
+    insurance: {
+      time:{hi:"GRO 15 din → IRDAI Ombudsman / Bima Bharosa",en:"GRO 15 days → IRDAI Ombudsman / Bima Bharosa"},
+      helpline:"1915",
+      relief:{hi:["Claim amount + interest","Wrong rejection reversal","Compensation for delay"],en:["Claim amount + interest","Reversal of wrong rejection","Compensation for delay"]}
+    },
+    rti: {
+      time:{hi:"PIO 30 din → First Appeal 30 din → Second Appeal",en:"PIO 30 days → First Appeal 30 days → Second Appeal"},
+      helpline:"15100",
+      relief:{hi:["Sarkari record/information copy","Delay penalty on PIO","First/Second Appeal order"],en:["Government record/information copy","Delay penalty on PIO","First/Second Appeal order"]}
+    }
+  };
 
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="LegalDesk India" />
-<meta property="og:title" content="LegalDesk India - Free Citizen Legal Self-Help & Advocate Desk" />
-<meta property="og:description" content="Common legal problems ke step-by-step steps, document checklists, 18 legal drafts, CNR status, helplines aur advocates ke liye practice tools—bilkul free." />
-<meta property="og:url" content="https://freegfpgan.github.io/legaldesk/" />
+  function esc(s){ return (window.ldEsc ? window.ldEsc(s) : String(s||'')); }
+  function curLang(){ return (typeof lang !== 'undefined' && lang === 'en') ? 'en' : 'hi'; }
 
-<meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="LegalDesk India - Free Legal Self-Help" />
-<meta name="twitter:description" content="Free legal guidance, checklists, drafts, CNR tracker aur advocate tools." />
+  var st = document.createElement('style');
+  st.innerHTML = `
+    .tp-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+    .tp-info{background:#172554;border:1px solid #1d4ed8;border-radius:8px;padding:7px 9px;font-size:12px;color:#dbeafe}
+    .tp-relief{background:rgba(34,197,94,.1);border:1px solid #22c55e;border-radius:9px;padding:9px;margin-top:8px;font-size:13px}
+    .tp-check{display:flex;align-items:flex-start;gap:8px;padding:6px 0;font-size:13px;color:#e2e8f0}
+    .tp-check input{width:18px;height:18px;margin-top:2px;accent-color:#22c55e}
+    @media(max-width:420px){.tp-grid{grid-template-columns:1fr}}
+  `;
+  document.head.appendChild(st);
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "LegalDesk India",
-  "url": "https://freegfpgan.github.io/legaldesk/",
-  "applicationCategory": "LegalService",
-  "operatingSystem": "All",
-  "inLanguage": ["hi", "en"],
-  "isAccessibleForFree": true,
-  "description": "Free Citizen Legal Self-Help & Advocate Practice Desk (BCI Rule 36 Compliant)."
-}
-</script>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none';" />
-<meta name="referrer" content="strict-origin-when-cross-origin" />
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>LegalDesk India v2.0</title>
-<link rel="manifest" href="manifest.json" />
-<meta name="description" content="LegalDesk India - Free Citizen Legal Self-Help & Advocate Practice Desk." />
-<link rel="icon" href="icon.svg" type="image/svg+xml" />
-<link rel="stylesheet" href="style.css" />
-</head>
-<body>
-<header>
-  <div><h1>⚖️ LegalDesk India</h1><p id="subTitle"></p></div>
-  <button class="lang-btn" id="langBtn" onclick="toggleLang()">English</button>
-  <button class="install-btn" id="installBtn" onclick="installApp()">📲 Install App</button>
-</header>
+  function getProgress(key){ try { return JSON.parse(localStorage.getItem('ld_tp_prog')||'{}')[key]||{}; } catch(e){ return {}; } }
+  function setProgress(key, id, val){
+    try {
+      var all = JSON.parse(localStorage.getItem('ld_tp_prog')||'{}');
+      if(!all[key]) all[key] = {};
+      all[key][id] = !!val;
+      localStorage.setItem('ld_tp_prog', JSON.stringify(all));
+    } catch(e){}
+  }
 
-<div class="container">
-  <div class="disclaimer" id="discText"></div>
+  function updateDocStat(){
+    var boxes = document.querySelectorAll('#triageResult .tp-check input');
+    var total = boxes.length;
+    var done = document.querySelectorAll('#triageResult .tp-check input:checked').length;
+    var el = document.getElementById('tpDocStat');
+    if(el && total) el.innerText = (curLang()==='en' ? 'Progress: ' : 'प्रगति: ') + done + ' / ' + total + ' completed';
+  }
 
-  <div class="tabs">
-    <button class="tab-btn active" onclick="showTab('triage',this)"></button>
-    <button class="tab-btn" onclick="showTab('checklist',this)"></button>
-    <button class="tab-btn" onclick="showTab('diary',this)"></button>
-    <button class="tab-btn" onclick="showTab('advocate',this)"></button>
-    <button class="tab-btn" onclick="showTab('lawlib',this)" id="lawTabBtn"></button>
-    <button class="tab-btn" onclick="showTab('casetrack',this)" id="caseTabBtn"></button>
-  </div>
+  function enhanceTriage(){
+    var sel = document.getElementById('issueSelect');
+    var box = document.getElementById('triageResult');
+    if(!sel || !box || !sel.value || typeof TRIAGE_DATA === 'undefined' || !TRIAGE_DATA[sel.value]) return;
 
-  <!-- 1. TRIAGE -->
-  <div id="triage" class="panel active">
-    <div class="card">
-      <h2 id="triageH"></h2>
-      <label id="triageL"></label>
-      <div class="chips" id="quickChips">
-  <button type="button" class="chip" onclick="quickPick('salary')">Salary</button>
-  <button type="button" class="chip" onclick="quickPick('fir')">FIR Refusal</button>
-  <button type="button" class="chip" onclick="quickPick('cheque')">Cheque Bounce</button>
-  <button type="button" class="chip" onclick="quickPick('cyber')">Cyber Fraud</button>
-  <button type="button" class="chip" onclick="quickPick('rent')">Rent/Deposit</button>
-  <button type="button" class="chip" onclick="quickPick('maintenance')">Maintenance</button>
-      </div>
-      <select id="issueSelect" onchange="renderTriage()">
-        <option value="">-- Select --</option>
-        <option value="salary">Salary / Job Dues</option>
-        <option value="fir">Police FIR Refusal</option>
-        <option value="rent">Rent / Deposit</option>
-        <option value="consumer">Consumer Complaint</option>
-        <option value="cheque">Cheque Bounce</option>
-        <option value="cyber">Cyber Crime / Fraud</option>
-        <option value="property">Property / Builder Delay</option>
-        <option value="women">Women Safety / DV</option>
-        <option value="traffic">Traffic Challan / RTO</option>
-        <option value="pf">PF / EPFO Withdrawal</option>
-        <option value="maintenance">Family / Maintenance (BNSS 144)</option>
-        <option value="bail">Arrest / Bail / Custody Rights</option>
-        <option value="loan_app">Loan App / Recovery Harassment</option>
-        <option value="insurance">Insurance Claim Reject</option>
-        <option value="rti">RTI - Info Not Provided</option>
-      </select>
-      <div id="triageResult"></div>
-    </div>
-  </div>
+    var key = sel.value;
+    var lc = curLang();
+    var d = TRIAGE_DATA[key][lc] || TRIAGE_DATA[key].en;
+    var ex = EXTRA[key];
+    var t = UI_TEXT[lc];
+    if(!ex) return;
 
-  <!-- 2. CHECKLIST -->
-  <div id="checklist" class="panel">
-    <div class="card">
-      <h2 id="checkH"></h2>
-      <label id="docL"></label>
-      <select id="docSelect" onchange="renderChecklist()">
-        <option value="">-- Select --</option>
-        <option value="rent">Rent Agreement</option>
-        <option value="job">Job Offer / Contract</option>
-        <option value="loan">Loan / Udhaar Agreement</option>
-        <option value="freelance">Freelance / Service Contract</option>
-        <option value="builder">Builder / Property Agreement</option>
-        <option value="saledeed">Sale Deed / Property Purchase</option>
-        <option value="will">Will / Gift Deed</option>
-        <option value="poa">Power of Attorney</option>
-        <option value="partnership">Partnership / LLP Deed</option>
-        <option value="promissory">Promissory Note / Receipt</option>
-        <option value="insurance">Insurance Policy</option>
-        <option value="vehicle">Second-hand Vehicle Sale</option>
-        <option value="contractor">Contractor / Construction</option>
-        <option value="nda">NDA / Consultancy Agreement</option>
-        <option value="court_poa">Affidavit / Vakalatnama</option>
-      </select>
-      <div id="checklistArea" style="margin-top:10px;"></div>
-    </div>
-  </div>
+    var progKey = key + '_' + lc;
+    var prog = getProgress(progKey);
 
-  <!-- 3. DIARY -->
-  <div id="diary" class="panel">
-    <div class="card">
-      <h2 id="diaryH"></h2>
-      <p id="diarySub" style="font-size:12px;color:var(--muted);margin-bottom:8px;"></p>
-      <div id="diaryList"></div>
-    </div>
-  </div>
+    var h = '<div class="result-box"><h3>' + esc(d.title) + '</h3><div>';
+    (d.laws||[]).forEach(function(l){ h += '<span class="badge">' + esc(l) + '</span>'; });
+    h += '</div>';
 
-  <!-- 4. ADVOCATE DESK -->
-  <div id="advocate" class="panel">
-    <div class="card" id="advCard">
-      <h2 id="advH"></h2>
-      <p id="advNote" style="font-size:12px;color:#fde68a;margin-bottom:10px;"></p>
-      <div class="subtabs" id="advSubtabs">
-        <button class="sub-btn active" onclick="showSub('limPanel',this)">Limitation Calc</button>
-        <button class="sub-btn" onclick="showSub('draftsPanel',this)">Drafts</button>
-      </div>
+    // Only Time Limit + Helpline
+    h += '<div class="tp-grid">' +
+      '<div class="tp-info"><strong>⏱️ ' + (lc==='en'?'Time Limit':'समय सीमा') + ':</strong><br/>' + esc(ex.time[lc]) + '</div>' +
+      '<div class="tp-info"><strong>📞 ' + (lc==='en'?'Helpline':'हेल्पलाइन') + ':</strong><br/>' +
+        (ex.helpline ? '<a href="tel:'+esc(ex.helpline)+'" style="color:#fff;text-decoration:underline;font-weight:700;">Call '+esc(ex.helpline)+'</a>' : '15100') +
+      '</div></div>';
 
-      <!-- Limitation -->
-      <div id="limPanel" class="subpanel active">
-        <h3 id="limH"></h3>
-        <label id="limCaseL"></label>
-        <select id="limCase">
-          <option value="cheque">Cheque Bounce Sec 138</option>
-          <option value="consumer">Consumer Complaint</option>
-          <option value="fir_refusal">FIR Refusal BNSS</option>
-          <option value="civil_recovery">Civil Recovery Suit</option>
-          <option value="cr_appeal_hc">Criminal Appeal (HC)</option>
-        </select>
-        <label id="limDateL"></label>
-        <input type="date" id="limDate" />
-        <button class="action" id="limBtn" onclick="calcLimitation()"></button>
-        <div id="limResult"></div>
+    // Official links
+    h += '<div style="margin-top:8px;">';
+    (d.links||[]).forEach(function(l){ h += '<a class="link-btn" target="_blank" rel="noopener noreferrer" href="'+esc(l[1])+'">'+esc(l[0])+' ↗</a>'; });
+    h += '</div>';
 
-        <hr style="border-color:#334155;margin:12px 0;" />
-        <h3>Custom Deadline (+ Sunday Exclude)</h3>
-        <div class="grid2">
-          <div><label>Custom Days</label><input type="number" id="limCustomDays" placeholder="e.g. 30 / 60 / 90" /></div>
-          <div style="display:flex;align-items:flex-end;padding-bottom:8px;">
-            <label style="display:flex;gap:6px;align-items:center;">
-              <input type="checkbox" id="limExclSun" style="width:18px;height:18px;" /> Exclude Sundays
-            </label>
-          </div>
-        </div>
-        <button class="action" onclick="calcCustomLimitation()">Custom Date Calculate</button>
-        <div id="limCustomOut" style="margin-top:6px;"></div>
-      </div>
+    // Steps checklist
+    h += '<h3>' + esc(t.stepsH) + '</h3>';
+    (d.steps||[]).forEach(function(s, i){
+      var cid = 'st'+i;
+      h += '<label class="tp-check"><input type="checkbox" '+(prog[cid]?'checked':'')+' onchange="tpTick(\''+esc(progKey)+'\',\''+cid+'\',this.checked)" /><span>'+esc(s)+'</span></label>';
+    });
 
-      <!-- Unified Drafts (Citizen Notices + Court Drafts) -->
-      <div id="draftsPanel" class="subpanel">
-        <h3 id="draftH"></h3>
-        <label>Draft Type</label>
-        <select id="draftType">
-          <option value="salary_notice">Legal Notice - Unpaid Salary</option>
-          <option value="deposit_notice">Legal Notice - Security Deposit</option>
-          <option value="fir_app">Complaint - FIR Refusal (Police/SP)</option>
-          <option value="cheque_notice">Notice - Cheque Bounce Sec 138</option>
-          <option value="consumer_draft">Consumer Complaint Draft</option>
-          <option value="cyber_draft">Cyber Crime Complaint Draft</option>
-          <option value="reply_notice">Reply to Legal Notice</option>
-          <option value="eviction_reply">Reply to Rent Eviction Notice</option>
-          <option value="rti_app">RTI Application (Sec 6)</option>
-          <option value="maintenance_app">Maintenance Application (BNSS 144)</option>
-          <option value="money_recovery">Money Recovery / Udhaar Notice</option>
-          <option value="bank_complaint">Bank / RBI Ombudsman Complaint</option>
-          <option value="bail_app">Bail / Anticipatory Bail Application</option>
-          <option value="mact_claim">Motor Accident Claim Notice (MACT)</option>
-          <option value="posh_complaint">POSH / Workplace Harassment Complaint</option>
-          <option value="vakalatnama">Court Draft - Vakalatnama</option>
-          <option value="affidavit">Court Draft - Affidavit</option>
-          <option value="sec175">Court Draft - Sec 175(3) BNSS Application</option>
-        </select>
+    // Documents checklist + progress
+    h += '<h3>' + esc(t.docsH) + '</h3>';
+    (d.docs||[]).forEach(function(x, i){
+      var cid = 'dc'+i;
+      h += '<label class="tp-check"><input type="checkbox" '+(prog[cid]?'checked':'')+' onchange="tpTick(\''+esc(progKey)+'\',\''+cid+'\',this.checked)" /><span>'+esc(x)+'</span></label>';
+    });
+    h += '<div id="tpDocStat" style="font-size:12px;color:#94a3b8;margin-top:4px;"></div>';
 
-        <div class="grid2">
-          <div><label>Client / Sender Name</label><input id="senderName" placeholder="Client Name" /></div>
-          <div><label>Mobile</label><input id="senderPhone" placeholder="98XXXXXXXX" /></div>
-        </div>
-        <label>Client Address / Place</label>
-        <input id="senderAddress" placeholder="House, City, State, PIN" />
+    // Possible Relief only
+    h += '<div class="tp-relief"><strong>🎯 ' + (lc==='en'?'Possible Relief':'क्या राहत मिल सकती है') + ':</strong><ul>';
+    (ex.relief[lc]||[]).forEach(function(x){ h += '<li>'+esc(x)+'</li>'; });
+    h += '</ul></div>';
 
-        <div class="grid2">
-          <div><label>Opposite Party / Respondent</label><input id="oppName" placeholder="Opposite Party" /></div>
-          <div><label>Amount (₹) / Case or FIR No.</label><input id="amount" placeholder="25000 / FIR No." /></div>
-        </div>
-        <label>Opposite Address / Court Name</label>
-        <input id="oppAddress" placeholder="Opposite Address / Court of Magistrate" />
-        <label>Facts / Details / Relief</label>
-        <textarea id="incident" rows="3" placeholder="Tareekh, ghatna aur details likhein..."></textarea>
+    h += '</div>';
+    box.innerHTML = h;
+    updateDocStat();
+  }
 
-        <button class="action" id="genDraftBtn" onclick="generateDraft()"></button>
-        <div id="draftOutput" class="draft-output" style="display:none;"></div>
-        <div id="draftButtons" style="display:none;margin-top:7px;">
-          <button class="action green" id="copyBtn" onclick="copyDraft()"></button>
-          <button class="action" id="saveBtn" onclick="saveToDiary()"></button>
-          <button class="action gray" id="printBtn" onclick="window.print()"></button>
-        </div>
-      </div>
-    </div>
-  </div>
+  window.tpTick = function(progKey, cid, val){
+    setProgress(progKey, cid, val);
+    updateDocStat();
+  };
 
-  <!-- 5. LAW LIBRARY -->
-  <div id="lawlib" class="panel">
-    <div class="card">
-      <h2 id="lawH">कानून: Books PDF & Helplines</h2>
-      <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">7 मुख्य कानूनी किताबें (हिंदी/English PDF) और ज़रूरी हेल्पलाइन नंबर।</p>
-      <div class="subtabs" id="lawSubtabs" style="grid-template-columns:1fr 1fr;">
-        <button class="sub-btn active" onclick="showSub('bookPanel',this)">7 Books PDF</button>
-        <button class="sub-btn" onclick="showSub('helplinePanel',this)">Helplines & Numbers</button>
-      </div>
-      <div id="bookPanel" class="subpanel active">
-        <p style="font-size:12px;color:#fde68a;margin-bottom:8px;">नीचे Hindi/English PDF पर टैप करके सीधे डाउनलोड करें। (PDF फाइलें <code>pdfs/</code> फोल्डर में हों।)</p>
-        <div id="bookList"></div>
-      </div>
-      <div id="helplinePanel" class="subpanel">
-        <label>हेल्पलाइन खोजें (जैसे: 1930, 181, NALSA, Cyber, Women)</label>
-        <input id="helplineSearch" placeholder="Search helpline or category..." oninput="renderHelplines()" />
-        <h3 style="margin-top:12px;">📞 ज़रूरी हेल्पलाइन नंबर (Tap to Call)</h3>
-        <div id="helplineList"></div>
-      </div>
-    </div>
-  </div>
+  // Wrap renderTriage
+  var origRenderTriage = window.renderTriage;
+  if(typeof origRenderTriage === 'function'){
+    window.renderTriage = function(){
+      origRenderTriage();
+      enhanceTriage();
+    };
+  }
 
-  <!-- 6. CASE TRACKER (CNR ONLY) -->
-  <div id="casetrack" class="panel">
-    <div class="card" style="border:1px solid var(--accent);">
-      <h2>🔍 CNR Number से Turant Case Status</h2>
-      <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">
-        16 अक्षरों का CNR नंबर डालें (बिना स्पेस/हाइफ़न) — जैसे: <code>MHAU010012342023</code>
-      </p>
-      <input id="quickCnr" placeholder="16-character CNR number" maxlength="16" style="text-transform:uppercase;" />
-      <button class="action green" onclick="openCnrDirect()">⚡ 1-Click Case Status (Free)</button>
-      <button class="action" onclick="openOfficialEcourts()">🌐 Official eCourts पर खोलें (CAPTCHA)</button>
-      <p style="font-size:11px;color:var(--muted);margin-top:6px;">
-        Free direct link public search खोलता है; official portal पर CNR अपने आप copy हो जाएगा।
-      </p>
-    </div>
-  </div>
-  <div style="margin-top:6px;font-size:12px;">
-  <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" style="color:#94a3b8;text-decoration:none;">↑ Top</a>
-  </div>
+  // Sync on language change
+  var origSetLang = window.setLang;
+  if(typeof origSetLang === 'function'){
+    window.setLang = function(l){
+      origSetLang(l);
+      setTimeout(enhanceTriage, 20);
+    };
+  }
 
- <footer>
-  LegalDesk India • <span id="jsStatus" style="color:#22c55e;font-weight:bold;">✅ App Ready v2.0</span>
-  <div style="margin-top:8px;font-size:12px;">
-    <a href="about.html" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:none;margin:0 5px;">About</a> •
-    <a href="privacy.html" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:none;margin:0 5px;">Privacy Policy</a> •
-    <a href="terms.html" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:none;margin:0 5px;">Terms & Disclaimer</a> •
-    <a href="contact.html" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:none;margin:0 5px;">Contact Us</a>
-  </div>
- </footer>
-</div>
-
-<script src="data.js"></script>
-<script src="app.js"></script>
-  <script src="ux.js"></script>
-  <script src="security.js"></script>
-  <script src="triage-extra.js"></script>
-<script>
-  document.addEventListener('DOMContentLoaded', function(){ setLang('hi'); });
-</script>
-</body>
-</html>
+  // Init
+  function init(){
+    if(window.renderTriage && document.getElementById('issueSelect') && document.getElementById('issueSelect').value){
+      enhanceTriage();
+    }
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
