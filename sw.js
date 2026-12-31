@@ -1,4 +1,4 @@
-const CACHE = 'legaldesk-sec-v64';
+const CACHE = 'legaldesk-sec-v65';
 
 const ASSETS = [
   './',
