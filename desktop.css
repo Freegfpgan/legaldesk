@@ -1,0 +1,224 @@
+/* LegalDesk India - Desktop & Large Screen Enhancements */
+
+@media (hover: hover) and (pointer: fine) {
+  .tab-btn:hover, .sub-btn:hover, button.action:hover, .link-btn:hover, .chip:hover {
+    filter: brightness(1.15);
+    transition: filter .15s;
+  }
+  input:hover, select:hover, textarea:hover {
+    border-color: #475569;
+  }
+}
+
+@media (min-width: 768px) {
+  header {
+    padding: 14px max(20px, calc((100vw - 1120px) / 2));
+  }
+  .container {
+    max-width: 1120px;
+    padding: 18px 20px 30px;
+  }
+  .disclaimer {
+    font-size: 13px;
+    padding: 11px 14px;
+  }
+  .tabs {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  .tab-btn {
+    font-size: 13.5px;
+    padding: 11px 8px;
+  }
+  .card {
+    padding: 18px;
+  }
+  h2 { font-size: 19px; }
+  h3 { font-size: 15.5px; }
+
+  .chips {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding-bottom: 10px;
+  }
+  .chip {
+    font-size: 12.5px;
+    padding: 7px 13px;
+  }
+
+  .subtabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sub-btn {
+    flex: 1 1 auto;
+    min-width: 120px;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  #bookList, #helplineList, #diaryList {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    align-items: start;
+  }
+  #bookList > *, #helplineList > *, #diaryList > * {
+    margin-top: 0 !important;
+  }
+  #diaryList > p {
+    grid-column: 1 / -1;
+  }
+
+  #casetrack .card {
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #limPanel, #icsPanel, #feePanel, #crmPanel {
+    max-width: 840px;
+  }
+
+  footer {
+    font-size: 12.5px;
+    margin-top: 24px;
+  }
+  .link-btn {
+    padding: 8px 12px;
+    font-size: 12.5px;
+  }
+  button.action {
+    padding: 11px 14px;
+    font-size: 14.5px;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* 1. Triage split layout */
+  #triage .card {
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    column-gap: 22px;
+    align-items: start;
+  }
+  #triage .card > h2,
+  #triage .card > label,
+  #triage .card > .chips,
+  #triage .card > select {
+    grid-column: 1;
+  }
+  #triage .card > .chips {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    overflow: visible;
+  }
+  #triage .card > .chips .chip {
+    text-align: left;
+    width: 100%;
+    border-radius: 8px;
+  }
+  #triage .card > #triageResult {
+    grid-column: 2;
+    grid-row: 1 / span 8;
+  }
+  #triageResult .result-box {
+    margin-top: 0;
+  }
+  #triageResult:empty::after {
+    content: "👈 किसी भी समस्या पर क्लिक करें — यहाँ पूरी गाइड, ज़रूरी दस्तावेज़ और राहत दिखेगी।";
+    display: block;
+    padding: 28px 20px;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 14px;
+  }
+
+  /* 2. Checklist split layout */
+  #checklist .card {
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    column-gap: 22px;
+    align-items: start;
+  }
+  #checklist .card > h2,
+  #checklist .card > label,
+  #checklist .card > #clChips,
+  #checklist .card > select {
+    grid-column: 1;
+  }
+  #checklist .card > #clChips {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    overflow: visible;
+  }
+  #checklist .card > #clChips .chip {
+    text-align: left;
+    width: 100%;
+    border-radius: 8px;
+  }
+  #checklist .card > #checklistArea {
+    grid-column: 2;
+    grid-row: 1 / span 8;
+    margin-top: 0 !important;
+  }
+  #checklistArea:empty::after {
+    content: "👈 दस्तावेज़ चुनें — यहाँ clause checklist और safety score दिखेगा।";
+    display: block;
+    padding: 28px 20px;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 14px;
+  }
+
+  /* 3. Advocate subtabs one row */
+  #advSubtabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+    gap: 6px;
+  }
+  #advSubtabs .sub-btn {
+    min-width: 0;
+    padding: 9px 4px;
+    font-size: 12px;
+  }
+
+  /* 4. Advocate Drafts split layout */
+  #draftsPanel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    align-items: start;
+  }
+  #draftsPanel > h3,
+  #draftsPanel > label,
+  #draftsPanel > select,
+  #draftsPanel > .grid2,
+  #draftsPanel > input,
+  #draftsPanel > textarea,
+  #draftsPanel > #genDraftBtn {
+    grid-column: 1;
+  }
+  #draftsPanel > #draftOutput {
+    grid-column: 2;
+    grid-row: 1 / span 10;
+    margin-top: 0;
+    max-height: 430px;
+    min-height: 200px;
+  }
+  #draftsPanel > #draftButtons {
+    grid-column: 2;
+    grid-row: 11 / span 2;
+    margin-top: 10px;
+  }
+  #draftOutput:empty::after {
+    content: "Draft generate karne par output yahan dikhega.";
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+}
