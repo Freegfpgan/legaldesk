@@ -1,4 +1,4 @@
-var lang = 'hi';
+var lang = 'en';
 var deferredInstall = null;
 window.addEventListener('beforeinstallprompt', function(e){
   e.preventDefault();
@@ -56,6 +56,7 @@ window.onerror = function(m){
 
 function setLang(l){
   lang = l;
+  try { localStorage.setItem('ld_lang', l); } catch(e){}
   var t = UI_TEXT[lang];
   var el;
 
