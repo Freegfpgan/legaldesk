@@ -83,7 +83,7 @@ function setLang(l){
   el = document.getElementById('advH'); if(el) el.innerText = t.advH;
   el = document.getElementById('advNote'); if(el) el.innerText = t.advNote;
 
-  var subNames = ["Limitation Calc", "Drafts", "CRM Clients", "Reminder .ics", "Court Fee"];
+  var subNames = ["Limitation Calc", "Drafts", "CRM Clients", "Reminder .ics", "Court Fee", "Diary"];
   var sb = document.querySelectorAll('#advSubtabs .sub-btn');
   for(var j=0; j<subNames.length && j<sb.length; j++) sb[j].innerText = subNames[j];
 
