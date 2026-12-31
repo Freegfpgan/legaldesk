@@ -276,7 +276,20 @@
   <script src="laws-extra.js"></script>
   <script src="case-extra.js"></script>
 <script>
-  document.addEventListener('DOMContentLoaded', function(){ setLang('hi'); });
+  document.addEventListener('DOMContentLoaded', function(){
+    var savedLang = 'en';
+    try { savedLang = localStorage.getItem('ld_lang') || 'en'; } catch(e){}
+    setLang(savedLang);
+
+    setTimeout(function(){
+      var savedTab = '';
+      try { savedTab = localStorage.getItem('ld_active_tab') || ''; } catch(e){}
+      if(savedTab){
+        var btn = document.querySelector('.tab-btn[onclick*="showTab(\'' + savedTab + '\'"]');
+        if(btn) showTab(savedTab, btn);
+      }
+    }, 80);
+  });
 </script>
 </body>
 </html>
