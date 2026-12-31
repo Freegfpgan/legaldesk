@@ -64,8 +64,8 @@ function setLang(l){
   el = document.getElementById('discText'); if(el) el.innerText = t.disc;
 
   var tabNames = lang === 'hi'
-    ? ["1. समस्या", "2. जांच", "3. डायरी", "4. Advocate", "5. कानून", "6. मेरा केस"]
-    : ["1. Issue", "2. Check", "3. Diary", "4. Advocate", "5. Laws", "6. My Case"];
+  ? ["1. समस्या", "2. जांच", "3. Advocate", "4. कानून", "5. मेरा केस"]
+  : ["1. Issue", "2. Check", "3. Advocate", "4. Laws", "5. My Case"];
   var btns = document.querySelectorAll('.tab-btn');
   for(var i=0; i<tabNames.length && i<btns.length; i++) btns[i].innerText = tabNames[i];
 
