@@ -4,9 +4,10 @@
 
   var st = document.createElement('style');
   st.innerHTML = `
-    .cl-check{display:flex;align-items:flex-start;gap:9px;padding:9px;background:#0f172a;border-radius:8px;margin-bottom:6px;border:1px solid #334155;font-size:13.5px;transition:border-color .15s}
+    .cl-check{display:flex;align-items:flex-start;justify-content:flex-start;gap:10px;padding:10px 11px;background:#0f172a;border-radius:8px;margin-bottom:6px;border:1px solid #334155;font-size:13.5px;text-align:left;transition:border-color .15s}
     .cl-check.done{border-color:#22c55e}
-    .cl-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+    .cl-check input[type="checkbox"]{width:18px !important;height:18px !important;min-width:18px !important;flex:0 0 18px !important;margin:2px 0 0 0 !important;padding:0 !important;accent-color:#22c55e;display:inline-block}
+    .cl-check span{flex:1;min-width:0;text-align:left;word-break:break-word;line-height:1.4;color:#e2e8f0}
     .chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
     .chips::-webkit-scrollbar{display:none}
     .chip{background:#0f172a;color:#e2e8f0;border:1px solid #334155;border-radius:99px;padding:6px 11px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer}
@@ -17,29 +18,24 @@
   function injectUI(){
     var card = document.querySelector('#checklist .card');
     var sel = document.getElementById('docSelect');
-    if(!card || !sel || document.getElementById('clChips')) return;
+    if(!card || !sel) return;
 
-    var chips = document.createElement('div');
-    chips.id = 'clChips';
-    chips.className = 'chips';
-    chips.innerHTML =
-      '<button type="button" class="chip" onclick="clQuick(\'rent\')">Rent</button>' +
-      '<button type="button" class="chip" onclick="clQuick(\'job\')">Job</button>' +
-      '<button type="button" class="chip" onclick="clQuick(\'loan\')">Loan</button>' +
-      '<button type="button" class="chip" onclick="clQuick(\'saledeed\')">Sale Deed</button>' +
-      '<button type="button" class="chip" onclick="clQuick(\'insurance\')">Insurance</button>';
-    sel.parentNode.insertBefore(chips, sel);
+    if(!document.getElementById('clChips')){
+      var chips = document.createElement('div');
+      chips.id = 'clChips';
+      chips.className = 'chips';
+      chips.innerHTML =
+        '<button type="button" class="chip" onclick="clQuick(\'rent\')">Rent</button>' +
+        '<button type="button" class="chip" onclick="clQuick(\'job\')">Job</button>' +
+        '<button type="button" class="chip" onclick="clQuick(\'loan\')">Loan</button>' +
+        '<button type="button" class="chip" onclick="clQuick(\'saledeed\')">Sale Deed</button>' +
+        '<button type="button" class="chip" onclick="clQuick(\'insurance\')">Insurance</button>';
+      sel.parentNode.insertBefore(chips, sel);
+    }
 
-    var actions = document.createElement('div');
-    actions.id = 'clActions';
-    actions.className = 'cl-actions';
-    actions.style.display = 'none';
-    actions.innerHTML =
-      '<button class="action green" type="button" onclick="clCopy()">📋 Copy Checklist</button>' +
-      '<button class="action" type="button" onclick="clDiary()">💾 Save Diary</button>' +
-      '<button class="action gray" type="button" onclick="window.print()">🖨️ Print / PDF</button>' +
-      '<button class="action gray" type="button" onclick="clReset()">🔄 Reset</button>';
-    card.appendChild(actions);
+    // Purane 4 buttons wala block agar DOM me hai to hata do
+    var oldActions = document.getElementById('clActions');
+    if(oldActions) oldActions.remove();
   }
 
   window.clQuick = function(v){
@@ -63,20 +59,6 @@
       return Array.isArray(all[key]) ? all[key] : [];
     } catch(e){ return []; }
   }
-  function resetProgress(key){
-    try {
-      var all = JSON.parse(localStorage.getItem('ld_cl_prog')||'{}');
-      delete all[key];
-      localStorage.setItem('ld_cl_prog', JSON.stringify(all));
-    } catch(e){}
-  }
-
-  window.clReset = function(){
-    var sel = document.getElementById('docSelect');
-    if(!sel || !sel.value) return;
-    resetProgress(sel.value);
-    renderChecklist();
-  };
 
   window.updateScore = function(total){
     var sel = document.getElementById('docSelect');
@@ -88,9 +70,9 @@
       var label = b.closest('.cl-check');
       if(b.checked){
         checkedIds.push(idx);
-        if(label){ label.classList.add('done'); }
+        if(label) label.classList.add('done');
       } else {
-        if(label){ label.classList.remove('done'); }
+        if(label) label.classList.remove('done');
       }
     });
 
@@ -116,13 +98,11 @@
     injectUI();
     var sel = document.getElementById('docSelect');
     var area = document.getElementById('checklistArea');
-    var actions = document.getElementById('clActions');
     if(!sel || !area) return;
 
     var val = sel.value;
     if(!val || typeof CHECKLIST_DATA === 'undefined' || !CHECKLIST_DATA[val]){
       area.innerHTML = '';
-      if(actions) actions.style.display = 'none';
       return;
     }
 
@@ -140,28 +120,7 @@
     });
 
     area.innerHTML = h;
-    if(actions) actions.style.display = 'grid';
     window.updateScore(items.length);
-  };
-
-  window.clCopy = function(){
-    var sel = document.getElementById('docSelect');
-    var area = document.getElementById('checklistArea');
-    if(!sel || !area) return;
-    var title = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : '';
-    var txt = 'Document Checklist: ' + title + '\n\n' + area.innerText;
-    if(window.copyTextSafe) copyTextSafe(txt, 'Checklist copied!');
-    else if(navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ alert('Copied!'); });
-  };
-
-  window.clDiary = function(){
-    var sel = document.getElementById('docSelect');
-    var area = document.getElementById('checklistArea');
-    if(!sel || !area) return;
-    var title = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : '';
-    var txt = 'Document Checklist: ' + title + '\n\n' + area.innerText;
-    if(window.saveToDiaryText) saveToDiaryText(txt);
-    else alert(txt);
   };
 
   function fixOptionLabels(){
