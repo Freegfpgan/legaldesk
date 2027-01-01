@@ -1387,3 +1387,954 @@ return;
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+(function(){
+  function esc(s){ return (window.ldEsc ? window.ldEsc(s) : String(s||'')); }
+  function curLang(){ return (typeof lang !== 'undefined' && lang === 'en') ? 'en' : 'hi'; }
+
+  var st = document.createElement('style');
+  st.innerHTML = `
+    .cl-check{display:flex;align-items:flex-start;justify-content:flex-start;gap:10px;padding:10px 11px;background:#0f172a;border-radius:8px;margin-bottom:6px;border:1px solid #334155;font-size:13.5px;text-align:left;transition:border-color .15s}
+    .cl-check.done{border-color:#22c55e}
+    .cl-check input[type="checkbox"]{width:18px !important;height:18px !important;min-width:18px !important;flex:0 0 18px !important;margin:2px 0 0 0 !important;padding:0 !important;accent-color:#22c55e;display:inline-block}
+    .cl-check span{flex:1;min-width:0;text-align:left;word-break:break-word;line-height:1.4;color:#e2e8f0}
+    .chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+    .chips::-webkit-scrollbar{display:none}
+    .chip{background:#0f172a;color:#e2e8f0;border:1px solid #334155;border-radius:99px;padding:6px 11px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer}
+    .chip:active{background:#0284c7;color:#fff}
+  `;
+  document.head.appendChild(st);
+
+  function injectUI(){
+    var card = document.querySelector('#checklist .card');
+    var sel = document.getElementById('docSelect');
+    if(!card || !sel) return;
+
+    if(!document.getElementById('clChips')){
+      var chips = document.createElement('div');
+      chips.id = 'clChips';
+      chips.className = 'chips';
+      chips.innerHTML =
+        '<button type="button" class="chip" onclick="clQuick(\'rent\')">Rent</button>' +
+        '<button type="button" class="chip" onclick="clQuick(\'job\')">Job</button>' +
+        '<button type="button" class="chip" onclick="clQuick(\'loan\')">Loan</button>' +
+        '<button type="button" class="chip" onclick="clQuick(\'saledeed\')">Sale Deed</button>' +
+        '<button type="button" class="chip" onclick="clQuick(\'insurance\')">Insurance</button>';
+      sel.parentNode.insertBefore(chips, sel);
+    }
+
+    // Purane 4 buttons wala block agar DOM me hai to hata do
+    var oldActions = document.getElementById('clActions');
+    if(oldActions) oldActions.remove();
+  }
+
+  window.clQuick = function(v){
+    var sel = document.getElementById('docSelect');
+    if(!sel) return;
+    sel.value = v;
+    renderChecklist();
+    sel.scrollIntoView({behavior:'smooth', block:'center'});
+  };
+
+  function saveProgress(key, checkedIds){
+    try {
+      var all = JSON.parse(localStorage.getItem('ld_cl_prog')||'{}');
+      all[key] = checkedIds;
+      localStorage.setItem('ld_cl_prog', JSON.stringify(all));
+    } catch(e){}
+  }
+  function getProgress(key){
+    try {
+      var all = JSON.parse(localStorage.getItem('ld_cl_prog')||'{}');
+      return Array.isArray(all[key]) ? all[key] : [];
+    } catch(e){ return []; }
+  }
+
+  window.updateScore = function(total){
+    var sel = document.getElementById('docSelect');
+    var key = sel ? sel.value : 'default';
+    var boxes = document.querySelectorAll('#checklistArea input[type="checkbox"]');
+    var checkedIds = [];
+
+    boxes.forEach(function(b, idx){
+      var label = b.closest('.cl-check');
+      if(b.checked){
+        checkedIds.push(idx);
+        if(label) label.classList.add('done');
+      } else {
+        if(label) label.classList.remove('done');
+      }
+    });
+
+    saveProgress(key, checkedIds);
+
+    var c = checkedIds.length;
+    var pct = total ? Math.round((c / total) * 100) : 0;
+    var fill = document.getElementById('scoreFill');
+    var txt = document.getElementById('scoreText');
+
+    if(fill){
+      fill.style.width = pct + '%';
+      fill.style.background = pct < 50 ? '#ef4444' : (pct < 80 ? '#f59e0b' : '#22c55e');
+    }
+    if(txt){
+      var color = pct < 50 ? '#ef4444' : (pct < 80 ? '#f59e0b' : '#22c55e');
+      var label = pct < 50 ? 'High Risk' : (pct < 80 ? 'Medium Risk' : 'Safe');
+      txt.innerHTML = c + ' / ' + total + ' — <span style="color:' + color + ';font-weight:700;">' + pct + '% (' + label + ')</span>';
+    }
+  };
+
+  window.renderChecklist = function(){
+    injectUI();
+    var sel = document.getElementById('docSelect');
+    var area = document.getElementById('checklistArea');
+    if(!sel || !area) return;
+
+    var val = sel.value;
+    if(!val || typeof CHECKLIST_DATA === 'undefined' || !CHECKLIST_DATA[val]){
+      area.innerHTML = '';
+      return;
+    }
+
+    var lc = curLang();
+    var items = CHECKLIST_DATA[val][lc] || CHECKLIST_DATA[val].en;
+    var saved = getProgress(val);
+
+    var h = '<div class="score-bar"><div id="scoreFill" class="score-fill" style="width:0%;background:#ef4444;"></div></div>' +
+      '<div id="scoreText" style="font-size:12.5px;color:#94a3b8;margin-bottom:8px;">0 / ' + items.length + ' — <span style="color:#ef4444;font-weight:700;">0% (High Risk)</span></div>';
+
+    items.forEach(function(it, idx){
+      var checked = saved.indexOf(idx) !== -1;
+      var cls = checked ? 'cl-check done' : 'cl-check';
+      h += '<label class="' + cls + '"><input type="checkbox" ' + (checked ? 'checked' : '') + ' onchange="updateScore(' + items.length + ')" /><span>' + esc(it) + '</span></label>';
+    });
+
+    area.innerHTML = h;
+    window.updateScore(items.length);
+  };
+
+  function fixOptionLabels(){
+    var sel = document.getElementById('docSelect');
+    if(!sel) return;
+    var lc = curLang();
+    var map = {
+      rent:{hi:'किराया समझौता',en:'Rent Agreement'},
+      job:{hi:'नौकरी का अनुबंध',en:'Job Offer / Contract'},
+      loan:{hi:'लोन / उधार अनुबंध',en:'Loan / Udhaar Agreement'},
+      freelance:{hi:'फ्रीलांस / सेवा अनुबंध',en:'Freelance / Service Contract'},
+      builder:{hi:'बिल्डर / प्रॉपर्टी अनुबंध',en:'Builder / Property Agreement'},
+      saledeed:{hi:'सेल डीड / प्रॉपर्टी खरीद',en:'Sale Deed / Property Purchase'},
+      will:{hi:'वसीयत / गिफ्ट डीड',en:'Will / Gift Deed'},
+      poa:{hi:'पावर ऑफ अटॉर्नी',en:'Power of Attorney'},
+      partnership:{hi:'पार्टनरशिप / LLP डीड',en:'Partnership / LLP Deed'},
+      promissory:{hi:'प्रॉमिसरी नोट / रसीद',en:'Promissory Note / Receipt'},
+      insurance:{hi:'इंश्योरेंस पॉलिसी',en:'Insurance Policy'},
+      vehicle:{hi:'सेकंड-हैंड वाहन बिक्री',en:'Second-hand Vehicle Sale'},
+      contractor:{hi:'ठेकेदार / निर्माण अनुबंध',en:'Contractor / Construction'},
+      nda:{hi:'NDA / कंसल्टेंसी अनुबंध',en:'NDA / Consultancy Agreement'},
+      court_poa:{hi:'शपथ पत्र / वकालतनामा',en:'Affidavit / Vakalatnama'}
+    };
+    for(var i=0; i<sel.options.length; i++){
+      var v = sel.options[i].value;
+      if(v && map[v]) sel.options[i].text = map[v][lc];
+    }
+  }
+
+  var origShowTab = window.showTab;
+  if(typeof origShowTab === 'function'){
+    window.showTab = function(id, btn){
+      origShowTab(id, btn);
+      if(id === 'checklist'){
+        injectUI();
+        fixOptionLabels();
+      }
+    };
+  }
+
+  var origSetLang = window.setLang;
+  if(typeof origSetLang === 'function'){
+    window.setLang = function(l){
+      origSetLang(l);
+      setTimeout(function(){
+        fixOptionLabels();
+        if(document.getElementById('checklist').classList.contains('active')) renderChecklist();
+      }, 20);
+    };
+  }
+
+  function init(){
+    injectUI();
+    fixOptionLabels();
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+(function(){
+  function esc(s){ return (window.ldEsc ? window.ldEsc(s) : String(s || '')); }
+  function curLang(){ return (typeof lang !== 'undefined' && lang === 'en') ? 'en' : 'hi'; }
+
+  var bookFilter = 'all';
+  var bookSearch = '';
+  var helpFilter = 'all';
+  var helpSearch = '';
+
+  var st = document.createElement('style');
+  st.innerHTML = `
+    .lx-search-wrap{position:relative;margin-bottom:8px}
+    .lx-search-wrap input{padding-right:34px}
+    .lx-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:#334155;color:#e2e8f0;border:none;border-radius:99px;width:24px;height:24px;font-size:12px;line-height:24px;text-align:center;cursor:pointer;display:none}
+    .lx-clear.show{display:block}
+    .lx-group-title{grid-column:1/-1;font-size:13.5px;font-weight:800;color:#38bdf8;margin:10px 0 2px;padding-left:2px;border-left:3px solid #38bdf8;padding-left:7px}
+    .lx-book-card{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:11px;font-size:13px}
+    .lx-badge{display:inline-block;font-size:10.5px;padding:2px 7px;border-radius:99px;font-weight:700;margin-left:6px;vertical-align:middle}
+    .lx-badge.new{background:rgba(34,197,94,.18);color:#86efac;border:1px solid #22c55e}
+    .lx-badge.old{background:rgba(245,158,11,.16);color:#fde68a;border:1px solid #f59e0b}
+    .lx-badge.const{background:rgba(56,189,248,.16);color:#bae6fd;border:1px solid #38bdf8}
+    .lx-badge.type{background:#1e3a8a;color:#dbeafe;border:1px solid #3b82f6;margin-left:0}
+    .lx-note{font-size:11px;color:#94a3b8;margin-top:5px}
+    .lx-portals{margin-top:12px;padding-top:10px;border-top:1px solid #334155}
+    .lx-portals h3{margin-bottom:6px}
+    .lx-portals-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:6px}
+    .lx-portal-btn{display:block;text-align:center;text-decoration:none;background:#1e293b;color:#e0f2fe;border:1px solid #334155;border-radius:8px;padding:8px 6px;font-size:12px;font-weight:700}
+    .lx-portal-btn:hover{background:#0284c7;color:#fff}
+    @media(min-width:768px){
+      .lx-group-title{margin-top:14px}
+    }
+  `;
+  document.head.appendChild(st);
+
+  /* ================= BILINGUAL STATIC TEXT SYNC ================= */
+  function syncStaticTexts(){
+    var lc = curLang();
+    var lawSubBtn = document.querySelector('#lawSubtabs .sub-btn[onclick*="bookPanel"]');
+    var helpSubBtn = document.querySelector('#lawSubtabs .sub-btn[onclick*="helplinePanel"]');
+    if(lawSubBtn) lawSubBtn.innerText = lc === 'en' ? '7 Books PDF' : '7 Books PDF';
+    if(helpSubBtn) helpSubBtn.innerText = lc === 'en' ? 'Helplines & Numbers' : 'Helplines & Numbers';
+
+    var subP = document.querySelector('#lawlib .card > p');
+    if(subP) subP.innerText = lc === 'en'
+      ? 'Core legal Bare Acts (Hindi / English PDF) and essential helpline numbers.'
+      : '7 मुख्य कानूनी किताबें (हिंदी / English PDF) और ज़रूरी हेल्पलाइन नंबर।';
+
+    var bookNote = document.querySelector('#bookPanel > p');
+    if(bookNote) bookNote.innerText = lc === 'en'
+      ? 'Tap Hindi / English PDF below to download directly. PDF files are stored in the pdfs/ folder.'
+      : 'नीचे Hindi / English PDF पर टैप करके सीधे डाउनलोड करें। (PDF फाइलें pdfs/ फोल्डर में हों।)';
+
+    var helpLbl = document.querySelector('#helplinePanel > label');
+    if(helpLbl) helpLbl.innerText = lc === 'en'
+      ? 'Search helpline (e.g. 1930, 181, NALSA, Cyber, Women)'
+      : 'हेल्पलाइन खोजें (जैसे: 1930, 181, NALSA, Cyber, Women)';
+
+    var helpH3 = document.querySelector('#helplinePanel > h3');
+    if(helpH3) helpH3.innerText = lc === 'en'
+      ? '📞 Essential Helpline Numbers (Tap to Call)'
+      : '📞 ज़रूरी हेल्पलाइन नंबर (Tap to Call)';
+  }
+
+  /* ================= BOOKS TAB ================= */
+  function getBookGroup(code){
+    if(code === 'bns' || code === 'bnss' || code === 'bsa') return 'new';
+    if(code === 'constitution') return 'const';
+    return 'old';
+  }
+
+  function injectBookUI(){
+    var panel = document.getElementById('bookPanel');
+    var box = document.getElementById('bookList');
+    if(!panel || !box || document.getElementById('lxBookChips')) return;
+
+    var wrap = document.createElement('div');
+    wrap.id = 'lxBookChips';
+    wrap.innerHTML =
+      '<div class="lx-search-wrap">' +
+        '<input id="lxBookSearch" placeholder="Search book (BNS, IPC, Constitution...)" oninput="lxSetBookSearch(this.value)" />' +
+        '<button type="button" class="lx-clear" id="lxBookClear" onclick="lxSetBookSearch(\'\')">✕</button>' +
+      '</div>' +
+      '<div class="chips">' +
+        '<button type="button" class="chip lx-bchip active" data-f="all" onclick="lxSetBookFilter(\'all\',this)">All</button>' +
+        '<button type="button" class="chip lx-bchip" data-f="new" onclick="lxSetBookFilter(\'new\',this)">New 2023</button>' +
+        '<button type="button" class="chip lx-bchip" data-f="old" onclick="lxSetBookFilter(\'old\',this)">Old Laws</button>' +
+        '<button type="button" class="chip lx-bchip" data-f="const" onclick="lxSetBookFilter(\'const\',this)">Constitution</button>' +
+      '</div>';
+    panel.insertBefore(wrap, box);
+
+    // Important Govt Portals box
+    var portals = document.createElement('div');
+    portals.id = 'lxPortals';
+    portals.className = 'lx-portals';
+    portals.innerHTML =
+      '<h3>🌐 Important Government Portals</h3>' +
+      '<div class="lx-portals-grid">' +
+        '<a class="lx-portal-btn" target="_blank" rel="noopener noreferrer" href="https://www.indiacode.nic.in">India Code</a>' +
+        '<a class="lx-portal-btn" target="_blank" rel="noopener noreferrer" href="https://ecourts.gov.in">eCourts</a>' +
+        '<a class="lx-portal-btn" target="_blank" rel="noopener noreferrer" href="https://nalsa.gov.in">NALSA (15100)</a>' +
+        '<a class="lx-portal-btn" target="_blank" rel="noopener noreferrer" href="https://edaakhil.nic.in">e-Daakhil</a>' +
+        '<a class="lx-portal-btn" target="_blank" rel="noopener noreferrer" href="https://cybercrime.gov.in">Cybercrime</a>' +
+        '<a class="lx-portal-btn" target="_blank" rel="noopener noreferrer" href="https://lokadalat.nic.in">Lok Adalat</a>' +
+      '</div>';
+    panel.appendChild(portals);
+  }
+
+  window.lxSetBookSearch = function(val){
+    bookSearch = (val || '').trim().toLowerCase();
+    var clr = document.getElementById('lxBookClear');
+    if(clr) clr.classList.toggle('show', bookSearch.length > 0);
+    window.renderBooks();
+  };
+
+  window.lxSetBookFilter = function(f, btn){
+    bookFilter = f;
+    document.querySelectorAll('.lx-bchip').forEach(function(b){ b.classList.remove('active'); });
+    if(btn) btn.classList.add('active');
+    window.renderBooks();
+  };
+
+  window.renderBooks = function(){
+    injectBookUI();
+    var box = document.getElementById('bookList');
+    if(!box || typeof LAW_BOOKS === 'undefined') return;
+
+    var lc = curLang();
+    var list = LAW_BOOKS.filter(function(b){
+      var grp = getBookGroup(b.code);
+      if(bookFilter !== 'all' && grp !== bookFilter) return false;
+      if(bookSearch){
+        var txt = (b.code + ' ' + b.hi + ' ' + b.en).toLowerCase();
+        if(txt.indexOf(bookSearch) === -1) return false;
+      }
+      return true;
+    });
+
+    if(!list.length){
+      box.innerHTML = '<div class="lx-book-card" style="grid-column:1/-1;">No matching book found.</div>';
+      return;
+    }
+
+    var groups = [
+      { key: 'new', title: lc === 'en' ? 'New Criminal Laws (2023)' : 'नए आपराधिक कानून (2023)' },
+      { key: 'old', title: lc === 'en' ? 'Old Laws (Reference)' : 'पुराने कानून (संदर्भ हेतु)' },
+      { key: 'const', title: lc === 'en' ? 'Constitution of India' : 'भारत का संविधान' }
+    ];
+
+    var h = '';
+    groups.forEach(function(g){
+      var items = list.filter(function(b){ return getBookGroup(b.code) === g.key; });
+      if(!items.length) return;
+      h += '<div class="lx-group-title">' + esc(g.title) + '</div>';
+      items.forEach(function(b){
+        var title = (lc === 'en') ? b.en : b.hi;
+        var badgeClass = g.key === 'new' ? 'new' : (g.key === 'old' ? 'old' : 'const');
+        var badgeText = g.key === 'new' ? 'New 2023' : (g.key === 'old' ? 'Old' : 'Constitution');
+        var hiBtnLabel = lc === 'en' ? '📥 Hindi PDF' : '📥 हिंदी PDF';
+        var enBtnLabel = lc === 'en' ? '📥 English PDF' : '📥 English PDF';
+        var copyLabel = lc === 'en' ? '📋 Copy Link' : '📋 Link Copy';
+        var noteTxt = lc === 'en'
+          ? 'PDF not uploaded yet? Use Official Portal.'
+          : 'PDF अपलोड न हो तो Official Portal खोलें।';
+
+        h += '<div class="lx-book-card">' +
+          '<div><strong>' + esc(title) + '</strong><span class="lx-badge ' + badgeClass + '">' + badgeText + '</span></div>' +
+          '<div class="pdf-grid" style="margin-top:8px;">' +
+            '<a class="link-btn" href="pdfs/' + esc(b.code) + '_hi.pdf" download target="_blank" rel="noopener noreferrer">' + hiBtnLabel + '</a>' +
+            '<a class="link-btn" href="pdfs/' + esc(b.code) + '_en.pdf" download target="_blank" rel="noopener noreferrer">' + enBtnLabel + '</a>' +
+          '</div>' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">' +
+            '<a class="link-btn" style="background:#475569;" target="_blank" rel="noopener noreferrer" href="' + esc(b.off) + '">🌐 Official Portal ↗</a>' +
+            '<button type="button" class="link-btn" style="background:#334155;border:none;cursor:pointer;" onclick="lxCopyBook(\'' + esc(b.code) + '\')">' + copyLabel + '</button>' +
+          '</div>' +
+          '<div class="lx-note">' + noteTxt + '</div>' +
+        '</div>';
+      });
+    });
+
+    box.innerHTML = h;
+  };
+
+  window.lxCopyBook = function(code){
+    var base = 'https://freegfpgan.github.io/legaldesk/pdfs/' + code;
+    var txt = 'LegalDesk India PDF:\nHindi: ' + base + '_hi.pdf\nEnglish: ' + base + '_en.pdf';
+    if(window.copyTextSafe) copyTextSafe(txt, 'Book links copied!');
+    else if(navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ alert('Copied!'); });
+  };
+
+  /* ================= HELPLINES TAB ================= */
+  function getHelpCatCode(num){
+    num = String(num || '').trim();
+    if(num === '15100') return 'legal';
+    if(['112','100','101','102','108','104','1075','1078','1073','1033'].indexOf(num) !== -1) return 'emergency';
+    if(['181','1091','7827170170','1098','18004198588'].indexOf(num) !== -1) return 'women';
+    if(['1930','1915'].indexOf(num) !== -1) return 'cyber';
+    if(['14567','14416','14555','14566','18001801104','1800110088','14434'].indexOf(num) !== -1) return 'social';
+    return 'civic';
+  }
+
+  function getNumType(num){
+    num = String(num || '').trim();
+    if(num.indexOf('1800') === 0) return 'Toll-Free';
+    if(/^[6-9]\d{9}$/.test(num)) return 'Mobile';
+    if(num.length <= 5) return 'Short Code';
+    return 'Helpline';
+  }
+
+  function injectHelplineUI(){
+    var panel = document.getElementById('helplinePanel');
+    var listBox = document.getElementById('helplineList');
+    if(!panel || !listBox || document.getElementById('lxHelpChips')) return;
+
+    var wrap = document.createElement('div');
+    wrap.id = 'lxHelpChips';
+    wrap.innerHTML =
+      '<div class="lx-search-wrap">' +
+        '<input id="lxHelpSearch" placeholder="Search helpline or number..." oninput="lxSetHelpSearch(this.value)" />' +
+        '<button type="button" class="lx-clear" id="lxHelpClear" onclick="lxSetHelpSearch(\'\')">✕</button>' +
+      '</div>' +
+      '<div class="chips">' +
+        '<button type="button" class="chip lx-hchip active" data-c="all" onclick="lxSetHelpFilter(\'all\',this)">All</button>' +
+        '<button type="button" class="chip lx-hchip" data-c="emergency" onclick="lxSetHelpFilter(\'emergency\',this)">Emergency</button>' +
+        '<button type="button" class="chip lx-hchip" data-c="legal" onclick="lxSetHelpFilter(\'legal\',this)">Legal Aid</button>' +
+        '<button type="button" class="chip lx-hchip" data-c="women" onclick="lxSetHelpFilter(\'women\',this)">Women/Child</button>' +
+        '<button type="button" class="chip lx-hchip" data-c="cyber" onclick="lxSetHelpFilter(\'cyber\',this)">Cyber/Consumer</button>' +
+        '<button type="button" class="chip lx-hchip" data-c="social" onclick="lxSetHelpFilter(\'social\',this)">Social/Health</button>' +
+        '<button type="button" class="chip lx-hchip" data-c="civic" onclick="lxSetHelpFilter(\'civic\',this)">Civic/Transport</button>' +
+      '</div>';
+    listBox.parentNode.insertBefore(wrap, listBox);
+
+    // State note
+    if(!document.getElementById('lxHelpNote')){
+      var note = document.createElement('div');
+      note.id = 'lxHelpNote';
+      note.style.cssText = 'font-size:11.5px;color:#94a3b8;margin-top:10px;';
+      listBox.parentNode.appendChild(note);
+    }
+  }
+
+  window.lxSetHelpSearch = function(val){
+    helpSearch = (val || '').trim().toLowerCase();
+    var clr = document.getElementById('lxHelpClear');
+    if(clr) clr.classList.toggle('show', helpSearch.length > 0);
+    window.renderHelplines();
+  };
+
+  window.lxSetHelpFilter = function(c, btn){
+    helpFilter = c;
+    document.querySelectorAll('.lx-hchip').forEach(function(b){ b.classList.remove('active'); });
+    if(btn) btn.classList.add('active');
+    window.renderHelplines();
+  };
+
+  window.lxCopyHelpline = function(idx){
+    var list = window._lxCurrentHelplines || [];
+    var x = list[idx];
+    if(!x) return;
+    var txt = (curLang() === 'en' ? x.name_en : x.name_hi) + ' — ' + x.disp + (x.url ? '\n' + x.url : '');
+    if(window.copyTextSafe) copyTextSafe(txt, 'Helpline copied!');
+    else if(navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ alert('Copied!'); });
+  };
+
+  window.renderHelplines = function(){
+    injectHelplineUI();
+    var listBox = document.getElementById('helplineList');
+    if(!listBox || typeof HELPLINES === 'undefined') return;
+
+    var lc = curLang();
+    var list = HELPLINES.filter(function(x){
+      if(helpFilter !== 'all' && getHelpCatCode(x.num) !== helpFilter) return false;
+      if(helpSearch){
+        var s = (x.name_hi + ' ' + x.name_en + ' ' + x.cat_hi + ' ' + x.cat_en + ' ' + x.num + ' ' + x.disp + ' ' + x.desc_hi + ' ' + x.desc_en).toLowerCase();
+        if(s.indexOf(helpSearch) === -1) return false;
+      }
+      return true;
+    });
+
+    window._lxCurrentHelplines = list;
+
+    if(!list.length){
+      listBox.innerHTML = '<div class="lx-book-card" style="grid-column:1/-1;">कोई हेल्पलाइन नहीं मिली।</div>';
+      return;
+    }
+
+    var h = '';
+    list.forEach(function(x, idx){
+      var num = String(x.num || '').trim();
+      var name = (lc === 'en') ? x.name_en : x.name_hi;
+      var cat = (lc === 'en') ? x.cat_en : x.cat_hi;
+      var desc = (lc === 'en') ? x.desc_en : x.desc_hi;
+      var serial = idx + 1;
+      var typeTag = getNumType(num);
+
+      var callBtn = '<a class="link-btn" style="background:#16a34a;" href="tel:' + esc(num) + '">📞 Call ' + esc(x.disp) + '</a>';
+      var copyBtn = '<button type="button" class="link-btn" style="background:#334155;border:none;cursor:pointer;" onclick="lxCopyHelpline(' + idx + ')">📋 Copy</button>';
+      var siteBtn = x.url ? '<a class="link-btn" target="_blank" rel="noopener noreferrer" href="' + esc(x.url) + '">🌐 Portal ↗</a>' : '';
+
+      h += '<div class="lx-book-card">' +
+           '<div><span class="lx-badge type">' + serial + '. ' + esc(cat) + '</span> <strong>' + esc(name) + '</strong><span class="lx-badge old" style="margin-left:5px;">' + esc(typeTag) + '</span></div>' +
+           '<div style="color:#cbd5e1;margin:5px 0;font-size:12.5px;">' + esc(desc) + '</div>' +
+           '<div style="display:flex;gap:6px;flex-wrap:wrap;">' + callBtn + copyBtn + siteBtn + '</div>' +
+           '</div>';
+    });
+    listBox.innerHTML = h;
+
+    var note = document.getElementById('lxHelpNote');
+    if(note) note.innerText = lc === 'en'
+      ? 'Note: State-specific numbers (e.g. local DLSA, Mahila Thana) may also be checked on your district portal.'
+      : 'नोट: राज्य/ज़िला स्तर के नंबर (जैसे स्थानीय DLSA, महिला थाना) अपने जिला पोर्टल पर भी देख सकते हैं।';
+  };
+
+  /* ================= LANG / TAB HOOKS ================= */
+  var origSetLang = window.setLang;
+  if(typeof origSetLang === 'function'){
+    window.setLang = function(l){
+      origSetLang(l);
+      setTimeout(function(){
+        syncStaticTexts();
+        window.renderBooks();
+        window.renderHelplines();
+      }, 20);
+    };
+  }
+
+  var origShowTab = window.showTab;
+  if(typeof origShowTab === 'function'){
+    window.showTab = function(id, btn){
+      origShowTab(id, btn);
+      if(id === 'lawlib'){
+        injectBookUI();
+        injectHelplineUI();
+        syncStaticTexts();
+        window.renderBooks();
+        window.renderHelplines();
+      }
+    };
+  }
+
+  function init(){
+    syncStaticTexts();
+    injectBookUI();
+    injectHelplineUI();
+    window.renderBooks();
+    window.renderHelplines();
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+(function(){
+  function esc(s){ return (window.ldEsc ? window.ldEsc(s) : String(s || '').replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; })); }
+  function curLang(){ return (typeof lang !== 'undefined' && lang === 'en') ? 'en' : 'hi'; }
+
+  var T = {
+    hi: {
+      title: "🔍 CNR Number से Turant Case Status",
+      subtitle: "16 अक्षरों का CNR नंबर डालें (बिना स्पेस/हाइफ़न) — जैसे: MHAU010012342023",
+      placeholder: "16-CHARACTER CNR NUMBER",
+      labelPh: "केस का नाम / Label (Optional)",
+      cnt: "अक्षर",
+      paste: "📋 Paste",
+      clear: "✕ Clear",
+      copy: "📋 Copy CNR",
+      share: "📤 Share CNR",
+      save: "💾 Save CNR",
+      direct: "⚡ 1-Click Case Status (Free)",
+      official: "🌐 Official eCourts पर खोलें (CAPTCHA)",
+      validMsg: "✅ सही CNR फॉर्मेट (16 अक्षर)",
+      errLen: "CNR ठीक 16 अक्षरों का होना चाहिए (जैसे MHAU010012342023)।",
+      errEmpty: "पहले 16 अक्षरों का CNR नंबर डालें।",
+      copied: "CNR copy हो गया!",
+      saved: "CNR save हो गया!",
+      saveErr: "Save करने से पहले सही 16-अक्षर CNR डालें।",
+      savedTitle: "📁 मेरे Saved CNRs",
+      savedEmpty: "अभी कोई CNR save नहीं किया है।",
+      privacy: "आपके Saved CNR और labels सिर्फ इसी फोन में save होते हैं (कोई server tracking नहीं)।",
+      open1: "⚡ Status",
+      openOff: "🌐 eCourts",
+      del: "Delete",
+      fallbackNote: "अगर 1-Click link पर status न खुले, तो Official eCourts खोलें और CAPTCHA भरें (CNR अपने आप copy हो जाएगा)।",
+      whereTitle: "❓ CNR Number कहाँ मिलेगा?",
+      whereList: [
+        "कोर्ट की Receipt / Summons / Order copy के ऊपर",
+        "eCourts Services App या services.ecourts.gov.in पर case search करके",
+        "FIR / Chargesheet / Advocate के केस papers में",
+        "Format: 16 characters (State/District code + Case No. + Year)"
+      ],
+      altTitle: "🌐 अन्य Official Status Links",
+      altLinks: [
+        ["eCourts Services App", "https://play.google.com/store/apps/details?id=in.gov.ecourts.eCourtsServices"],
+        ["NJDG Portal", "https://njdg.ecourts.gov.in/njdg_v3/"],
+        ["Supreme Court Status", "https://main.sci.gov.in/case-status"],
+        ["eCourts Main", "https://ecourts.gov.in"]
+      ],
+      confirmDel: "इस saved CNR को delete करना है?",
+      shareText: "CNR Case Status Check (LegalDesk India): "
+    },
+    en: {
+      title: "🔍 Instant Case Status by CNR Number",
+      subtitle: "Enter 16-character CNR number (no spaces/hyphens) — e.g. MHAU010012342023",
+      placeholder: "16-CHARACTER CNR NUMBER",
+      labelPh: "Case Name / Label (Optional)",
+      cnt: "chars",
+      paste: "📋 Paste",
+      clear: "✕ Clear",
+      copy: "📋 Copy CNR",
+      share: "📤 Share CNR",
+      save: "💾 Save CNR",
+      direct: "⚡ 1-Click Case Status (Free)",
+      official: "🌐 Open on Official eCourts (CAPTCHA)",
+      validMsg: "✅ Valid CNR format (16 characters)",
+      errLen: "CNR must be exactly 16 characters (e.g. MHAU010012342023).",
+      errEmpty: "Please enter a 16-character CNR number first.",
+      copied: "CNR copied!",
+      saved: "CNR saved!",
+      saveErr: "Enter a valid 16-character CNR before saving.",
+      savedTitle: "📁 My Saved CNRs",
+      savedEmpty: "No CNR saved yet.",
+      privacy: "Your saved CNRs and labels stay only on this phone (no server tracking).",
+      open1: "⚡ Status",
+      openOff: "🌐 eCourts",
+      del: "Delete",
+      fallbackNote: "If 1-Click link doesn't open status, use Official eCourts and enter CAPTCHA (CNR is copied automatically).",
+      whereTitle: "❓ Where to find CNR Number?",
+      whereList: [
+        "Top of Court receipt / summons / order copy",
+        "Via eCourts Services App or services.ecourts.gov.in case search",
+        "In FIR / Chargesheet / Advocate case papers",
+        "Format: 16 characters (State/District code + Case No. + Year)"
+      ],
+      altTitle: "🌐 Other Official Status Links",
+      altLinks: [
+        ["eCourts Services App", "https://play.google.com/store/apps/details?id=in.gov.ecourts.eCourtsServices"],
+        ["NJDG Portal", "https://njdg.ecourts.gov.in/njdg_v3/"],
+        ["Supreme Court Status", "https://main.sci.gov.in/case-status"],
+        ["eCourts Main", "https://ecourts.gov.in"]
+      ],
+      confirmDel: "Delete this saved CNR?",
+      shareText: "CNR Case Status Check (LegalDesk India): "
+    }
+  };
+
+  var st = document.createElement('style');
+  st.innerHTML = `
+    .cx-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+    .cx-input-wrap{position:relative}
+    .cx-input-wrap input{padding-right:38px;text-transform:uppercase;letter-spacing:1px}
+    .cx-inner-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:#334155;color:#e2e8f0;border:none;border-radius:6px;padding:4px 7px;font-size:11px;font-weight:700;cursor:pointer}
+    .cx-counter{display:flex;justify-content:space-between;font-size:11.5px;color:#94a3b8;margin-top:4px}
+    .cx-counter.ok{color:#22c55e}
+    .cx-err{color:#fca5a5;font-size:12px;margin-top:4px;min-height:16px}
+    .cx-box{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:11px;margin-top:10px;font-size:13px}
+    .cx-saved-item{background:#0f172a;border:1px solid #334155;border-radius:9px;padding:9px;margin-top:7px;font-size:12.5px}
+    .cx-saved-cnr{font-family:monospace;color:#38bdf8;font-weight:700;letter-spacing:.5px}
+    .cx-mini-btn{display:inline-block;background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:7px;padding:5px 8px;font-size:11.5px;font-weight:700;text-decoration:none;cursor:pointer;margin:3px 4px 0 0}
+    .cx-mini-btn.green{background:#16a34a;color:#fff;border-color:#16a34a}
+    .cx-mini-btn.blue{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+    .cx-mini-btn.red{background:#7f1d1d;color:#fecaca;border-color:#ef4444}
+    .cx-alt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;margin-top:7px}
+    .cx-alt-link{display:block;text-align:center;background:#1e293b;color:#e0f2fe;border:1px solid #334155;border-radius:8px;padding:8px 6px;font-size:12px;font-weight:700;text-decoration:none}
+    .cx-alt-link:hover{background:#0284c7;color:#fff}
+    @media(max-width:420px){.cx-row{flex-direction:column}.cx-row button{width:100%}}
+  `;
+  document.head.appendChild(st);
+
+  function sanitizeCnr(v){
+    return String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16);
+  }
+
+  function getSaved(){
+    try {
+      var arr = JSON.parse(localStorage.getItem('legaldesk_saved_cnrs') || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch(e){ return []; }
+  }
+  function saveSaved(arr){
+    try { localStorage.setItem('legaldesk_saved_cnrs', JSON.stringify(arr.slice(0, 15))); } catch(e){}
+  }
+
+  function toast(msg){
+    if(window.showToast) showToast(msg);
+    else alert(msg);
+  }
+  function copySafe(txt, okMsg){
+    if(window.copyTextSafe) copyTextSafe(txt, okMsg);
+    else if(navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ toast(okMsg); });
+    else alert(txt);
+  }
+
+  function showInlineError(msg){
+    var el = document.getElementById('cxErr');
+    if(el) el.innerText = msg || '';
+  }
+
+  function updateCounter(){
+    var inp = document.getElementById('quickCnr');
+    var cnt = document.getElementById('cxCounter');
+    var err = document.getElementById('cxErr');
+    var val = inp ? sanitizeCnr(inp.value) : '';
+    if(inp && inp.value !== val) inp.value = val;
+    var len = val.length;
+    if(cnt){
+      var lc = curLang();
+      cnt.innerText = len + ' / 16 ' + T[lc].cnt;
+      cnt.className = 'cx-counter' + (len === 16 ? ' ok' : '');
+    }
+    if(err){
+      if(len === 0) err.innerText = '';
+      else if(len < 16) err.innerText = '';
+      else if(len === 16) err.innerText = T[curLang()].validMsg, err.style.color = '#86efac';
+      else err.style.color = '#fca5a5';
+    }
+  }
+
+  function validateCnr(showErr){
+    var lc = curLang();
+    var inp = document.getElementById('quickCnr');
+    var v = inp ? sanitizeCnr(inp.value) : '';
+    if(!v){
+      if(showErr) showInlineError(T[lc].errEmpty);
+      return '';
+    }
+    if(v.length !== 16){
+      if(showErr) showInlineError(T[lc].errLen);
+      return '';
+    }
+    showInlineError(T[lc].validMsg);
+    var errEl = document.getElementById('cxErr');
+    if(errEl) errEl.style.color = '#86efac';
+    return v;
+  }
+
+  window.cxOnInput = function(){
+    var inp = document.getElementById('quickCnr');
+    if(inp) inp.value = sanitizeCnr(inp.value);
+    var err = document.getElementById('cxErr');
+    if(err) err.style.color = '#fca5a5';
+    updateCounter();
+  };
+
+  window.cxPaste = function(){
+    var inp = document.getElementById('quickCnr');
+    if(!inp) return;
+    if(navigator.clipboard && navigator.clipboard.readText){
+      navigator.clipboard.readText().then(function(txt){
+        inp.value = sanitizeCnr(txt);
+        updateCounter();
+      }).catch(function(){
+        toast('Clipboard permission denied. Paste manually.');
+        inp.focus();
+      });
+    } else {
+      toast('Paste manually in CNR box.');
+      inp.focus();
+    }
+  };
+
+  window.cxClear = function(){
+    var inp = document.getElementById('quickCnr');
+    var lbl = document.getElementById('cxLabel');
+    if(inp) inp.value = '';
+    if(lbl) lbl.value = '';
+    showInlineError('');
+    updateCounter();
+    if(inp) inp.focus();
+  };
+
+  window.cxCopyCnr = function(){
+    var cnr = validateCnr(true);
+    if(!cnr) return;
+    copySafe(cnr, T[curLang()].copied);
+  };
+
+  window.cxShareCnr = function(){
+    var cnr = validateCnr(true);
+    if(!cnr) return;
+    var lc = curLang();
+    var txt = T[lc].shareText + cnr + '\nhttps://ecourtsindia.com/cnr/' + cnr;
+    if(navigator.share){
+      navigator.share({ title: 'LegalDesk CNR', text: txt }).catch(function(){});
+    } else {
+      window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+    }
+  };
+
+  window.cxOpenDirect = function(){
+    var cnr = validateCnr(true);
+    if(!cnr) return;
+    window.open('https://ecourtsindia.com/cnr/' + cnr, '_blank');
+  };
+
+  window.cxOpenOfficial = function(){
+    var cnr = validateCnr(true);
+    if(!cnr) return;
+    if(navigator.clipboard) navigator.clipboard.writeText(cnr).catch(function(){});
+    toast(T[curLang()].copied + ' Official eCourts khol rahe hain...');
+    window.open('https://services.ecourts.gov.in/ecourtindia_v6/', '_blank');
+  };
+
+  window.cxSaveCnr = function(){
+    var lc = curLang();
+    var cnr = validateCnr(true);
+    if(!cnr){ toast(T[lc].saveErr); return; }
+    var lblEl = document.getElementById('cxLabel');
+    var label = (lblEl && lblEl.value ? lblEl.value : '').replace(/[<>]/g, '').trim().slice(0, 60);
+    var arr = getSaved();
+    // duplicate update
+    var found = false;
+    for(var i=0;i<arr.length;i++){
+      if(arr[i].cnr === cnr){
+        if(label) arr[i].label = label;
+        arr[i].date = new Date().toLocaleString('en-IN');
+        found = true;
+        break;
+      }
+    }
+    if(!found){
+      arr.unshift({ id: Date.now(), cnr: cnr, label: label, date: new Date().toLocaleString('en-IN') });
+    }
+    saveSaved(arr);
+    if(lblEl) lblEl.value = '';
+    toast(T[lc].saved);
+    renderSavedList();
+  };
+
+  window.cxDeleteSaved = function(id){
+    var lc = curLang();
+    if(!confirm(T[lc].confirmDel)) return;
+    var arr = getSaved().filter(function(x){ return x.id !== id; });
+    saveSaved(arr);
+    renderSavedList();
+  };
+
+  window.cxOpenSavedDirect = function(cnr){
+    cnr = sanitizeCnr(cnr);
+    if(cnr.length === 16) window.open('https://ecourtsindia.com/cnr/' + cnr, '_blank');
+  };
+  window.cxOpenSavedOfficial = function(cnr){
+    cnr = sanitizeCnr(cnr);
+    if(cnr.length !== 16) return;
+    if(navigator.clipboard) navigator.clipboard.writeText(cnr).catch(function(){});
+    toast(T[curLang()].copied);
+    window.open('https://services.ecourts.gov.in/ecourtindia_v6/', '_blank');
+  };
+  window.cxCopySaved = function(cnr){
+    cnr = sanitizeCnr(cnr);
+    if(cnr) copySafe(cnr, T[curLang()].copied);
+  };
+
+  function renderSavedList(){
+    var box = document.getElementById('cxSavedList');
+    if(!box) return;
+    var lc = curLang();
+    var arr = getSaved();
+    if(!arr.length){
+      box.innerHTML = '<div style="font-size:12.5px;color:#94a3b8;">' + esc(T[lc].savedEmpty) + '</div>';
+      return;
+    }
+    var h = '';
+    arr.forEach(function(x){
+      h += '<div class="cx-saved-item">' +
+        '<div><strong>' + esc(x.label || 'Saved Case') + '</strong> <span style="color:#94a3b8;font-size:11px;">• ' + esc(x.date || '') + '</span></div>' +
+        '<div class="cx-saved-cnr" style="margin:4px 0;">' + esc(x.cnr) + '</div>' +
+        '<div>' +
+          '<button type="button" class="cx-mini-btn green" onclick="cxOpenSavedDirect(\'' + esc(x.cnr) + '\')">' + esc(T[lc].open1) + '</button>' +
+          '<button type="button" class="cx-mini-btn blue" onclick="cxOpenSavedOfficial(\'' + esc(x.cnr) + '\')">' + esc(T[lc].openOff) + '</button>' +
+          '<button type="button" class="cx-mini-btn" onclick="cxCopySaved(\'' + esc(x.cnr) + '\')">📋 Copy</button>' +
+          '<button type="button" class="cx-mini-btn red" onclick="cxDeleteSaved(' + Number(x.id) + ')">' + esc(T[lc].del) + '</button>' +
+        '</div>' +
+      '</div>';
+    });
+    box.innerHTML = h;
+  }
+
+  // Backward compatibility wrappers
+  window.getCnrValue = function(){ return validateCnr(false); };
+  window.openCnrDirect = window.cxOpenDirect;
+  window.openOfficialEcourts = window.cxOpenOfficial;
+
+  function renderCaseTracker(){
+    var panel = document.getElementById('casetrack');
+    if(!panel) return;
+    var lc = curLang();
+    var t = T[lc];
+
+    var altHtml = '';
+    t.altLinks.forEach(function(l){
+      altHtml += '<a class="cx-alt-link" target="_blank" rel="noopener noreferrer" href="' + esc(l[1]) + '">' + esc(l[0]) + ' ↗</a>';
+    });
+
+    var whereHtml = '';
+    t.whereList.forEach(function(w){
+      whereHtml += '<li>' + esc(w) + '</li>';
+    });
+
+    panel.innerHTML =
+      '<div class="card" style="border:1px solid var(--accent);">' +
+        '<h2>' + esc(t.title) + '</h2>' +
+        '<p style="font-size:12px;color:var(--muted);margin-bottom:8px;">' + esc(t.subtitle) + '</p>' +
+
+        '<div class="cx-input-wrap">' +
+          '<input id="quickCnr" maxlength="16" placeholder="' + esc(t.placeholder) + '" oninput="cxOnInput()" autocomplete="off" autocapitalize="characters" spellcheck="false" />' +
+          '<button type="button" class="cx-inner-btn" onclick="cxPaste()">Paste</button>' +
+        '</div>' +
+        '<div class="cx-counter" id="cxCounter">0 / 16 ' + esc(t.cnt) + '</div>' +
+        '<div class="cx-err" id="cxErr"></div>' +
+
+        '<label style="margin-top:6px;">' + esc(t.labelPh) + '</label>' +
+        '<input id="cxLabel" maxlength="60" placeholder="' + esc(t.labelPh) + '" autocomplete="off" />' +
+
+        '<div class="cx-row">' +
+          '<button type="button" class="action green" onclick="cxOpenDirect()">' + esc(t.direct) + '</button>' +
+          '<button type="button" class="action" onclick="cxOpenOfficial()">' + esc(t.official) + '</button>' +
+        '</div>' +
+        '<div class="cx-row">' +
+          '<button type="button" class="action" style="background:#334155;" onclick="cxCopyCnr()">' + esc(t.copy) + '</button>' +
+          '<button type="button" class="action" style="background:#334155;" onclick="cxShareCnr()">' + esc(t.share) + '</button>' +
+          '<button type="button" class="action" style="background:#7c3aed;" onclick="cxSaveCnr()">' + esc(t.save) + '</button>' +
+          '<button type="button" class="action gray" onclick="cxClear()">' + esc(t.clear) + '</button>' +
+        '</div>' +
+        '<p style="font-size:11.5px;color:#94a3b8;margin-top:7px;">' + esc(t.fallbackNote) + '</p>' +
+      '</div>' +
+
+      '<div class="card">' +
+        '<h3>' + esc(t.savedTitle) + '</h3>' +
+        '<div id="cxSavedList" style="margin-top:6px;"></div>' +
+        '<p style="font-size:11.5px;color:#94a3b8;margin-top:8px;">' + esc(t.privacy) + '</p>' +
+      '</div>' +
+
+      '<div class="card">' +
+        '<h3>' + esc(t.whereTitle) + '</h3>' +
+        '<ul style="font-size:13px;margin:6px 0 0 18px;">' + whereHtml + '</ul>' +
+        '<div style="margin-top:10px;">' +
+          '<h3>' + esc(t.altTitle) + '</h3>' +
+          '<div class="cx-alt-grid">' + altHtml + '</div>' +
+        '</div>' +
+      '</div>';
+
+    updateCounter();
+    renderSavedList();
+  }
+
+  var origShowTab = window.showTab;
+  if(typeof origShowTab === 'function'){
+    window.showTab = function(id, btn){
+      origShowTab(id, btn);
+      if(id === 'casetrack') renderCaseTracker();
+    };
+  }
+
+  var origSetLang = window.setLang;
+  if(typeof origSetLang === 'function'){
+    window.setLang = function(l){
+      origSetLang(l);
+      setTimeout(function(){
+        var ct = document.getElementById('casetrack');
+        if(ct && ct.classList.contains('active')) renderCaseTracker();
+      }, 20);
+    };
+  }
+
+  function init(){
+    if(document.getElementById('casetrack')) renderCaseTracker();
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
