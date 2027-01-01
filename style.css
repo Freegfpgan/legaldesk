@@ -635,4 +635,186 @@ footer a{color:var(--gold-l) !important;font-weight:700;text-decoration:none;}
   border:1px solid var(--line) !important;
   border-radius:6px !important;
 }
-.cx-mini-btn.green{background:linear-gradient(180deg,#f2dd9a,#c9a227) !important;color:#1b1303 !important
+.cx-mini-btn.green{background:linear-gradient(180deg,#f2dd9a,#c9a227) !important;color:#1b1303 !important;color:#1b1303 !important;border-color:#f7e7b0 !important;}
+.cx-mini-btn.blue{background:#16304f !important;color:var(--gold-l) !important;border-color:var(--line-2) !important;}
+.cx-mini-btn.red{background:rgba(192,57,43,.25) !important;color:#fecaca !important;border-color:#c0392b !important;}
+
+/* Inline text color fixes for navy/gold */
+[style*="#cbd5e1"]{color:#d6cdb8 !important;}
+[style*="#94a3b8"]{color:var(--muted) !important;}
+[style*="#fde68a"]{color:var(--gold-l) !important;}
+[style*="#e2e8f0"]{color:var(--ink) !important;}
+[style*="#f8fafc"]{color:var(--ink) !important;}
+[style*="#e0f2fe"]{color:#f5e7bd !important;}
+[style*="#38bdf8"]{color:var(--gold-l) !important;}
+[style*="#fecaca"]{color:#fecaca !important;}
+[style*="#86efac"]{color:#f2dd9a !important;}
+
+/* ================= GAMIFY (agar gamify.js load ho) ================= */
+.gm-hud{
+  background:linear-gradient(135deg,rgba(212,175,55,.16),rgba(18,49,89,.55)) !important;
+  border:1px solid var(--line-2) !important;
+  border-radius:10px !important;
+  box-shadow:var(--shadow) !important;
+}
+.gm-lv-icon{
+  background:radial-gradient(circle at 30% 25%,#f2dd9a,#9c7c22) !important;
+  border-color:#f7e7b0 !important;
+}
+.gm-lv-name{color:var(--gold-l) !important;}
+.gm-xpbar{background:#061226 !important;border-color:var(--line) !important;}
+.gm-xpfill{background:linear-gradient(90deg,#9c7c22,#f2dd9a,#d4af37) !important;}
+.gm-streak{color:var(--gold-l) !important;background:rgba(212,175,55,.12) !important;border-color:var(--line-2) !important;}
+.gm-badgebtn{color:var(--gold-l) !important;background:rgba(212,175,55,.12) !important;border-color:var(--line-2) !important;}
+.gm-modal-box{background:linear-gradient(160deg,#0f2a4f,#081a33) !important;border-color:var(--line-2) !important;}
+.gm-badge-item{background:#061226 !important;border-color:var(--line) !important;}
+.gm-badge-item.unlocked{border-color:var(--gold) !important;background:rgba(212,175,55,.1) !important;}
+.gm-badge-icon{background:#0f2a4f !important;}
+.gm-badge-item.unlocked .gm-badge-icon{background:radial-gradient(circle at 30% 25%,#f2dd9a,#9c7c22) !important;}
+.gm-tips{background:rgba(212,175,55,.08) !important;border-color:var(--line-2) !important;color:#f0e2b6 !important;}
+
+/* ================= DESKTOP LAYOUT ================= */
+@media (min-width: 900px){
+  :root{--hh:72px;}
+  body{padding-bottom:40px;}
+
+  header{padding:15px max(24px, calc((100vw - 1180px) / 2));}
+  header h1{font-size:22px;}
+
+  .container{
+    max-width:1180px;
+    padding:22px 24px 40px;
+    display:grid;
+    grid-template-columns:230px 1fr;
+    column-gap:22px;
+    align-items:start;
+  }
+  .container::before{left:24px;right:24px;height:78px;}
+  .disclaimer{grid-column:1 / -1;margin-top:78px;margin-bottom:16px;}
+  footer{grid-column:1 / -1;margin-top:26px;}
+
+  .tabs{
+    position:sticky;
+    top:var(--hh);
+    left:auto;right:auto;bottom:auto;
+    grid-column:1;
+    grid-row:3 / span 14;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    overflow:visible;
+    padding:9px;
+    margin:0;
+    background:linear-gradient(180deg,#0d2444,#081a33);
+    border:1px solid var(--line);
+    border-radius:12px;
+    box-shadow:var(--shadow), inset 0 1px 0 rgba(242,221,154,.14);
+  }
+  .tab-btn{
+    text-align:left;
+    border:1px solid var(--line);
+    border-radius:7px;
+    padding:12px 14px;
+    font-size:12px;
+    min-height:auto;
+  }
+  .tab-btn.active{
+    box-shadow:0 0 18px rgba(212,175,55,.4), inset 0 0 0 1px rgba(255,255,255,.2);
+  }
+
+  .panel{grid-column:2;min-width:0;}
+
+  #bookList,#helplineList,#diaryList{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:14px;
+    align-items:start;
+  }
+  #bookList > *,#helplineList > *,#diaryList > *{margin-top:0 !important;}
+  #diaryList > p{grid-column:1 / -1;}
+
+  #casetrack .card{max-width:740px;margin-left:auto;margin-right:auto;}
+
+  /* Triage & Checklist split */
+  #triage .card,#checklist .card{
+    display:grid;
+    grid-template-columns:310px 1fr;
+    column-gap:24px;
+    align-items:start;
+  }
+  #triage .card > h2,#triage .card > label,
+  #triage .card > .chips,#triage .card > select{grid-column:1;}
+  #triage .card > .chips,
+  #checklist .card > #clChips{
+    flex-direction:column;flex-wrap:nowrap;overflow:visible;
+  }
+  #triage .card > .chips .chip,
+  #checklist .card > #clChips .chip{
+    width:100%;text-align:left;border-radius:8px;
+  }
+  #triage .card > #triageResult{grid-column:2;grid-row:1 / span 8;}
+  #triageResult .result-box{margin-top:0;}
+
+  #checklist .card > h2,#checklist .card > label,
+  #checklist .card > #clChips,#checklist .card > select{grid-column:1;}
+  #checklist .card > #checklistArea{
+    grid-column:2;grid-row:1 / span 8;margin-top:0 !important;
+  }
+
+  /* Advocate drafts split */
+  #draftsPanel{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    column-gap:22px;
+    align-items:start;
+  }
+  #draftsPanel > h3,#draftsPanel > label,#draftsPanel > select,
+  #draftsPanel > .grid2,#draftsPanel > input,#draftsPanel > textarea,
+  #draftsPanel > #genDraftBtn{grid-column:1;}
+  #draftsPanel > #draftOutput{
+    grid-column:2;grid-row:1 / span 10;margin-top:0;
+    max-height:450px;min-height:220px;
+  }
+  #draftsPanel > #draftButtons{grid-column:2;grid-row:11 / span 2;margin-top:10px;}
+
+  .subtabs{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));}
+  #limPanel,#icsPanel,#feePanel,#crmPanel{max-width:860px;}
+
+  /* Subtle hover lift on desktop cards */
+  .card{transition:transform .18s, box-shadow .18s;}
+  .card:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(0,0,0,.55), 0 0 20px rgba(212,175,55,.12);}
+}
+
+/* ================= SMALL MOBILE ================= */
+@media (max-width:420px){
+  .row,.grid2,.tp-grid{grid-template-columns:1fr;}
+}
+
+/* ================= REDUCED MOTION ================= */
+@media (prefers-reduced-motion: reduce){
+  body::before,header h1::before,h2,button.action{animation:none !important;}
+  .panel.active,.subpanel.active{animation:none;}
+}
+
+/* ================= PRINT ================= */
+@media print{
+  body{background:#fff !important;color:#000 !important;}
+  body::before{display:none !important;}
+  body *{visibility:hidden !important;}
+  .tabs,header,footer,.chips,.gm-hud,.gm-modal{display:none !important;}
+  #draftOutput,#advDraftOutput,#intakeOutput,#triageResult{
+    visibility:visible !important;
+    position:absolute !important;
+    left:0 !important;top:0 !important;
+    width:100% !important;
+    max-height:none !important;
+    overflow:visible !important;
+    background:#fff !important;
+    color:#000 !important;
+    border:none !important;
+    box-shadow:none !important;
+    font-size:13px !important;
+    padding:10px !important;
+  }
+  #triageResult *{color:#000 !important;background:transparent !important;border-color:#999 !important;box-shadow:none !important;}
+}
