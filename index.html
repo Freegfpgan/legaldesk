@@ -265,26 +265,18 @@
     </div>
   </footer>
 </div>
-
 <script src="data.js"></script>
 <script src="app.js"></script>
-<script src="ux.js"></script>
-<script src="security.js"></script>
-<script src="triage-extra.js"></script>
-<script src="checklist-extra.js"></script>
-  <script src="laws-extra.js"></script>
-  <script src="case-extra.js"></script>
 <script>
   document.addEventListener('DOMContentLoaded', function(){
     var savedLang = 'en';
     try { savedLang = localStorage.getItem('ld_lang') || 'en'; } catch(e){}
     setLang(savedLang);
-
     setTimeout(function(){
       var savedTab = '';
       try { savedTab = localStorage.getItem('ld_active_tab') || ''; } catch(e){}
       if(savedTab){
-        var btn = document.querySelector('.tab-btn[onclick*="showTab(\'' + savedTab + '\'"]');
+        var btn = document.querySelector(".tab-btn[onclick*=\"showTab('" + savedTab + "'\"]");
         if(btn) showTab(savedTab, btn);
       }
     }, 80);
