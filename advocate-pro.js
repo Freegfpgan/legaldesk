@@ -364,4 +364,93 @@
         party=val('apTplParty')||'[Party A] vs [Party B]', facts=val('apTplFacts')||'[Facts]';
     var today=new Date().toLocaleDateString('en-IN'), txt='';
     if(t==='summon'){
-      txt='APPLICATION FOR WITNESS SUMMONS\
+      txt='APPLICATION FOR WITNESS SUMMONS\n\nBefore '+court+'\nCase No: '+cs+'\n'+party+
+        '\n\nRespected Sir/Madam,\n1. The following witness(es) are material for just decision of the case.\n2. Details/Facts: '+facts+
+        '\n\nPrayer: Kindly issue summons to the witness(es) for attendance on the next date.\n\nDate: '+today+'\nApplicant/Advocate';
+    } else if(t==='nbw'){
+      txt='APPLICATION FOR NON-BAILABLE WARRANT / BAILABLE WARRANT\n\nBefore '+court+'\nCase No: '+cs+'\n'+party+
+        '\n\nRespected Sir/Madam,\n1. Opposite party/witness is avoiding service/appearance despite notice.\n2. Details: '+facts+
+        '\n\nPrayer: Kindly issue NBW/BW against the said person to secure attendance.\n\nDate: '+today+'\nApplicant/Advocate';
+    } else if(t==='notice'){
+      txt='NOTICE\n\nTo,\n[Noticee]\n\nSubject: Notice regarding '+cs+
+        '\n\n1. Facts: '+facts+
+        '\n2. You are hereby called upon to appear/respond as per law.\n\nDate: '+today+'\nThrough Counsel/Authority';
+    } else {
+      txt='APPLICATION FOR CONTEMPT / COMPLIANCE\n\nBefore '+court+'\nCase No: '+cs+'\n'+party+
+        '\n\nRespected Sir/Madam,\n1. The order dated ____ has not been complied with.\n2. Details: '+facts+
+        '\n\nPrayer: Initiate contempt proceedings / direct compliance.\n\nDate: '+today+'\nApplicant/Advocate';
+    }
+    window._apTplTxt=txt;
+    var out=document.getElementById('apTplOut'); out.innerText=txt; out.style.display='block';
+    document.getElementById('apTplBtns').style.display='block';
+  };
+  window.apCopyTpl=function(){ if(window._apTplTxt) copySafe(window._apTplTxt,'Copied!'); };
+  window.apSaveTpl=function(){ if(window._apTplTxt) saveDiary(window._apTplTxt); };
+
+  // ===== Sentencing =====
+  var SENT = {
+    murder:'BNS 103 — Death or imprisonment for life + fine (court discretion; verify latest provisions).',
+    attempt_murder:'BNS 109 — Up to life or imprisonment up to 10 years + fine; grievous hurt cases higher.',
+    cheating:'BNS 318 — Up to 7 years + fine (simple cheating up to 3 years; dishonest delivery up to 7 years).',
+    theft:'BNS 303 — Up to 3 years or fine or both (aggravated forms higher).',
+    cheque:'Sec 138 NI Act — Up to 2 years imprisonment or fine up to twice the cheque amount or both.',
+    dv:'DV Act — Protection/Residence/Compensation orders; breach punishable up to 1 year (approx; verify).',
+    posh:'POSH Act — Departmental/IC action; penalties vary; criminal provisions separate.',
+    pocso:'POCSO — Minimum 7 years to life depending on offence (verify latest amendments).',
+    scst:'SC/ST Act — Minimum 6 months to life depending on offence; enhanced protections.'
+  };
+  window.apCalcSent = function(){
+    var t=val('apSentType');
+    document.getElementById('apSentOut').innerHTML='<div class="result-box"><h3>'+esc(t)+'</h3><p>'+esc(SENT[t]||'')+'</p></div>';
+  };
+
+  // ===== Draft Review Checklist =====
+  function renderReviewChecks(){
+    var box=document.getElementById('apRevChecks');
+    if(!box || box.children.length) return;
+    var items=[
+      'Cause title me Court, Case No., Party names sahi hain',
+      'Jurisdiction (pecuniary/territorial) sahi hai',
+      'Limitation me case hai (ya condonation application hai)',
+      'Maintainability / cause of action clearly pleaded',
+      'Relief / prayer specific hai',
+      'Facts chronological + annexures referenced hain',
+      'Affidavit / verification attached hai',
+      'Court fee / stamp duty check kiya hai',
+      'Vakalatnama attached hai',
+      'Signed by party/advocate properly',
+      'Copies for service / e-filing ready hain'
+    ];
+    var h='';
+    items.forEach(function(it,i){
+      h += '<label class="check-item"><input type="checkbox" onchange="apRevScore()" /><span>'+esc(it)+'</span></label>';
+    });
+    box.innerHTML=h;
+  }
+  window.apRevScore = function(){
+    var checked=document.querySelectorAll('#apRevChecks input:checked').length;
+    var total=document.querySelectorAll('#apRevChecks input').length;
+    var pct=Math.round((checked/total)*100);
+    var el=document.getElementById('apRevScore');
+    if(el) el.innerHTML='Checked '+checked+'/'+total+' ('+pct+'%) — '+(pct===100?'Ready!':'Pending items!');
+  };
+
+  // Wrap setLang for labels
+  var origSetLang=window.setLang;
+  if(typeof origSetLang==='function'){
+    window.setLang=function(l){
+      origSetLang(l);
+      setTimeout(function(){
+        var b=document.getElementById('apProBtn');
+        if(b) b.innerText='Pro Tools';
+      },30);
+    };
+  }
+
+  function init(){
+    ensureProTab();
+    renderReviewChecks();
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
