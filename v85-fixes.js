@@ -458,4 +458,406 @@
       lbl:"Case Name / Label (Optional)",
       cnt:"chars",
       save:"💾 Save CNR",
-      direct:"⚡ 1-Cl
+      direct:"⚡ 1-Click Case Status (Free)",
+      official:"🌐 Open on Official eCourts (CAPTCHA)",
+      fallback:"If 1-Click link doesn't open status, use Official eCourts and enter CAPTCHA (CNR is copied automatically).",
+      savedTitle:"📁 My Saved CNRs",
+      savedEmpty:"No CNR saved yet.",
+      privacy:"Your saved CNRs and labels stay only on this phone (no server tracking).",
+      whereTitle:"❓ Where to find CNR Number?",
+      whereList:[
+        "Top of Court receipt / summons / order copy",
+        "Via eCourts Services App or services.ecourts.gov.in",
+        "In FIR / Chargesheet / Advocate case papers",
+        "Format: 16 characters (State/District code + Case No. + Year)"
+      ],
+      altTitle:"🌐 Other Official Status Links",
+      altLinks:[
+        ["eCourts Services App","https://play.google.com/store/apps/details?id=in.gov.ecourts.eCourtsServices"],
+        ["NJDG Portal","https://njdg.ecourts.gov.in/njdg_v3/"],
+        ["Supreme Court Status","https://main.sci.gov.in/case-status"],
+        ["eCourts Main","https://ecourts.gov.in"]
+      ]
+    } : {
+      title:"🔍 CNR Number से Turant Case Status",
+      subtitle:"16 अक्षरों का CNR नंबर डालें (बिना स्पेस/हाइफ़न) — जैसे: MHAU010012342023",
+      ph:"16-CHARACTER CNR NUMBER",
+      lbl:"केस का नाम / Label (Optional)",
+      cnt:"अक्षर",
+      save:"💾 Save CNR",
+      direct:"⚡ 1-Click Case Status (Free)",
+      official:"🌐 Official eCourts पर खोलें (CAPTCHA)",
+      fallback:"अगर 1-Click link पर status न खुले, तो Official eCourts खोलें और CAPTCHA भरें (CNR अपने आप copy हो जाएगा)।",
+      savedTitle:"📁 मेरे Saved CNRs",
+      savedEmpty:"अभी कोई CNR save नहीं किया है।",
+      privacy:"आपके Saved CNR और labels सिर्फ इसी फोन में save होते हैं (कोई server tracking नहीं)।",
+      whereTitle:"❓ CNR Number कहाँ मिलेगा?",
+      whereList:[
+        "कोर्ट की Receipt / Summons / Order copy के ऊपर",
+        "eCourts Services App या services.ecourts.gov.in पर search करके",
+        "FIR / Chargesheet / Advocate के केस papers में",
+        "Format: 16 characters (State/District code + Case No. + Year)"
+      ],
+      altTitle:"🌐 अन्य Official Status Links",
+      altLinks:[
+        ["eCourts Services App","https://play.google.com/store/apps/details?id=in.gov.ecourts.eCourtsServices"],
+        ["NJDG Portal","https://njdg.ecourts.gov.in/njdg_v3/"],
+        ["Supreme Court Status","https://main.sci.gov.in/case-status"],
+        ["eCourts Main","https://ecourts.gov.in"]
+      ]
+    };
+
+    var whereHtml = T.whereList.map(function(w){ return '<li>'+esc(w)+'</li>'; }).join('');
+    var altHtml = T.altLinks.map(function(l){
+      return '<a class="cx-alt-link" target="_blank" rel="noopener noreferrer" href="'+esc(l[1])+'">'+esc(l[0])+' ↗</a>';
+    }).join('');
+
+    // Note: NO Copy CNR, NO Share CNR, NO Clear buttons
+    panel.innerHTML =
+      '<div class="card" style="border:1px solid var(--accent);">' +
+        '<h2>' + esc(T.title) + '</h2>' +
+        '<p style="font-size:12px;color:var(--muted);margin-bottom:8px;">' + esc(T.subtitle) + '</p>' +
+        '<div class="cx-input-wrap">' +
+          '<input id="quickCnr" maxlength="16" placeholder="' + esc(T.ph) + '" oninput="cxOnInput()" autocomplete="off" autocapitalize="characters" spellcheck="false" />' +
+          '<button type="button" class="cx-inner-btn" onclick="cxPaste()">Paste</button>' +
+        '</div>' +
+        '<div class="cx-counter" id="cxCounter">0 / 16 ' + esc(T.cnt) + '</div>' +
+        '<div class="cx-err" id="cxErr"></div>' +
+        '<label style="margin-top:6px;">' + esc(T.lbl) + '</label>' +
+        '<input id="cxLabel" maxlength="60" placeholder="' + esc(T.lbl) + '" autocomplete="off" />' +
+        '<div class="cx-row">' +
+          '<button type="button" class="action green" onclick="cxOpenDirect()">' + esc(T.direct) + '</button>' +
+          '<button type="button" class="action" onclick="cxOpenOfficial()">' + esc(T.official) + '</button>' +
+        '</div>' +
+        '<div class="cx-row">' +
+          '<button type="button" class="action" style="background:#7c3aed;" onclick="cxSaveCnr()">' + esc(T.save) + '</button>' +
+        '</div>' +
+        '<p style="font-size:11.5px;color:#94a3b8;margin-top:7px;">' + esc(T.fallback) + '</p>' +
+      '</div>' +
+      '<div class="card">' +
+        '<h3>' + esc(T.savedTitle) + '</h3>' +
+        '<div id="cxSavedList" style="margin-top:6px;"></div>' +
+        '<p style="font-size:11.5px;color:#94a3b8;margin-top:8px;">' + esc(T.privacy) + '</p>' +
+      '</div>' +
+      '<div class="card">' +
+        '<h3>' + esc(T.whereTitle) + '</h3>' +
+        '<ul style="font-size:13px;margin:6px 0 0 18px;">' + whereHtml + '</ul>' +
+        '<div style="margin-top:10px;">' +
+          '<h3>' + esc(T.altTitle) + '</h3>' +
+          '<div class="cx-alt-grid">' + altHtml + '</div>' +
+        '</div>' +
+      '</div>';
+
+    if(typeof updateCounter === 'function') updateCounter();
+    if(typeof renderSavedList === 'function') renderSavedList();
+  };
+
+  /* ============================================================
+     POINT 1: CITIZEN SEVA TAB — ONLY LOK ADALAT (Improved)
+     ============================================================ */
+  var LOK_TYPES = [
+    ['money', 'Money Recovery / Udhaar', 'धन वसूली / उधार'],
+    ['cheque', 'Cheque Bounce (Sec 138)', 'चेक बाउंस'],
+    ['rent', 'Rent / Security Deposit', 'किराया / डिपॉजिट'],
+    ['consumer', 'Consumer Complaint', 'उपभोक्ता शिकायत'],
+    ['mact', 'Motor Accident Claim', 'मोटर दुर्घटना दावा'],
+    ['family', 'Family / Maintenance', 'परिवार / भरण-पोषण'],
+    ['bank', 'Bank / Loan Recovery', 'बैंक / लोन वसूली'],
+    ['labour', 'Labour / Wages Dispute', 'श्रमिक / वेतन विवाद'],
+    ['property', 'Property / Builder Dispute', 'प्रॉपर्टी / बिल्डर विवाद'],
+    ['other', 'Other Compoundable Civil Matter', 'अन्य सुलह योग्य दीवानी मामला']
+  ];
+
+  function buildLokAdalat(){
+    var panel = document.getElementById('citizenSeva');
+    if(!panel) return;
+    var isEn = lc() === 'en';
+
+    var opts = LOK_TYPES.map(function(x){
+      return '<option value="'+x[0]+'">'+(isEn?x[1]:x[2])+'</option>';
+    }).join('');
+
+    panel.innerHTML =
+      '<div class="card">' +
+        '<h2>' + (isEn ? 'Lok Adalat / Mediation — Eligibility & Application' : 'लोक अदालत / मध्यस्थता — पात्रता और आवेदन') + '</h2>' +
+        '<p style="font-size:12px;color:var(--muted);margin-bottom:9px;">' +
+          (isEn ? 'Check whether your dispute can be settled quickly through Lok Adalat with zero court fee.'
+                : 'जानें कि आपका विवाद बिना कोर्ट फीस लोक अदालत में जल्दी सुलझ सकता है या नहीं।') +
+        '</p>' +
+
+        '<label>' + (isEn?'Dispute Type':'विवाद का प्रकार') + '</label>' +
+        '<select id="laType">' + opts + '</select>' +
+
+        '<div class="grid2">' +
+          '<div><label>' + (isEn?'Claim Amount (₹)':'दावा राशि (₹)') + '</label><input type="number" id="laAmt" placeholder="e.g. 50000" /></div>' +
+          '<div><label>' + (isEn?'Case Stage':'केस का चरण') + '</label>' +
+            '<select id="laStage">' +
+              '<option value="pre">' + (isEn?'Pre-Litigation (Court se pehle)':'Pre-Litigation (कोर्ट से पहले)') + '</option>' +
+              '<option value="pending">' + (isEn?'Pending in Court':'कोर्ट में लंबित') + '</option>' +
+              '<option value="appeal">' + (isEn?'Appeal / Execution':'अपील / निष्पादन') + '</option>' +
+            '</select>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="grid2">' +
+          '<div><label>' + (isEn?'Both parties ready to settle?':'दोनों पक्ष सुलह को तैयार हैं?') + '</label>' +
+            '<select id="laWill"><option value="yes">' + (isEn?'Yes':'हाँ') + '</option><option value="maybe">' + (isEn?'Maybe / Need counselling':'शायद / समझाना होगा') + '</option><option value="no">' + (isEn?'No':'नहीं') + '</option></select>' +
+          '</div>' +
+          '<div><label>' + (isEn?'Court / District (optional)':'कोर्ट / जिला (optional)') + '</label><input id="laDist" placeholder="District / Court" /></div>' +
+        '</div>' +
+
+        '<button class="action" type="button" onclick="laCheck()">' + (isEn?'Check Eligibility & Generate Application':'पात्रता जांचें व आवेदन बनाएं') + '</button>' +
+        '<div id="laOut"></div>' +
+
+        '<div class="row" style="margin-top:10px;">' +
+          '<a class="link-btn" target="_blank" rel="noopener noreferrer" href="https://lokadalat.nic.in">Lok Adalat Portal ↗</a>' +
+          '<a class="link-btn" target="_blank" rel="noopener noreferrer" href="https://nalsa.gov.in">NALSA / DLSA ↗</a>' +
+          '<a class="link-btn" target="_blank" rel="noopener noreferrer" href="https://ecourts.gov.in">eCourts ↗</a>' +
+        '</div>' +
+      '</div>';
+  }
+
+  window.laCheck = function(){
+    var isEn = lc() === 'en';
+    var type = val('laType') || 'money';
+    var amt = parseFloat(val('laAmt') || '0');
+    var stage = val('laStage') || 'pre';
+    var will = val('laWill') || 'yes';
+    var dist = val('laDist') || '';
+
+    var typeObj = LOK_TYPES.filter(function(x){ return x[0] === type; })[0] || LOK_TYPES[0];
+    var typeLabel = isEn ? typeObj[1] : typeObj[2];
+
+    var out = document.getElementById('laOut');
+    if(!out) return;
+
+    var willing = (will !== 'no');
+    var eligible = willing;
+
+    var stageNote = isEn
+      ? (stage === 'pre' ? 'Pre-litigation: You can approach Lok Adalat / DLSA directly before filing suit.'
+         : stage === 'pending' ? 'Pending case: Court can refer matter u/s 89 CPC to Lok Adalat/mediation.'
+         : 'Appeal/Execution: Only compromiseable matters can be referred.')
+      : (stage === 'pre' ? 'Pre-litigation: केस फाइल करने से पहले सीधे Lok Adalat/DLSA जा सकते हैं।'
+         : stage === 'pending' ? 'लंबित केस: कोर्ट Sec 89 CPC के तहत Lok Adalat/mediation को भेज सकता है।'
+         : 'अपील/निष्पादन: केवल सुलह योग्य मामले ही भेजे जा सकते हैं।');
+
+    var feeNote = (stage === 'pre' && eligible)
+      ? (isEn ? 'No court fee. If a suit was already filed and settled in Lok Adalat, court fee is refunded.'
+              : 'कोई कोर्ट फीस नहीं। यदि सूट फाइल हो चुका है और Lok Adalat में सुलझता है, तो कोर्ट फीस वापस मिलती है।')
+      : (isEn ? 'No separate Lok Adalat fee; regular court fee rules apply to pending cases.'
+              : 'Lok Adalat की अलग फीस नहीं; लंबित केस में सामान्य कोर्ट फीस नियम लागू।');
+
+    var docsList = isEn
+      ? ['ID & Address proof', 'Written brief facts / complaint / plaint', 'Payment proof / invoices / receipts', 'Notice copy (if any)', 'Supporting documents/evidence list', 'Authority letter / Vakalatnama (if represented)']
+      : ['ID व Address proof', 'लिखित तथ्य / शिकायत / वादपत्र', 'भुगतान प्रमाण / इनवॉइस / रसीदें', 'नोटिस कॉपी (यदि हो)', 'सहायक दस्तावेज़ / साक्ष्य सूची', 'अधिकार पत्र / वकालतनामा (यदि वकील द्वारा)'];
+
+    var h = '<div class="result-box"><h3>' + (isEn?'Lok Adalat Eligibility Result':'लोक अदालत पात्रता परिणाम') + '</h3>' +
+      '<p><strong>' + (isEn?'Dispute':'विवाद') + ':</strong> ' + esc(typeLabel) + (amt ? ' — ₹' + amt.toLocaleString('en-IN') : '') + '</p>' +
+      '<p><strong>' + (isEn?'Status':'स्थिति') + ':</strong> ' + (eligible
+        ? (isEn ? '✅ Eligible / Suitable for Lok Adalat (mutual settlement required).' : '✅ Lok Adalat के लिए पात्र/उपयुक्त (आपसी सहमति आवश्यक)।')
+        : (isEn ? '⚠️ Mutual willingness ke bina Lok Adalat settle nahi kar sakta.' : '⚠️ आपसी इच्छा के बिना Lok Adalat सुलह नहीं कर सकता।')) + '</p>' +
+      '<p style="font-size:12.5px;color:#cbd5e1;">' + esc(stageNote) + '</p>' +
+      '<p style="font-size:12.5px;color:#cbd5e1;"><strong>' + (isEn?'Fee:':'फीस:') + '</strong> ' + esc(feeNote) + '</p>' +
+      '<div class="v85-la-box"><strong>' + (isEn?'Key Benefits:':'मुख्य लाभ:') + '</strong><ul class="v85-la-list">' +
+        (isEn
+          ? '<li>Fast settlement without lengthy trial</li><li>No appeal against Lok Adalat award (final & binding)</li><li>Same enforceability as civil court decree</li><li>Amicable solution, saves time & cost</li>'
+          : '<li>लंबे ट्रायल के बिना जल्दी समझौता</li><li>Lok Adalat के अवार्ड पर अपील नहीं (अंतिम व बाध्यकारी)</li><li>सिविल कोर्ट डिक्री जैसी ही प्रवर्तनीयता</li><li>आपसी समाधान, समय व खर्च की बचत</li>') +
+      '</ul></div>' +
+      '<div class="v85-la-box"><strong>' + (isEn?'Documents Needed:':'ज़रूरी दस्तावेज़:') + '</strong><ul class="v85-la-list">' +
+        docsList.map(function(d){ return '<li>'+esc(d)+'</li>'; }).join('') +
+      '</ul></div>';
+
+    if(eligible){
+      var draft = 'APPLICATION FOR REFERENCE TO LOK ADALAT / MEDIATION\n' +
+        'Date: ' + new Date().toLocaleDateString('en-IN') + '\n\n' +
+        'To,\nThe Secretary / Presiding Officer,\nDistrict Legal Services Authority (DLSA)' + (dist ? ', ' + dist : '') + '\n\n' +
+        'Subject: Application for settlement through Lok Adalat / Mediation\n\n' +
+        'Respected Sir/Madam,\n' +
+        '1. Dispute type: ' + typeLabel + (amt ? ' (Amount: Rs. ' + amt + ')' : '') + '.\n' +
+        '2. Stage: ' + (stage==='pre'?'Pre-litigation':(stage==='pending'?'Pending in Court':'Appeal/Execution')) + '.\n' +
+        '3. Both parties are willing to explore amicable settlement through Lok Adalat / Mediation.\n' +
+        '4. Kindly list the matter before the Lok Adalat / Mediation Centre.\n\n' +
+        'Applicant Signature: __________\nMobile: __________';
+      window._laDraft = draft;
+      h += '<div class="draft-output" style="display:block;">' + esc(draft) + '</div>' +
+        '<div class="row" style="margin-top:6px;">' +
+          '<button class="action green" type="button" onclick="laCopy()">📋 Copy Application</button>' +
+          '<button class="action" type="button" onclick="laSave()">💾 Save to Diary</button>' +
+          '<button class="action gray" type="button" onclick="window.print()">🖨️ Print</button>' +
+        '</div>';
+    } else {
+      h += '<div class="v85-la-box"><strong>' + (isEn?'Tip:':'सुझाव:') + '</strong> ' +
+        (isEn ? 'DLSA mediation counsellor can help communicate with the other side; still if settlement is not possible, regular court remedy remains.'
+              : 'DLSA मध्यस्थता सलाहकार दूसरे पक्ष से बात करने में मदद कर सकता है; सुलह न होने पर सामान्य कोर्ट उपाय बना रहता है।') + '</div>';
+    }
+    h += '</div>';
+    out.innerHTML = h;
+  };
+
+  window.laCopy = function(){ if(window._laDraft) copySafe(window._laDraft, 'Application copied!'); };
+  window.laSave = function(){ if(window._laDraft) saveDiary(window._laDraft); };
+
+  function rebuildCitizenTab(){
+    var panel = document.getElementById('citizenSeva');
+    if(!panel) return;
+    var tabBtn = document.getElementById('citizenTabBtn');
+    if(tabBtn) tabBtn.innerText = lc()==='en' ? '6. Lok Adalat' : '6. लोक अदालत';
+    buildLokAdalat();
+  }
+
+  /* ============================================================
+     POINT 5: HELPLINES — remove curved badge, merge category, keep numbering
+     ============================================================ */
+  var helpFilter = 'all';
+  function getHelpCat(num){
+    num = String(num||'').trim();
+    if(num === '15100') return 'legal';
+    if(['112','100','101','102','108','104','1075','1078','1073','1033'].indexOf(num)!==-1) return 'emergency';
+    if(['181','1091','7827170170','1098','18004198588'].indexOf(num)!==-1) return 'women';
+    if(['1930','1915'].indexOf(num)!==-1) return 'cyber';
+    if(['14567','14416','14555','14566','18001801104','1800110088','14434'].indexOf(num)!==-1) return 'social';
+    return 'civic';
+  }
+
+  window.renderHelplines = function(){
+    var listBox = document.getElementById('helplineList');
+    if(!listBox || !window.HELPLINES_V84) return;
+    var isEn = lc() === 'en';
+
+    // Ensure category chips work with our filter
+    var wrap = document.getElementById('lxHelpChips');
+    if(wrap){
+      wrap.querySelectorAll('.lx-hchip').forEach(function(b){
+        var c = b.getAttribute('data-c') || 'all';
+        b.onclick = function(){
+          helpFilter = c;
+          wrap.querySelectorAll('.lx-hchip').forEach(function(x){ x.classList.remove('active'); });
+          b.classList.add('active');
+          window.renderHelplines();
+        };
+      });
+    }
+
+    var list = window.HELPLINES_V84.filter(function(x){
+      if(helpFilter === 'all') return true;
+      return getHelpCat(x.num) === helpFilter;
+    });
+
+    if(!list.length){
+      listBox.innerHTML = '<div class="map-card">' + (isEn?'No helpline found.':'कोई हेल्पलाइन नहीं मिली।') + '</div>';
+      return;
+    }
+
+    var h = '';
+    list.forEach(function(x, idx){
+      var num = String(x.num||'').trim();
+      var name = isEn ? x.name_en : x.name_hi;
+      var cat = isEn ? x.cat_en : x.cat_hi;
+      var desc = isEn ? x.desc_en : x.desc_hi;
+      var serial = idx + 1;
+
+      var callBtn = '<a class="link-btn" style="background:#16a34a;color:#fff;" href="tel:'+esc(num)+'">📞 Call '+esc(x.disp)+'</a>';
+      var siteBtn = x.url ? '<a class="link-btn" target="_blank" rel="noopener noreferrer" href="'+esc(x.url)+'">🌐 Website ↗</a>' : '';
+
+      // No curved badge; number + category merged into text lines
+      h += '<div class="map-card">' +
+           '<div class="v85-help-title">' + serial + '. ' + esc(name) + '</div>' +
+           '<div class="v85-help-sub"><strong>' + esc(cat) + ':</strong> ' + esc(desc) + '</div>' +
+           '<div>' + callBtn + siteBtn + '</div>' +
+           '</div>';
+    });
+    listBox.innerHTML = h;
+  };
+
+  /* ============================================================
+     HOOKS & INIT
+     ============================================================ */
+  var origShowTab = window.showTab;
+  if(typeof origShowTab === 'function'){
+    window.showTab = function(id, btn){
+      origShowTab(id, btn);
+      if(id === 'citizenSeva'){
+        setTimeout(function(){
+          rebuildCitizenTab();
+        }, 30);
+      }
+      if(id === 'casetrack'){
+        setTimeout(function(){
+          window.renderCaseTracker();
+        }, 30);
+      }
+      if(id === 'lawlib'){
+        setTimeout(function(){
+          window.renderHelplines();
+          window.renderBooks();
+        }, 30);
+      }
+      if(id === 'checklist'){
+        setTimeout(function(){
+          if(document.getElementById('docSelect') && document.getElementById('docSelect').value){
+            window.renderChecklist();
+          }
+        }, 30);
+      }
+      if(id === 'triage'){
+        setTimeout(function(){
+          if(document.getElementById('issueSelect') && document.getElementById('issueSelect').value){
+            window.renderTriage();
+          }
+        }, 30);
+      }
+    };
+  }
+
+  var origSetLang = window.setLang;
+  if(typeof origSetLang === 'function'){
+    window.setLang = function(l){
+      origSetLang(l);
+      setTimeout(function(){
+        if(document.getElementById('citizenSeva')){
+          var activeCs = document.querySelector('#citizenSeva');
+          if(activeCs) rebuildCitizenTab();
+        }
+        window.renderHelplines();
+        window.renderBooks();
+      }, 40);
+    };
+  }
+
+  function enforce(){
+    // Citizen tab: if old subtabs/subpanels still present, replace with Lok Adalat only
+    var cs = document.getElementById('citizenSeva');
+    if(cs){
+      var oldSub = document.getElementById('csSubtabs');
+      var oldPanels = document.getElementById('csPanels');
+      if(oldSub || oldPanels){
+        buildLokAdalat();
+      }
+    }
+    // Helplines: remove old badge boxes if somehow present
+    var helpCards = document.querySelectorAll('#helplineList .map-card .badge');
+    if(helpCards.length){
+      window.renderHelplines();
+    }
+  }
+
+  function init(){
+    enforce();
+    // Rebuild if tab already open
+    if(document.getElementById('citizenSeva') && document.getElementById('citizenSeva').classList.contains('active')){
+      rebuildCitizenTab();
+    }
+    window.renderHelplines();
+    window.renderBooks();
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  // Periodic safety cleanup for dynamically injected legacy elements
+  setInterval(function(){
+    var oldSub = document.getElementById('csSubtabs');
+    if(oldSub) buildLokAdalat();
+  }, 1200);
+})();
