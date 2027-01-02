@@ -366,4 +366,167 @@
         '<span style="font-size:12px;">'+esc(x.court||'')+' | '+esc(x.doc)+'</span>' +
         (x.fee?'<br/><span style="font-size:12px;">Fee: ₹'+esc(x.fee)+'</span>':'') +
         '<div style="margin-top:5px;">' +
-          '<select onchange="c
+          '<select onchange="cs7StatusCopy('+x.id+',this.value)" style="width:auto;display:inline-block;padding:4px 7px;font-size:11.5px;border-radius:6px;">' +
+            ['Applied','In Process','Ready','Delivered'].map(function(s){ return '<option'+(s===x.status?' selected':'')+'>'+s+'</option>'; }).join('') +
+          '</select> ' +
+          '<button class="link-btn" type="button" onclick="cs7DelCopy('+x.id+')">Delete</button>' +
+        '</div></div>';
+    });
+    box.innerHTML = h;
+  }
+
+  /* ========== 4. CASE AGING ========== */
+  window.cs7AddAging = function(){
+    var cs=val('cs7AgCase'), ct=val('cs7AgCourt'), fd=val('cs7AgFile'), nd=val('cs7AgNext'), rs=val('cs7AgReason');
+    if(!cs || !fd){ toast('Case No aur Filing Date daalein'); return; }
+    var arr = store('aging');
+    arr.unshift({ id:Date.now(), caseName:cs, court:ct, fileDate:fd, nextDate:nd, reason:rs });
+    setStore('aging', arr);
+    ['cs7AgCase','cs7AgCourt','cs7AgFile','cs7AgNext','cs7AgReason'].forEach(function(id){ var e=document.getElementById(id); if(e) e.value=''; });
+    toast('Case added');
+    cs7RenderAging();
+  };
+  window.cs7DelAging = function(id){
+    setStore('aging', store('aging').filter(function(x){ return x.id!==id; }));
+    cs7RenderAging();
+  };
+  function cs7RenderAging(){
+    var box = document.getElementById('cs7AgingOut');
+    if(!box) return;
+    var arr = store('aging');
+    if(!arr.length){ box.innerHTML = '<div class="sub-card" style="font-size:12.5px;color:var(--muted);">No pending case added yet.</div>'; return; }
+
+    var today = new Date(); today.setHours(0,0,0,0);
+    var buckets = {'0-30':0,'31-90':0,'91-180':0,'180+':0};
+    var h = '<div class="result-box"><h3>Aging Summary</h3><ul>';
+    arr.forEach(function(x){
+      if(!x.fileDate) return;
+      var fd = new Date(x.fileDate); fd.setHours(0,0,0,0);
+      var days = Math.max(0, Math.ceil((today - fd) / 86400000));
+      if(days <= 30) buckets['0-30']++;
+      else if(days <= 90) buckets['31-90']++;
+      else if(days <= 180) buckets['91-180']++;
+      else buckets['180+']++;
+    });
+    h += '<li>0-30 days: '+buckets['0-30']+'</li><li>31-90 days: '+buckets['31-90']+'</li><li>91-180 days: '+buckets['91-180']+'</li><li>180+ days: '+buckets['180+']+'</li></ul></div>';
+
+    arr.forEach(function(x){
+      var days = 0;
+      if(x.fileDate){
+        var fd = new Date(x.fileDate); fd.setHours(0,0,0,0);
+        days = Math.max(0, Math.ceil((today - fd) / 86400000));
+      }
+      var color = days > 180 ? '#ef4444' : days > 90 ? '#f59e0b' : days > 30 ? '#fbbf24' : '#22c55e';
+      h += '<div class="sub-card">' +
+        '<strong>'+esc(x.caseName)+'</strong> <span style="color:var(--muted);font-size:11.5px;">'+esc(x.court||'')+'</span><br/>' +
+        '<span style="font-size:12px;">Filing: '+esc(x.fileDate||'')+' • Aging: <strong style="color:'+color+';">'+days+' days</strong> • Next: '+esc(x.nextDate||'—')+'</span>' +
+        (x.reason?'<br/><span style="font-size:12px;color:var(--muted);">Reason: '+esc(x.reason)+'</span>':'') +
+        '<div style="margin-top:5px;">' +
+          (x.nextDate?'<button class="link-btn" type="button" onclick="cs7IcsAging('+x.id+')">📅 .ics</button>':'') +
+          '<button class="link-btn" type="button" onclick="cs7DelAging('+x.id+')">Delete</button>' +
+        '</div></div>';
+    });
+    box.innerHTML = h;
+  }
+  window.cs7IcsAging = function(id){
+    var x = store('aging').filter(function(a){ return a.id===id; })[0];
+    if(x) dlIcs('Hearing: '+x.caseName, x.nextDate, (x.court||'')+'\n'+(x.reason||''));
+  };
+
+  /* ========== 5. KACHERI MITRA ========== */
+  window.cs7AddMitra = function(){
+    var t=val('cs7MtType'), cs=val('cs7MtCase'), amt=parseFloat(val('cs7MtAmt')||'0'),
+        st=val('cs7MtStat'), nt=val('cs7MtNote');
+    if(!cs){ toast('Case / Party likhein'); return; }
+    var arr = store('mitra');
+    arr.unshift({ id:Date.now(), type:t, caseName:cs, amt:amt, status:st, note:nt, date:todayStr() });
+    setStore('mitra', arr);
+    ['cs7MtCase','cs7MtAmt','cs7MtNote'].forEach(function(id){ var e=document.getElementById(id); if(e) e.value=''; });
+    toast('Work item added');
+    cs7RenderMitra();
+  };
+  window.cs7DelMitra = function(id){
+    setStore('mitra', store('mitra').filter(function(x){ return x.id!==id; }));
+    cs7RenderMitra();
+  };
+  function cs7RenderMitra(){
+    var box = document.getElementById('cs7MitraList');
+    if(!box) return;
+    var arr = store('mitra');
+    if(!arr.length){ box.innerHTML = '<div class="sub-card" style="font-size:12.5px;color:var(--muted);">No batch item yet.</div>'; return; }
+    var total = 0;
+    arr.forEach(function(x){ total += x.amt||0; });
+    var h = '<div class="sub-card"><strong>Batch Total: ₹'+total.toLocaleString('en-IN')+'</strong></div>';
+    arr.forEach(function(x){
+      h += '<div class="sub-card">' +
+        '<span class="badge">'+esc(x.type)+'</span> <strong>'+esc(x.caseName)+'</strong> <span style="color:var(--muted);font-size:11.5px;">• '+esc(x.status)+'</span><br/>' +
+        (x.amt?'<span style="font-size:12px;">Amount: ₹'+Number(x.amt).toLocaleString('en-IN')+'</span><br/>':'') +
+        (x.note?'<span style="font-size:12px;color:var(--muted);">'+esc(x.note)+'</span>':'') +
+        '<div style="margin-top:5px;"><button class="link-btn" type="button" onclick="cs7DelMitra('+x.id+')">Delete</button></div>' +
+      '</div>';
+    });
+    box.innerHTML = h;
+  }
+  window.cs7CopyBatch = function(){
+    var arr = store('mitra');
+    if(!arr.length){ toast('Batch empty'); return; }
+    var total = arr.reduce(function(s,x){ return s+(x.amt||0); }, 0);
+    var txt = 'KACHERI MITRA BATCH SUMMARY\nDate: '+todayStr()+'\n\n' +
+      arr.map(function(x,i){ return (i+1)+'. ['+x.type+'] '+x.caseName+' — ₹'+(x.amt||0)+' ('+x.status+')'+(x.note?' — '+x.note:''); }).join('\n') +
+      '\n\nTotal: ₹'+total;
+    copySafe(txt, 'Batch summary copied!');
+  };
+
+  function syncLabels(){
+    var isEn = lc()==='en';
+    var btn = document.getElementById('cs7TabBtn');
+    if(btn) btn.innerText = isEn ? '7. Court Staff' : '7. Court Staff';
+    var h = document.getElementById('cs7H');
+    if(h) h.innerText = isEn ? 'Court Staff / Bench Desk' : 'Court Staff / Bench Desk';
+    var sub = document.getElementById('cs7Sub');
+    if(sub) sub.innerText = isEn
+      ? 'Bench handbook, cause list, certified copy workflow, case aging & Kacheri Mitra — utility only.'
+      : 'Bench handbook, cause list, certified copy workflow, case aging & Kacheri Mitra — utility only.';
+    SUBS.forEach(function(s){
+      var b = document.getElementById('cs7Btn_'+s[0]);
+      if(b) b.innerText = isEn ? s[1] : s[2];
+    });
+  }
+
+  var origShowTab = window.showTab;
+  if(typeof origShowTab === 'function'){
+    window.showTab = function(id, btn){
+      origShowTab(id, btn);
+      if(id === 'courtStaff'){
+        ensureTab();
+        setTimeout(function(){
+          cs7BenchRender();
+          cs7RenderCause();
+          cs7RenderCopy();
+          cs7RenderAging();
+          cs7RenderMitra();
+        }, 30);
+      }
+    };
+  }
+  var origSetLang = window.setLang;
+  if(typeof origSetLang === 'function'){
+    window.setLang = function(l){
+      origSetLang(l);
+      setTimeout(function(){
+        if(document.getElementById('courtStaff')){ ensureTab(); syncLabels(); }
+      }, 40);
+    };
+  }
+
+  function init(){
+    ensureTab();
+    cs7BenchRender();
+    cs7RenderCause();
+    cs7RenderCopy();
+    cs7RenderAging();
+    cs7RenderMitra();
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
